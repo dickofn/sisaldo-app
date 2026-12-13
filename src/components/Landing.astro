@@ -4,7 +4,7 @@
 import { Image } from "astro:assets";
 import logo from "../assets/logo.svg";
 import Shot from "./Shot.astro";
-import { APK_URL, BOARD, RELEASE } from "../data/release";
+import { BOARD, RELEASE } from "../data/release";
 
 interface Props {
   lang: "id" | "en";
@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const home = lang === "en" ? `${base}en/` : base;
 const guide = `${home}panduan/`;
-const install = `${home}panduan/mulai/memasang/`;
+const install = `${home}panduan/mulai/langkah-pertama/`;
 const other = lang === "en" ? base : `${base}en/`;
 const tests = RELEASE.tests.toLocaleString(lang === "en" ? "en-US" : "id-ID");
 
@@ -24,11 +24,11 @@ const T = {
       "Aplikasi Android untuk mencatat pengeluaran dan kartu kredit. Sisaldo menghitung sisa uang kamu setelah semua tagihan, cicilan, dan rencana belanja. Semua data tetap di HP kamu.",
     navGuide: "Panduan",
     otherLang: "English",
-    download: "Download APK",
+    soon: "Segera di Google Play",
     h1: "Berapa sisa uangmu, setelah semua tagihan kartu?",
     lede: "Sisaldo menjawabnya di layar pertama: uang di rekening dan dompet, ditambah piutang, dikurangi tagihan semua kartu. Tanpa spreadsheet, tanpa akun, tanpa server.",
     ctaGuide: "Baca panduan",
-    version: (v: string, size: string) => `Android 7 ke atas · versi ${v} · ${size}`,
+    version: "Untuk Android 7 ke atas",
     boardTitle: "Hitungan Sisa uang dari data contoh",
     boardLabel: "Sisa uang",
     boardLines: ["Uang sekarang", "Piutang", "Tagihan kartu"],
@@ -105,14 +105,14 @@ const T = {
       ["Database", "SQLite di HP, dengan log perubahan yang bisa digabung antar perangkat"],
       ["Aturan hitungan", "Mesin hitung terpisah dari tampilan, ditulis test-first"],
       ["Pengujian", `${tests} tes otomatis, wajib lulus sebelum rilis`],
-      ["Rilis", `${RELEASE.releases} rilis, versi saat ini ${RELEASE.version}`],
+      ["Rilis", `${RELEASE.releases} rilis sejauh ini`],
     ],
     galleryTitle: "Tampilan aplikasi",
-    installTitle: "Pasang Sisaldo",
+    installTitle: "Segera di Google Play",
     installBody:
-      "Download APK versi terbaru, lalu buka file-nya di HP. Android akan minta izin memasang aplikasi dari luar Play Store; langkah lengkapnya ada di panduan.",
-    installPlay: "Sisaldo segera hadir di Google Play. Versi berikutnya dirilis lewat Play Store.",
-    installGuide: "Langkah memasang",
+      "Sisaldo sedang disiapkan untuk Play Store, untuk HP Android 7 ke atas. Link download-nya muncul di sini saat halamannya dibuka.",
+    installPlay: "Sambil menunggu, panduannya sudah lengkap: dari langkah pertama sampai cara setiap angka dihitung.",
+    installGuide: "Langkah pertama",
     footer: "Sisaldo dibuat oleh Dicko. Semua nama, kartu, dan nominal di tangkapan layar adalah contoh fiktif.",
     privacy: "Kebijakan privasi",
     gallery: [
@@ -133,11 +133,11 @@ const T = {
       "An Android spending and credit-card tracker. Sisaldo works out what you genuinely have left after every card bill, installment and planned purchase. Everything stays on your phone.",
     navGuide: "Guide",
     otherLang: "Bahasa Indonesia",
-    download: "Download APK",
+    soon: "Coming to Google Play",
     h1: "How much is really left, once every card is paid?",
     lede: "Sisaldo answers on the first screen: the money in your bank and wallets, plus what people owe you, minus every card bill. No spreadsheet, no account, no server.",
     ctaGuide: "Read the guide",
-    version: (v: string, size: string) => `Android 7 and up · version ${v} · ${size}`,
+    version: "For Android 7 and up",
     boardTitle: "How Left over adds up in the sample data",
     boardLabel: "Left over",
     boardLines: ["Current money", "Owed to you", "Owed on cards"],
@@ -214,14 +214,14 @@ const T = {
       ["Database", "SQLite on the phone, with a change log that merges across devices"],
       ["Figure rules", "An engine kept apart from the screens, written test-first"],
       ["Testing", `${tests} automated tests, all green before every release`],
-      ["Releases", `${RELEASE.releases} releases, currently version ${RELEASE.version}`],
+      ["Releases", `${RELEASE.releases} releases so far`],
     ],
     galleryTitle: "Screens",
-    installTitle: "Install Sisaldo",
+    installTitle: "Coming to Google Play",
     installBody:
-      "Download the newest APK and open it on your phone. Android asks for permission to install apps from outside the Play Store; the guide walks through it.",
-    installPlay: "Sisaldo is coming to Google Play. The next versions ship through the Play Store.",
-    installGuide: "How to install",
+      "Sisaldo is being readied for the Play Store, for phones on Android 7 and up. The download link appears here once its page opens.",
+    installPlay: "Meanwhile the guide is complete: from the first steps to how every figure is worked out.",
+    installGuide: "First steps",
     footer: "Sisaldo is built by Dicko. Every name, card and amount in the screenshots is invented.",
     privacy: "Privacy policy",
     gallery: [
@@ -265,9 +265,8 @@ const lines: [string, string, string][] = [
     <header class="bar">
       <a class="brand" href={home}><Image src={logo} alt="" width={32} height={32} />Sisaldo</a>
       <nav>
-        <a href={guide}>{T.navGuide}</a>
         <a href={other} hreflang={lang === "en" ? "id" : "en"} lang={lang === "en" ? "id" : "en"}>{T.otherLang}</a>
-        <a class="bar-download" href={APK_URL}>{T.download}</a>
+        <a class="bar-download" href={guide}>{T.navGuide}</a>
       </nav>
     </header>
 
@@ -277,10 +276,10 @@ const lines: [string, string, string][] = [
           <h1>{T.h1}</h1>
           <p class="lede">{T.lede}</p>
           <p class="ctas">
-            <a class="btn btn-action" href={APK_URL}>{T.download}</a>
-            <a class="btn btn-ghost" href={guide}>{T.ctaGuide}</a>
+            <a class="btn btn-action" href={guide}>{T.ctaGuide}</a>
+            <span class="soon">{T.soon}</span>
           </p>
-          <p class="fine">{T.version(RELEASE.version, RELEASE.size)}</p>
+          <p class="fine">{T.version}</p>
         </div>
 
         <figure class="tally">
@@ -396,9 +395,8 @@ const lines: [string, string, string][] = [
           <p class="play">{T.installPlay}</p>
         </div>
         <div class="install-actions">
-          <a class="btn btn-action" href={APK_URL}>{T.download} {RELEASE.version}</a>
-          <a class="btn btn-ghost" href={install}>{T.installGuide}</a>
-          <p class="fine">{T.version(RELEASE.version, RELEASE.size)}</p>
+          <a class="btn btn-action" href={install}>{T.installGuide}</a>
+          <a class="btn btn-ghost" href={guide}>{T.navGuide}</a>
         </div>
       </section>
     </main>
@@ -608,6 +606,18 @@ const lines: [string, string, string][] = [
   }
   .btn-ghost:hover {
     background: rgb(255 255 255 / 0.1);
+  }
+  /* Not a button: there is nothing to tap until the Play page exists. */
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 14px;
+    border: 2px dashed var(--board-rule);
+    color: var(--on-board);
+    font-weight: 700;
+    white-space: nowrap;
   }
   .fine {
     margin: 0.9rem 0 0;
@@ -912,9 +922,6 @@ const lines: [string, string, string][] = [
     gap: 12px;
     align-items: center;
   }
-  .install-actions .fine {
-    flex-basis: 100%;
-  }
 
   .foot {
     padding: clamp(40px, 5vw, 72px) var(--pad) 48px;
@@ -978,6 +985,7 @@ const lines: [string, string, string][] = [
       font-size: 0.95rem;
     }
     .ctas .btn,
+    .ctas .soon,
     .install-actions .btn {
       flex: 1 1 100%;
     }

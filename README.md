@@ -34,6 +34,6 @@ Markers are element boxes recorded at capture time, so they land in the right pl
 
 ## About this repository
 
-Sisaldo is a personal app. The app's source is not public; this repository holds the site and the
-last APK release (v1.3.0). Later versions ship through Google Play. Issues and pull requests here
+Sisaldo is a personal app. The app's source is not public; this repository holds the site only.
+Sisaldo ships through Google Play. Issues and pull requests here
 will not be answered.

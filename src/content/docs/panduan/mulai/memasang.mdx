@@ -1,38 +1,18 @@
 ---
 title: Memasang Sisaldo
-description: Download APK Sisaldo v1.3.0, izinkan install-nya, lewati peringatan Play Protect, lalu buka aplikasinya.
+description: Sisaldo segera hadir di Google Play. Halaman ini menjelaskan apa yang terjadi saat aplikasinya pertama kali dibuka.
 sidebar:
   order: 2
 ---
 
-import { Steps, Aside } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-Sisaldo v1.3.0 dipasang dari file APK, bukan dari Google Play. Butuh HP Android 7.0 atau lebih baru, dan file-nya 57 MB. Setelah terpasang, Sisaldo tidak butuh internet untuk dipakai.
+Sisaldo segera hadir di **Google Play**, untuk HP Android 7.0 atau lebih baru. Belum ada link download sampai halamannya di Play Store dibuka; halaman ini akan diperbarui saat itu. Setelah terpasang, Sisaldo tidak butuh internet untuk dipakai.
 
-<Aside type="caution" title="v1.3.0 adalah APK terakhir">
-Sisaldo segera hadir di Google Play, dan versi berikutnya keluar di sana. Selama itu, update kecil untuk v1.3.0 tetap masuk sendiri di latar belakang. Lihat [Update aplikasi](/sisaldo-app/panduan/data/update/).
+<Aside type="note" title="Tidak ada lagi file APK">
+Sisaldo dulu dibagikan sebagai file APK. Sekarang tidak lagi: Sisaldo hanya dipasang dan di-update lewat Google Play. Lihat [Update aplikasi](/sisaldo-app/panduan/data/update/).
 </Aside>
-
-## Memasang APK
-
-<Steps>
-
-1. Di HP, buka link ini di browser untuk download file-nya:
-
-   [`https://github.com/dickofn/sisaldo-app/releases/download/v1.3.0/sisaldo.apk`](https://github.com/dickofn/sisaldo-app/releases/download/v1.3.0/sisaldo.apk)
-
-2. Setelah download selesai, buka `sisaldo.apk` dari notifikasi download atau dari aplikasi file manager.
-
-3. Android minta izin supaya browser atau file manager itu boleh meng-install aplikasi. Tap untuk membuka pengaturannya, nyalakan izinnya, lalu kembali. Di HP berbahasa Inggris izin ini bernama **Install unknown apps**; nama dan letaknya bisa sedikit beda di tiap merek HP. Izin ini cuma berlaku untuk aplikasi yang membuka file-nya.
-
-4. Konfirmasi install di layar Android.
-
-5. Play Protect bisa memberi peringatan karena Sisaldo tidak dipasang dari Google Play. Pilih untuk tetap meng-install. Kata-kata di tombolnya tergantung versi Android.
-
-6. Buka Sisaldo dari layar HP.
-
-</Steps>
 
 ## Pertama kali dibuka
 
@@ -48,18 +28,13 @@ Sisaldo terbuka di **Beranda** dalam keadaan kosong: tidak ada akun, kartu, atau
 
 Tidak ada yang perlu didaftarkan. Sisaldo tidak punya akun atau login: semua data tersimpan di HP ini.
 
-## Kalau sudah punya Sisaldo versi lama
+## Pindah dari HP atau versi lain
 
-<Aside type="caution" title="Versi lama tidak bisa ditimpa langsung">
-Sisaldo versi lama (v0.25.2 atau lebih lama) ditandatangani dengan kunci yang beda. Android menolak memasang v1.3.0 di atasnya dan cuma bilang aplikasinya tidak terpasang. Pindahkan datanya dulu, karena uninstall menghapus semua data di HP:
+Data Sisaldo ada di HP, jadi pindahkan sendiri sebelum menghapus versi yang lama:
 
-<Steps>
+| Cara | Langkahnya |
+|---|---|
+| File backup | Di versi lama, buat backup ke file dan simpan di luar HP, lalu import di versi baru. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/). |
+| Google Drive | Hubungkan [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) di keduanya dengan akun Google yang sama. |
 
-1. Di versi lama, buat backup ke file dan simpan file-nya di luar HP. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/).
-2. Uninstall Sisaldo yang lama.
-3. Pasang v1.3.0 dengan langkah di atas.
-4. Import file backup tadi, atau hubungkan lagi [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/).
-5. Izinkan lagi notifikasi dan SMS kalau dulu kamu pakai, dan pasang ulang widget di layar HP.
-
-</Steps>
-</Aside>
+Uninstall menghapus semua data di HP itu, jadi pastikan backup-nya sudah ada di tempat lain dulu. Setelah pindah, izinkan lagi notifikasi dan SMS kalau dulu kamu pakai, dan pasang ulang widget di layar HP.
