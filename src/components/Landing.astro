@@ -1,0 +1,990 @@
+---
+// The landing page, in either language. src/pages/index.astro and
+// src/pages/en/index.astro only pick the language.
+import { Image } from "astro:assets";
+import logo from "../assets/logo.svg";
+import Shot from "./Shot.astro";
+import { APK_URL, BOARD, RELEASE } from "../data/release";
+
+interface Props {
+  lang: "id" | "en";
+}
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const home = lang === "en" ? `${base}en/` : base;
+const guide = `${home}panduan/`;
+const install = `${home}panduan/mulai/memasang/`;
+const other = lang === "en" ? base : `${base}en/`;
+const tests = RELEASE.tests.toLocaleString(lang === "en" ? "en-US" : "id-ID");
+
+const T = {
+  id: {
+    title: "Sisaldo: sisa uang yang sebenarnya, setelah semua tagihan kartu",
+    description:
+      "Aplikasi Android untuk mencatat pengeluaran dan kartu kredit. Sisaldo menghitung sisa uang kamu setelah semua tagihan, cicilan, dan rencana belanja. Semua data tetap di HP kamu.",
+    navGuide: "Panduan",
+    otherLang: "English",
+    download: "Download APK",
+    h1: "Berapa sisa uangmu, setelah semua tagihan kartu?",
+    lede: "Sisaldo menjawabnya di layar pertama: uang di rekening dan dompet, ditambah piutang, dikurangi tagihan semua kartu. Tanpa spreadsheet, tanpa akun, tanpa server.",
+    ctaGuide: "Baca panduan",
+    version: (v: string, size: string) => `Android 7 ke atas · versi ${v} · ${size}`,
+    boardTitle: "Hitungan Sisa uang dari data contoh",
+    boardLabel: "Sisa uang",
+    boardLines: ["Uang sekarang", "Piutang", "Tagihan kartu"],
+    boardNote: "Angka dari data contoh fiktif di tangkapan layar. Ketuk baris mana pun di aplikasi untuk melihat transaksinya.",
+    flowTitle: "Satu transaksi, beberapa detik",
+    flow: [
+      ["Tekan +", "Tombol tambah selalu di kanan bawah, di bawah jempol. Bisa juga dari widget atau ikon aplikasi."],
+      ["Ketik nominal", "Form terbuka di nominal, dengan tombol 000. Mata uang asing dikonversi dengan kurs yang terlihat."],
+      ["Pilih kartu", "Sisa limit kartunya langsung terlihat sebelum disimpan. Keterangan yang sering dipakai muncul di bawahnya."],
+      ["Simpan", "Sisa uang, sisa limit, progres bonus, dan budget langsung berubah. Tidak ada total yang disimpan."],
+    ],
+    features: [
+      {
+        shot: "money-sheet",
+        title: "Satu angka yang bisa dipercaya",
+        body: "Papan biru di Beranda menunjukkan Sisa uang: uang sekarang ditambah piutang, dikurangi tagihan kartu. Transaksi pending, yang belum masuk tagihan kartu mana pun, tetap ikut mengurangi. Papan berubah merah kalau hasilnya minus. Ketuk Uang sekarang, dan wallet pembentuknya terbuka.",
+        link: "angka/sisa-uang/",
+      },
+      {
+        shot: "cards",
+        title: "Paham cara kerja kartu kredit",
+        body: "Limit gabungan untuk beberapa kartu dari satu bank, sisa limit dan tagihan yang memang bisa beda, cicilan yang menahan limit sebelum ditagih, dan nominal di tagihan untuk transaksi mata uang asing. Semuanya dihitung, bukan ditebak.",
+        link: "kartu/kartu-dan-akun/",
+      },
+      {
+        shot: "wallets",
+        title: "Uang di beberapa tempat",
+        body: "Rekening bank, dompet digital, uang tunai: masing-masing jadi wallet dengan saldo yang kamu isi sendiri. Pemasukan, transfer antar wallet, dan bayar kartu dari wallet tertentu menggerakkan saldo yang tepat.",
+        link: "uang/wallet/",
+      },
+      {
+        shot: "dashboard-bonus",
+        title: "Bonus kartu tidak terlewat",
+        body: "Banyak kartu memberi bonus kalau dipakai cukup sering atau cukup besar dalam sebulan. Sisaldo menghitung progresnya, tanpa biaya admin dan refund kalau kamu mau, dan menunjukkan transaksi mana yang masuk hitungan.",
+        link: "kartu/bonus/",
+      },
+      {
+        shot: "budgets",
+        title: "Budget yang menghitung sendiri",
+        body: "Budget dan kategori itu opsional. Kalau dipakai, budget menghitung dari kategori, dari teks di keterangan, atau dari kartu tertentu, jadi tidak ada yang perlu diisi tambahan waktu mencatat. Budget tidak pernah mengubah Sisa uang.",
+        link: "anggaran/budget/",
+      },
+      {
+        shot: "ledger",
+        title: "Riwayat yang bisa dicari",
+        body: "Satu bulan sekali tampil, dengan pencarian yang menemukan nominal dan nama kartu, dan filter per akun, kategori, jenis, atau tanggal. Satu ketukan membuka detail transaksi; edit dan hapus ada di sana.",
+        link: "transaksi/daftar-transaksi/",
+      },
+    ],
+    more: "Selengkapnya di panduan",
+    extrasTitle: "Juga ada",
+    extras: [
+      "Tujuh jenis transaksi: pengeluaran, talangin, bayar kartu, pemasukan, transfer, refund, cashback",
+      "Saran dari notifikasi bank dan SMS, jadi form sudah terisi; tetap kamu yang menyimpan",
+      "Widget layar utama dan pintasan dari ikon aplikasi",
+      "Cicilan: ubah transaksi jadi cicilan, tandai bulan yang sudah ditagih",
+      "Piutang dari transaksi talangin, per orang",
+      "Kurs otomatis untuk mata uang asing, dengan tanggalnya",
+      "Biaya admin ditandai otomatis dari teks atau kategori",
+      "Backup ke satu file, dan sync opsional lewat Google Drive kamu sendiri",
+      "Tampilan terang dan gelap, Bahasa Indonesia dan Inggris",
+    ],
+    safetyTitle: "Datamu tetap di HP kamu",
+    safety: [
+      ["Tanpa akun, tanpa server", "Tidak ada pendaftaran. Semua data ada di satu database di HP kamu, dan aplikasi bekerja penuh tanpa internet."],
+      ["Sync hanya kalau kamu mau", "Sync Google Drive baru jalan setelah kamu menghubungkannya, ke folder tersembunyi di Drive kamu sendiri."],
+      ["Saran, bukan otomatis", "Notifikasi dan SMS dibaca di HP, lalu ditawarkan sebagai form yang sudah terisi. Tidak ada yang tercatat tanpa kamu ketuk."],
+      ["Tidak ada total yang disimpan", "Setiap angka dihitung ulang dari daftar transaksi. Ketuk angkanya, dan transaksi pembentuknya terbuka."],
+    ],
+    specTitle: "Di balik layar",
+    specIntro: "Sisaldo adalah proyek pribadi yang dibangun dengan standar aplikasi produksi.",
+    spec: [
+      ["Aplikasi", "Expo dan React Native untuk Android"],
+      ["Database", "SQLite di HP, dengan log perubahan yang bisa digabung antar perangkat"],
+      ["Aturan hitungan", "Mesin hitung terpisah dari tampilan, ditulis test-first"],
+      ["Pengujian", `${tests} tes otomatis, wajib lulus sebelum rilis`],
+      ["Rilis", `${RELEASE.releases} rilis, versi saat ini ${RELEASE.version}`],
+    ],
+    galleryTitle: "Tampilan aplikasi",
+    installTitle: "Pasang Sisaldo",
+    installBody:
+      "Download APK versi terbaru, lalu buka file-nya di HP. Android akan minta izin memasang aplikasi dari luar Play Store; langkah lengkapnya ada di panduan.",
+    installPlay: "Sisaldo segera hadir di Google Play. Versi berikutnya dirilis lewat Play Store.",
+    installGuide: "Langkah memasang",
+    footer: "Sisaldo dibuat oleh Dicko. Semua nama, kartu, dan nominal di tangkapan layar adalah contoh fiktif.",
+    privacy: "Kebijakan privasi",
+    gallery: [
+      ["dashboard", "Beranda"],
+      ["ledger", "Transaksi"],
+      ["cards", "Kartu"],
+      ["tx-new", "Transaksi baru"],
+      ["tx-detail", "Detail transaksi"],
+      ["wallets", "Wallet"],
+      ["budgets", "Budget"],
+      ["settings", "Pengaturan"],
+      ["dashboard-dark", "Mode gelap"],
+    ],
+  },
+  en: {
+    title: "Sisaldo: the money really left, after every card bill",
+    description:
+      "An Android spending and credit-card tracker. Sisaldo works out what you genuinely have left after every card bill, installment and planned purchase. Everything stays on your phone.",
+    navGuide: "Guide",
+    otherLang: "Bahasa Indonesia",
+    download: "Download APK",
+    h1: "How much is really left, once every card is paid?",
+    lede: "Sisaldo answers on the first screen: the money in your bank and wallets, plus what people owe you, minus every card bill. No spreadsheet, no account, no server.",
+    ctaGuide: "Read the guide",
+    version: (v: string, size: string) => `Android 7 and up · version ${v} · ${size}`,
+    boardTitle: "How Left over adds up in the sample data",
+    boardLabel: "Left over",
+    boardLines: ["Current money", "Owed to you", "Owed on cards"],
+    boardNote: "Figures from the invented sample data in the screenshots. In the app, tap any line to see its transactions.",
+    flowTitle: "One transaction, a few seconds",
+    flow: [
+      ["Tap +", "Add is always at the bottom right, under your thumb. The widget and the app icon open it too."],
+      ["Type the amount", "The form opens on the amount, with a 000 key. A foreign amount converts at a rate you can see."],
+      ["Pick the card", "The room left on that card shows before you save. Your most used descriptions sit below."],
+      ["Save", "Left over, card room, bonus progress and budgets move at once. No total is ever stored."],
+    ],
+    features: [
+      {
+        shot: "money-sheet",
+        title: "One figure you can trust",
+        body: "The blue board on the Dashboard shows Left over: current money plus what you are owed, minus what you owe on cards. Pending rows, not on any card bill yet, still count against it. The board turns red when the answer is below zero. Tap Current money, and the wallets behind it open.",
+        link: "angka/sisa-uang/",
+      },
+      {
+        shot: "cards",
+        title: "It knows how cards really work",
+        body: "Shared limits for several cards from one bank, room left and amount owed that genuinely differ, installments that hold the limit before they are billed, and a statement amount for foreign charges. All worked out, never guessed.",
+        link: "kartu/kartu-dan-akun/",
+      },
+      {
+        shot: "wallets",
+        title: "Money in more than one place",
+        body: "A bank account, an e-wallet, cash: each one is a wallet with a figure you set yourself. Income, transfers between wallets, and paying a card from a chosen wallet move the right balance.",
+        link: "uang/wallet/",
+      },
+      {
+        shot: "dashboard-bonus",
+        title: "Never miss a card perk",
+        body: "Many cards pay a perk when you use them often enough or spend enough in a month. Sisaldo tracks the progress, leaving out bank fees and refunds if you like, and shows which transactions counted.",
+        link: "kartu/bonus/",
+      },
+      {
+        shot: "budgets",
+        title: "Budgets that count themselves",
+        body: "Budgets and categories are optional. When you use them, a budget counts by category, by text in the description, or by chosen cards, so there is nothing extra to fill in when you record. A budget never moves Left over.",
+        link: "anggaran/budget/",
+      },
+      {
+        shot: "ledger",
+        title: "A history you can search",
+        body: "One month at a time, with a search that finds amounts and card names, and filters by account, category, type or date. One tap opens a transaction's detail; editing and deleting live there.",
+        link: "transaksi/daftar-transaksi/",
+      },
+    ],
+    more: "More in the guide",
+    extrasTitle: "Also included",
+    extras: [
+      "Seven transaction types: spend, paid for someone, card payment, income, transfer, refund, cashback",
+      "Suggestions from bank notifications and SMS, as a prefilled form; you still save it",
+      "A home-screen widget and shortcuts from the app icon",
+      "Installments: convert a charge, mark the months as they are billed",
+      "Owed to you, from paid-for-someone rows, per person",
+      "Automatic exchange rates for foreign currencies, with their date",
+      "Bank fees marked for you from a text or a category",
+      "Backup to one file, and optional sync through your own Google Drive",
+      "Light and dark, Indonesian and English",
+    ],
+    safetyTitle: "Your data stays on your phone",
+    safety: [
+      ["No account, no server", "Nothing to sign up for. Everything lives in one database on your phone, and the app works fully offline."],
+      ["Sync only if you want it", "Google Drive sync starts only once you connect it, to a hidden folder in your own Drive."],
+      ["Suggestions, never automatic", "Notifications and SMS are read on the phone and offered as a prefilled form. Nothing is recorded until you tap."],
+      ["No total is ever stored", "Every figure is worked out again from the transactions. Tap it, and the rows that made it open."],
+    ],
+    specTitle: "Under the hood",
+    specIntro: "Sisaldo is a personal project built to the standard of a production app.",
+    spec: [
+      ["App", "Expo and React Native for Android"],
+      ["Database", "SQLite on the phone, with a change log that merges across devices"],
+      ["Figure rules", "An engine kept apart from the screens, written test-first"],
+      ["Testing", `${tests} automated tests, all green before every release`],
+      ["Releases", `${RELEASE.releases} releases, currently version ${RELEASE.version}`],
+    ],
+    galleryTitle: "Screens",
+    installTitle: "Install Sisaldo",
+    installBody:
+      "Download the newest APK and open it on your phone. Android asks for permission to install apps from outside the Play Store; the guide walks through it.",
+    installPlay: "Sisaldo is coming to Google Play. The next versions ship through the Play Store.",
+    installGuide: "How to install",
+    footer: "Sisaldo is built by Dicko. Every name, card and amount in the screenshots is invented.",
+    privacy: "Privacy policy",
+    gallery: [
+      ["dashboard", "Dashboard"],
+      ["ledger", "Transactions"],
+      ["cards", "Cards"],
+      ["tx-new", "New transaction"],
+      ["tx-detail", "Transaction detail"],
+      ["wallets", "Wallets"],
+      ["budgets", "Budgets"],
+      ["settings", "Settings"],
+      ["dashboard-dark", "Dark theme"],
+    ],
+  },
+}[lang];
+
+const rp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
+const lines: [string, string, string][] = [
+  [T.boardLines[0], "", rp(BOARD.current)],
+  [T.boardLines[1], "+", rp(BOARD.owed)],
+  [T.boardLines[2], "−", rp(BOARD.cards)],
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{T.title}</title>
+    <meta name="description" content={T.description} />
+    <meta name="theme-color" content="#1E43C5" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="alternate" hreflang="id" href={`https://dickofn.github.io${base}`} />
+    <link rel="alternate" hreflang="en" href={`https://dickofn.github.io${base}en/`} />
+    <meta property="og:title" content={T.title} />
+    <meta property="og:description" content={T.description} />
+    <link rel="preload" href={`${base}fonts/archivo-var.woff2`} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href={home}><Image src={logo} alt="" width={32} height={32} />Sisaldo</a>
+      <nav>
+        <a href={guide}>{T.navGuide}</a>
+        <a href={other} hreflang={lang === "en" ? "id" : "en"} lang={lang === "en" ? "id" : "en"}>{T.otherLang}</a>
+        <a class="bar-download" href={APK_URL}>{T.download}</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="board">
+        <div class="board-copy">
+          <h1>{T.h1}</h1>
+          <p class="lede">{T.lede}</p>
+          <p class="ctas">
+            <a class="btn btn-action" href={APK_URL}>{T.download}</a>
+            <a class="btn btn-ghost" href={guide}>{T.ctaGuide}</a>
+          </p>
+          <p class="fine">{T.version(RELEASE.version, RELEASE.size)}</p>
+        </div>
+
+        <figure class="tally">
+          <figcaption class="visually-hidden">{T.boardTitle}</figcaption>
+          <dl>
+            {
+              lines.map(([label, sign, figure]) => (
+                <div class="tally-line">
+                  <dt>{label}</dt>
+                  <dd>
+                    <span class="sign" aria-hidden="true">
+                      {sign}
+                    </span>
+                    {figure}
+                  </dd>
+                </div>
+              ))
+            }
+            <div class="tally-total">
+              <dt>{T.boardLabel}</dt>
+              <dd>{rp(BOARD.left)}</dd>
+            </div>
+          </dl>
+          <p class="tally-note">{T.boardNote}</p>
+        </figure>
+
+        <div class="board-phone">
+          <Shot name="dashboard" lang={lang} alt={T.features[0].title} marks={false} eager max={330} class="phone" />
+        </div>
+      </section>
+
+      <section class="flow">
+        <h2>{T.flowTitle}</h2>
+        <ol>
+          {
+            T.flow.map(([title, body]) => (
+              <li>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="features">
+        {
+          T.features.map((f) => (
+            <article class="feature">
+              <div class="feature-copy">
+                <h2>{f.title}</h2>
+                <p>{f.body}</p>
+                <a class="more" href={`${home}panduan/${f.link}`}>
+                  {T.more}
+                </a>
+              </div>
+              <Shot name={f.shot} lang={lang} alt={f.title} marks={false} max={300} class="feature-shot" />
+            </article>
+          ))
+        }
+        <div class="extras">
+          <h2>{T.extrasTitle}</h2>
+          <ul>
+            {T.extras.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="safety">
+        <h2>{T.safetyTitle}</h2>
+        <dl>
+          {
+            T.safety.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="gallery" id="tampilan">
+        <h2>{T.galleryTitle}</h2>
+        <div class="gallery-strip" tabindex="0" role="region" aria-label={T.galleryTitle}>
+          {T.gallery.map(([name, label]) => <Shot name={name} lang={lang} alt={label} caption={label} marks={false} max={240} />)}
+        </div>
+      </section>
+
+      <section class="spec">
+        <div class="spec-head">
+          <h2>{T.specTitle}</h2>
+          <p>{T.specIntro}</p>
+        </div>
+        <table>
+          <tbody>
+            {
+              T.spec.map(([k, v]) => (
+                <tr>
+                  <th scope="row">{k}</th>
+                  <td>{v}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section class="install" id="pasang">
+        <div class="install-copy">
+          <h2>{T.installTitle}</h2>
+          <p>{T.installBody}</p>
+          <p class="play">{T.installPlay}</p>
+        </div>
+        <div class="install-actions">
+          <a class="btn btn-action" href={APK_URL}>{T.download} {RELEASE.version}</a>
+          <a class="btn btn-ghost" href={install}>{T.installGuide}</a>
+          <p class="fine">{T.version(RELEASE.version, RELEASE.size)}</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>{T.footer}</p>
+      <p class="foot-links">
+        <a href={guide}>{T.navGuide}</a>
+        <a href={`${base}privacy.html`}>{T.privacy}</a>
+        <a href={other} lang={lang === "en" ? "id" : "en"}>{T.otherLang}</a>
+        <a href="mailto:dickofn@gmail.com">dickofn@gmail.com</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Archivo";
+    font-display: swap;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    src: url("/sisaldo-app/fonts/archivo-var.woff2") format("woff2");
+  }
+
+  :root {
+    --board: #1e43c5;
+    --on-board: #ffffff;
+    --on-board-muted: #cbd6ff;
+    --board-rule: rgb(255 255 255 / 0.24);
+    --action: #f8c51c;
+    --action-hover: #ffd84a;
+    --on-action: #141b33;
+    --ink: #0f1730;
+    --muted: #515b78;
+    --wall: #f1f3f9;
+    --panel: #ffffff;
+    --wash: #ebeef6;
+    --rule: #e1e5ef;
+    --link: #1e43c5;
+    --pad: clamp(16px, 2.4vw, 52px);
+    --pin: #f8c51c;
+    --on-pin: #141b33;
+    --shot-border: transparent;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--wall);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1.5px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 780;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The bar sits on the board, so the page opens as one coloured field. */
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 1rem;
+    padding: 14px var(--pad);
+    background: var(--board);
+    color: var(--on-board);
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 800;
+    font-stretch: 118%;
+  }
+  .brand img {
+    border-radius: 8px;
+    outline: 1.5px solid var(--board-rule);
+  }
+  .bar nav {
+    display: flex;
+    align-items: center;
+    gap: 8px clamp(14px, 2vw, 28px);
+    flex-wrap: wrap;
+  }
+  .bar nav a {
+    color: var(--on-board);
+    text-decoration: none;
+    font-weight: 640;
+    white-space: nowrap;
+  }
+  .bar nav a:hover {
+    text-decoration: underline;
+  }
+  .bar .bar-download {
+    background: var(--action);
+    color: var(--on-action);
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+  .bar .bar-download:hover {
+    text-decoration: none;
+    background: var(--action-hover);
+  }
+
+  /* The first viewport is the app's own painted board. */
+  .board {
+    background: var(--board);
+    color: var(--on-board);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) auto;
+    grid-template-areas: "copy tally phone";
+    align-items: center;
+    gap: clamp(24px, 4vw, 72px);
+    padding: clamp(28px, 4.5vw, 72px) var(--pad) clamp(40px, 5.5vw, 88px);
+    border-radius: 0 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px);
+  }
+  .board-copy {
+    grid-area: copy;
+  }
+  .board h1 {
+    font-size: clamp(2.2rem, 4.4vw, 4.4rem);
+    font-stretch: 112%;
+    max-width: 15ch;
+  }
+  .lede {
+    font-size: clamp(1.08rem, 1.3vw, 1.3rem);
+    color: var(--on-board-muted);
+    max-width: 50ch;
+    margin: 1.25rem 0 0;
+  }
+  .ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 1.75rem 0 0;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 14px;
+    font-weight: 760;
+    font-size: 1.05rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 160ms ease-out,
+      transform 160ms ease-out;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-action {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .btn-action:hover {
+    background: var(--action-hover);
+  }
+  .btn-ghost {
+    color: var(--on-board);
+    border: 2px solid var(--board-rule);
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .fine {
+    margin: 0.9rem 0 0;
+    font-size: 0.9rem;
+    color: var(--on-board-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The sum the owner used to do in a spreadsheet: one figure at the end of
+     every line, the answer under a thick painted rule. */
+  .tally {
+    grid-area: tally;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .tally dl {
+    margin: 0;
+  }
+  .tally-line,
+  .tally-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--board-rule);
+  }
+  .tally dt {
+    color: var(--on-board-muted);
+    font-weight: 600;
+  }
+  .tally dd {
+    margin: 0;
+    font-weight: 720;
+    font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+    font-stretch: 104%;
+    white-space: nowrap;
+  }
+  .tally .sign {
+    display: inline-block;
+    width: 1.1em;
+    color: var(--action);
+    text-align: center;
+  }
+  .tally-total {
+    border-bottom: 0;
+    border-top: 6px solid var(--action);
+    margin-top: -1px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding-top: 1rem;
+  }
+  .tally-total dt {
+    color: var(--on-board);
+    font-size: 1.1rem;
+  }
+  .tally-total dd {
+    font-size: clamp(2.3rem, 4.2vw, 4rem);
+    font-weight: 800;
+    font-stretch: 116%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .tally-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    color: var(--on-board-muted);
+    max-width: 44ch;
+  }
+  .board-phone {
+    grid-area: phone;
+    justify-self: end;
+  }
+  .board-phone .shot {
+    margin: 0;
+    width: clamp(220px, 20vw, 320px);
+  }
+  .board-phone .shot-frame,
+  .feature-shot .shot-frame,
+  .gallery-strip .shot-frame {
+    border: 6px solid var(--ink);
+    border-radius: 34px;
+  }
+
+  /* Sections on the wall. */
+  main > section:not(.board) {
+    padding: clamp(48px, 7vw, 112px) var(--pad) 0;
+  }
+  main > section > h2,
+  .features h2,
+  .spec h2,
+  .install h2 {
+    font-size: clamp(1.75rem, 3vw, 2.8rem);
+    font-stretch: 110%;
+  }
+
+  .flow ol {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    counter-reset: step;
+    background: var(--panel);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .flow li {
+    counter-increment: step;
+    padding: 28px 26px 30px;
+    border-right: 1px solid var(--rule);
+  }
+  .flow li:last-child {
+    border-right: 0;
+  }
+  .flow li::before {
+    content: counter(step);
+    display: inline-grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 10px;
+    background: var(--board);
+    color: var(--on-board);
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .flow h3 {
+    font-size: 1.3rem;
+    font-stretch: 108%;
+  }
+  .flow p {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr));
+    gap: clamp(20px, 2.4vw, 36px);
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    background: var(--panel);
+    border-radius: 26px;
+    padding: clamp(24px, 3vw, 48px);
+  }
+  .feature-copy p {
+    max-width: 58ch;
+    color: var(--muted);
+    font-size: 1.08rem;
+    margin: 1rem 0 1.25rem;
+  }
+  .features .feature h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  }
+  .more {
+    font-weight: 700;
+  }
+  .feature-shot {
+    margin: 0;
+    width: clamp(200px, 15vw, 260px);
+  }
+
+  .extras {
+    grid-column: 1 / -1;
+    padding-top: clamp(24px, 3vw, 48px);
+  }
+  .extras ul {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 0 2rem;
+  }
+  .extras li {
+    padding: 0.85rem 0 0.85rem 1.6rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .extras li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.4rem;
+    width: 0.8rem;
+    height: 5px;
+    border-radius: 2px;
+    background: var(--board);
+  }
+
+  .safety {
+    margin-top: clamp(48px, 7vw, 112px);
+    background: var(--ink);
+    color: #eef1fa;
+    padding-bottom: clamp(48px, 7vw, 112px) !important;
+  }
+  .safety dl {
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 2rem clamp(24px, 3vw, 48px);
+  }
+  .safety dt {
+    font-weight: 760;
+    font-size: 1.2rem;
+    font-stretch: 106%;
+    padding-top: 1rem;
+    border-top: 6px solid var(--action);
+  }
+  .safety dd {
+    margin: 0.5rem 0 0;
+    color: #9aa5c6;
+  }
+
+  .gallery-strip {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 1.5rem 0 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--board) var(--wash);
+  }
+  .gallery-strip .shot {
+    flex: 0 0 auto;
+    width: clamp(180px, 14vw, 240px);
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .gallery-strip figcaption {
+    font-weight: 640;
+    color: var(--muted);
+  }
+
+  .spec {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 4vw, 72px);
+    align-items: start;
+  }
+  .spec-head p {
+    color: var(--muted);
+    max-width: 44ch;
+    margin: 1rem 0 0;
+  }
+  .spec table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border-radius: 20px;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec th,
+  .spec td {
+    text-align: left;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .spec tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  .spec th {
+    font-weight: 700;
+    white-space: nowrap;
+    width: 1%;
+  }
+  .spec td {
+    color: var(--muted);
+  }
+
+  main > section.install {
+    margin: clamp(48px, 7vw, 112px) var(--pad) 0;
+    padding: clamp(28px, 5vw, 72px);
+    background: var(--board);
+    color: var(--on-board);
+    border-radius: 26px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+  .install-copy p {
+    color: var(--on-board-muted);
+    max-width: 60ch;
+    margin: 1rem 0 0;
+    font-size: 1.1rem;
+  }
+  .install .play {
+    color: var(--on-board);
+    font-weight: 640;
+  }
+  .install-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .install-actions .fine {
+    flex-basis: 100%;
+  }
+
+  .foot {
+    padding: clamp(40px, 5vw, 72px) var(--pad) 48px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .foot p {
+    margin: 0 0 0.6rem;
+    max-width: 90ch;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+
+  @media (max-width: 1180px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "copy phone"
+        "tally phone";
+    }
+  }
+  @media (max-width: 760px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "copy"
+        "tally"
+        "phone";
+    }
+    .board-phone {
+      justify-self: center;
+    }
+    .board-phone .shot {
+      width: min(280px, 78vw);
+    }
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feature-shot {
+      justify-self: center;
+      width: min(260px, 74vw);
+    }
+    .flow li {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .flow li:last-child {
+      border-bottom: 0;
+    }
+    .spec,
+    main > section.install {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .bar nav {
+      gap: 8px 14px;
+      font-size: 0.95rem;
+    }
+    .ctas .btn,
+    .install-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+  }
+</style>

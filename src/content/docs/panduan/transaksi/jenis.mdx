@@ -1,0 +1,87 @@
+---
+title: Jenis transaksi
+description: Kenali tujuh jenis transaksi, kolom yang diminta masing-masing, dan angka mana yang ikut bergerak.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Setiap transaksi punya satu jenis. Jenis menentukan kolom apa yang diminta form dan angka mana yang berubah waktu transaksi disimpan. Sembilan dari sepuluh transaksi adalah **Pengeluaran**, jadi form selalu dibuka di jenis itu.
+
+## Memilih jenis
+
+<Steps>
+
+1. Di form **Transaksi baru**, ketuk tombol **Jenis** di kiri atas, di sebelah tombol tutup.
+
+2. Lembar **Jenis** terbuka. Setiap baris punya nama dan satu kalimat yang menjelaskan jenis itu.
+
+   <Shot name="tx-kinds" alt="Lembar Jenis terbuka di atas form: Pengeluaran (terpilih), Talangin, Bayar kartu, Pemasukan, Transfer, Refund, dan Cashback / bonus, masing-masing dengan satu kalimat penjelasan" marks={false} />
+
+3. Ketuk jenis yang kamu mau. Lembar tertutup, dan satu bagian form berganti mengikuti jenisnya. Nominal, keterangan, dan tanggal tetap seperti yang sudah kamu isi.
+
+</Steps>
+
+Jenis yang tidak bisa disimpan tidak ditawarkan. **Bayar kartu** baru muncul setelah kamu punya kartu kredit, dan **Transfer** baru muncul setelah kamu punya dua wallet. Kalau belum ada akun sama sekali, hanya **Pemasukan** (dan **Transfer**, kalau ada dua wallet) yang bisa dipilih.
+
+## Tujuh jenis dan kolomnya
+
+| Jenis | Kalimat di layar | Kolom yang diminta |
+|---|---|---|
+| **Pengeluaran** | Kamu beli sesuatu. | **Akun** |
+| **Talangin** | Kamu bayarin dulu, nanti diganti. | **Buat siapa**, lalu **Akun** |
+| **Bayar kartu** | Bayar tagihan kartu dari wallet. | **Akun** (kartu kredit saja), lalu **Bayar dari** |
+| **Pemasukan** | Uang masuk ke wallet. | **Masuk ke** |
+| **Transfer** | Pindah uang antar wallet. | **Dari** dan **Ke** |
+| **Refund** | Uang balik dari pembelian. | **Akun** |
+| **Cashback / bonus** | Kartu atau toko kasih uang balik. | **Akun** |
+
+**Bayar dari** dan **Masuk ke** hanya muncul kalau kamu punya dua wallet atau lebih. Dengan satu wallet, jawabannya cuma satu, jadi form langsung memakainya tanpa bertanya. **Pemasukan** dan **Transfer** tidak memakai kartu, jadi tidak ada **Detail lain** untuk keduanya, dan **Transfer** selalu dalam rupiah.
+
+## Angka yang bergerak
+
+Aturannya satu: **transaksi menggerakkan wallet yang ia sebut, atau tidak sama sekali.** Kartu kredit tidak pernah menyentuh wallet. Akun cash atau debit menyentuh wallet hanya kalau di akun itu kamu atur **Ambil dari** sebuah wallet (lihat [Kartu dan akun](/sisaldo-app/panduan/kartu/kartu-dan-akun/)).
+
+| Transaksi | Saldo wallet | Tagihan kartu | Piutang | Sisa uang |
+|---|---|---|---|---|
+| **Pengeluaran** di kartu | - | naik | - | turun |
+| **Pengeluaran** di cash atau debit, ambil dari X | X turun | - | - | turun |
+| **Pengeluaran** di cash atau debit, **Tidak ada, catat saja** | - | - | - | - |
+| **Talangin** di kartu | - | naik | naik | tetap |
+| **Talangin**, ambil dari X | X turun | - | naik | tetap |
+| **Talangin**, **Tidak ada, catat saja** | - | - | hanya tercatat | - |
+| **Bayar kartu**, bayar dari X | X turun | turun | - | tetap |
+| **Refund** atau **Cashback / bonus** di kartu | - | turun | - | naik |
+| **Refund** atau **Cashback / bonus**, ambil dari X | X naik | - | - | naik |
+| **Pemasukan**, masuk ke X | X naik | - | - | naik |
+| **Transfer** dari X ke Y | X turun, Y naik | - | - | tetap |
+
+Baris **Talangin** perlu sedikit penjelasan. Uang yang kamu talangin dari kartu atau wallet memang keluar, tapi orangnya utang ke kamu, jadi **Piutang** naik sebesar itu dan **Sisa uang** tidak berubah. Talangin yang tidak mengambil dari wallet mana pun tetap muncul di daftar **Piutang**, tapi tidak dihitung di **Sisa uang**, karena uang sekarang yang kamu isi sendiri sudah mencerminkannya. Cara menandai sudah dibayar ada di [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/).
+
+<Aside type="note">
+Transaksi **Pending** (tanpa tanggal) belum menggerakkan wallet mana pun sampai kamu isi tanggalnya. Satu pengecualian: **Bayar kartu** langsung mengurangi saldo wallet, pending atau tidak. Lihat [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
+</Aside>
+
+## Kapan pakai yang mana
+
+| Situasi | Jenis |
+|---|---|
+| Belanja pakai kartu atau cash | **Pengeluaran** |
+| Bayarin tiket teman, nanti diganti | **Talangin** |
+| Bayar tagihan kartu dari rekening | **Bayar kartu** (lihat [Bayar tagihan kartu](/sisaldo-app/panduan/kartu/bayar-kartu/)) |
+| Gaji, hasil jualan, uang masuk lain | **Pemasukan** (lihat [Pemasukan dan transfer](/sisaldo-app/panduan/uang/pemasukan-dan-transfer/)) |
+| Top up dompet digital dari rekening | **Transfer** |
+| Barang dikembalikan, uangnya balik ke kartu | **Refund** |
+| Cashback dari bank, poin yang dicairkan | **Cashback / bonus** |
+
+Untuk refund yang masih ditunggu, lebih enak pakai **Tunggu refund** di pengeluaran aslinya: Sisaldo membuat refund pending yang terhubung ke pengeluaran itu (lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/#aksi-lain)).
+
+## Mengganti jenis transaksi yang sudah tersimpan
+
+Buka transaksinya di tab **Transaksi**. Di bagian edit cepat di bawah lembar detail ada tombol **Jenis** yang sama; ketuk, pilih jenis baru, lalu **Simpan**.
+
+<Shot name="tx-detail" alt="Lembar detail transaksi Refund Toko Amara, dengan tombol Jenis berisi Refund di bagian edit cepat" marks={[null, null, null, 1]} />
+
+Kalau jenis baru butuh kolom yang belum diisi (misalnya **Talangin** tanpa nama orang), edit cepat memberi tahu: **Harus ada orangnya. Pakai Edit untuk pilih buat siapa.** Bagian dari cicilan tidak bisa diganti jenisnya; lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).

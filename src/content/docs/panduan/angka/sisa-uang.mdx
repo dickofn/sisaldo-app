@@ -1,0 +1,100 @@
+---
+title: Cara Sisa uang dihitung
+description: Dari mana angka Sisa uang di Beranda berasal, dihitung langkah demi langkah dengan angka contoh.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+**Sisa uang** menjawab satu pertanyaan: kalau semua tagihan kartu dibayar dan semua piutang kembali, berapa uang kamu? Angkanya dihitung dari tiga atau empat angka yang tampil tepat di bawahnya, jadi kamu selalu bisa memeriksanya sendiri.
+
+```
+Sisa uang = Uang sekarang + Piutang − Tagihan kartu − Cicilan belum ditagih
+```
+
+Baris **Cicilan belum ditagih** cuma muncul di papan kalau ada cicilan yang bulannya belum ditagih bank.
+
+## Contoh dari papan Beranda
+
+<Shot name="dashboard" alt="Papan Beranda: Sisa uang Rp 6.029.000, Uang sekarang Rp 12.750.000, Piutang + Rp 750.000, Tagihan kartu − Rp 7.471.000, dan catatan 2 transaksi pending" marks={[1, 2, 3, 4, null]} />
+
+| | Baris di papan | Nominal |
+|---|---|---|
+| <span class="pin">2</span> | **Uang sekarang** | Rp 12.750.000 |
+| <span class="pin">3</span> | + **Piutang** | Rp 750.000 |
+| <span class="pin">4</span> | − **Tagihan kartu** | Rp 7.471.000 |
+| | − **Cicilan belum ditagih** | tidak ada, jadi barisnya tidak tampil |
+| <span class="pin">1</span> | = **Sisa uang** | **Rp 6.029.000** |
+
+## Dari mana tiap angka berasal
+
+### Uang sekarang
+
+Total saldo semua wallet. Di contoh: Rekening bank Rp 11.500.000 + Dompet digital Rp 1.250.000 = **Rp 12.750.000**. Saldo tiap wallet adalah angka terakhir yang kamu isi, ditambah transaksi yang menyebut wallet itu sejak itu. Lihat [Wallet dan uang sekarang](/sisaldo-app/panduan/uang/wallet/).
+
+### Piutang
+
+Talangin yang belum dibayar balik, yang dibayar dengan kartu kredit atau dari wallet.
+
+| Orang | Nominal | Dihitung? | Kenapa |
+|---|---|---|---|
+| Rani | Rp 750.000 | ya | Dibayar dengan kartu Harbour Platinum, jadi sudah masuk Tagihan kartu. Menambahkannya lagi di sini membuat Sisa uang tetap sama. |
+| Bagas | Rp 150.000 | tidak | Ditalangin cash dari akun yang tidak mengambil dari wallet. Uang sekarang yang kamu isi sudah tidak termasuk uang itu. |
+| **Piutang di papan** | **Rp 750.000** | | |
+
+Lihat [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/).
+
+### Tagihan kartu
+
+Total tagihan semua kartu kredit: setiap pengeluaran dan talangin di kartu, dikurangi refund, cashback, dan pembayaran kartu. **Transaksi pending ikut dihitung**, karena itu uang yang sudah kamu putuskan untuk dibelanjakan.
+
+| Kartu | Sudah ditagih | Pending | Tagihan |
+|---|---|---|---|
+| Aurora Visa | Rp 76.000 | Rp 480.000 (Tiket Bus Antar Kota) | Rp 556.000 |
+| Nimbus Mastercard | Rp 1.985.000 | Rp 650.000 (Servis AC tahunan) | Rp 2.635.000 |
+| Harbour Platinum | Rp 4.280.000 | - | Rp 4.280.000 |
+| **Tagihan kartu** | | | **Rp 7.471.000** |
+
+Angka per kartu sama dengan **Tagihan kartu ini** di tab **Kartu**. Lihat [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/) dan [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
+
+### Cicilan belum ditagih
+
+Bulan cicilan yang belum ditagih bank. Belum jadi tagihan kamu, tapi uangnya sudah pasti keluar, jadi Sisa uang tetap menguranginya di baris sendiri. Dengan begitu **Tagihan kartu** di papan tetap sama dengan tab **Kartu**. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
+
+## Yang mengubah Sisa uang
+
+| Transaksi | Sisa uang |
+|---|---|
+| **Pengeluaran** di kartu kredit (ada tanggal atau pending) | turun |
+| **Pengeluaran** di akun cash atau debit yang **Ambil dari** wallet | turun, setelah ada tanggal |
+| **Pengeluaran** di akun cash dengan **Tidak ada, catat saja** | tidak berubah |
+| **Pemasukan** | naik, setelah ada tanggal |
+| **Refund** atau **Cashback / bonus** di kartu | naik |
+| **Talangin** | sama |
+| **Bayar kartu** | sama: wallet turun, tagihan kartu turun dengan nominal yang sama |
+| **Transfer** | sama: uangnya cuma pindah wallet |
+| Update saldo wallet | naik atau turun sebesar selisihnya |
+
+Budget, kategori, bonus kartu, dan tanda biaya admin tidak pernah mengubah Sisa uang. Semuanya cuma cara lain melihat transaksi yang sama.
+
+<Aside type="note" title="Kalau Sisa uang minus">
+Papan biru berubah jadi merah kalau Sisa uang di bawah nol: tagihan kartu kamu lebih besar dari uang dan piutang yang ada. Nol tetap biru.
+</Aside>
+
+## Memeriksa angkanya sendiri
+
+Setiap baris di papan bisa di-tap untuk melihat dari mana angkanya datang.
+
+<Steps>
+
+1. Tap pensil di **Uang sekarang** untuk melihat saldo tiap wallet dan baris penjelasannya.
+
+2. Tap **Piutang** untuk scroll ke daftar per orang, lalu tap orangnya untuk melihat transaksinya.
+
+3. Tap **Tagihan kartu** untuk membuka tab **Kartu** dengan tagihan per kartu. Tap nama kartunya untuk melihat transaksinya.
+
+</Steps>
+
+Sisaldo tidak menyimpan angka total di mana pun. Setiap saldo, sisa limit, dan tagihan dihitung ulang dari transaksi kamu setiap kali ditampilkan, jadi angka di satu layar tidak bisa tidak cocok dengan layar lain. Widget di layar HP menampilkan Sisa uang yang sama. Lihat [Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/).

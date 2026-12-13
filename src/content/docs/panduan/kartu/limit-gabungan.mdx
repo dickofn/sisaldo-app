@@ -1,0 +1,73 @@
+---
+title: Limit gabungan
+description: Gabungkan dua kartu atau lebih yang memakai satu limit dari bank, supaya sisa limitnya dihitung bersama.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Beberapa bank memberi satu limit untuk dua kartu atau lebih. Belanja di kartu mana pun mengurangi limit yang sama. Di Sisaldo, kartu-kartu itu dimasukkan ke satu **limit gabungan**, jadi sisa limitnya dihitung bersama, bukan per kartu.
+
+Di contoh, Aurora Visa dan Nimbus Mastercard memakai limit gabungan **Everyday cards** sebesar Rp 30.000.000. Keduanya sudah terpakai Rp 2.061.000, jadi sisa limitnya Rp 27.939.000, dan angka itu yang muncul di bawah **Akun** waktu kamu memilih salah satu kartunya di form.
+
+## Membuat limit gabungan
+
+Limit gabungan dibuat dari editor kartunya sendiri.
+
+<Steps>
+
+1. Buka **Pengaturan** › **Akun**, lalu ketuk salah satu kartu.
+
+2. Di **Limit gabung dengan** <span class="pin">1</span>, ketuk kartu lain yang berbagi limit dengannya.
+
+   <Shot name="account-editor" alt="Editor akun Aurora Visa dengan Limit gabung dengan berisi Tidak, pakai limit sendiri, Everyday cards (terpilih), dan Harbour Platinum" marks={[null, null, 1]} />
+
+3. Di bawahnya muncul kalimat seperti **Kalau disimpan, kedua kartu masuk limit gabungan baru "Aurora Visa dan Nimbus Mastercard" sebesar Rp 25.000.000.** Limitnya diambil dari limit yang lebih besar di antara kedua kartu.
+
+4. Ketuk **Simpan**. Ganti nama dan limitnya nanti kalau perlu (lihat di bawah).
+
+</Steps>
+
+| Pilihan di **Limit gabung dengan** | Hasilnya |
+|---|---|
+| **Tidak, pakai limit sendiri** | Kartu ini memakai **Limit**-nya sendiri. |
+| Nama limit gabungan, misalnya **Everyday cards** | Kartu ini masuk ke limit gabungan yang sudah ada. |
+| Nama kartu lain, misalnya **Harbour Platinum** | Membuat limit gabungan baru dari kedua kartu. |
+
+Yang ditawarkan sebagai kartu lain hanya kartu kredit yang aktif dan belum punya limit gabungan. Untuk kartu ketiga, pilih nama limit gabungannya, bukan nama kartunya.
+
+## Mengubah nama dan limit
+
+<Steps>
+
+1. Buka **Pengaturan** › **Akun**. Bagian **Limit gabungan** <span class="pin">1</span> ada di bawah daftar akun.
+
+   <Shot name="accounts" alt="Halaman Akun dengan bagian Limit gabungan berisi Everyday cards, Rp 30.000.000, 2 kartu" marks={[null, null, 1]} />
+
+2. Ketuk limit gabungannya. Editor **Edit limit gabungan** terbuka.
+
+3. Ubah **Nama** atau **Limit gabungan**, lalu ketuk **Simpan**.
+
+</Steps>
+
+Di editor yang sama ada **Hapus**. Menghapus limit gabungan tidak menghapus kartunya: setiap kartu kembali ke limitnya sendiri. Untuk mengeluarkan satu kartu saja, buka kartunya dan pilih **Tidak, pakai limit sendiri**.
+
+## Cara angkanya dihitung
+
+| Angka | Untuk kartu di limit gabungan |
+|---|---|
+| Sisa limit | **Limit gabungan** dikurangi pemakaian semua kartu di dalamnya. **Limit** masing-masing kartu tidak dipakai selama kartu itu ada di limit gabungan, tapi tetap tersimpan untuk kalau kartunya keluar. |
+| Tagihan | Tetap per kartu. Setiap kartu punya **Tagihan kartu ini** dan tombol **Bayar** sendiri, karena bank menagih tiap kartu terpisah. |
+| Bonus kartu | Tetap per kartu. |
+
+Di tab **Kartu**, limit gabungan tampil sebagai satu kotak dengan satu garis pemakaian <span class="pin">1</span>. Garisnya terdiri dari potongan warna tiap kartu, jadi kelihatan kartu mana yang memakai paling banyak. Di bawahnya, setiap kartu punya bagiannya sendiri dengan nama dan titik warnanya.
+
+<Shot name="cards" alt="Tab Kartu: kotak Everyday cards dengan sisa Rp 27.939.000, terpakai Rp 2.061.000 dari Rp 30.000.000, dan garis pemakaian berwarna biru dan ungu" marks={[1]} />
+
+Ketuk nama limit gabungan untuk membuka tab **Transaksi** dengan chip **Kartu: Everyday cards**, berisi transaksi semua kartu di limit itu. Ketuk nama satu kartu untuk melihat transaksi kartu itu saja.
+
+<Aside type="note">
+Limit gabungan hanya mengubah cara sisa limit dihitung. **Sisa uang** dan **Tagihan kartu** di **Beranda** tidak berubah, ada limit gabungan atau tidak. Lebih lanjut di [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/).
+</Aside>

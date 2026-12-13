@@ -1,0 +1,87 @@
+---
+title: Pending transactions
+description: What a pending transaction is, which figures already count it and which do not, and how to give it a date.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+A **Pending** transaction is one with no date: you have decided to spend the money, but the card has not been charged yet. A ticket booked but not yet taken off the card, or a service bill you know is coming this month, are examples. You choose it under **Date › Pending** when you record the transaction.
+
+One rule decides everything: **figures about your money count pending transactions; figures about a card do not.**
+
+## Which figures count pending
+
+| Figure | Pending | Dated |
+|---|---|---|
+| **Owed on cards** and **Owed on this card** | counted | counted |
+| **Left over** | counted | counted |
+| **Limit left** | not counted | counted |
+| **Bonus progress** | not counted | counted |
+| **Budgets**, **Spending by category**, **Today** | not counted | counted |
+| A wallet's balance | not counted, except a **Card payment** | counted |
+
+Why the difference? Limit left is a fact about the card: the bank takes a charge off the limit only once it has really landed. What you owe is a fact about your money: a spend you have decided on still has to be paid, landed or not. Both figures are right, and they are not meant to match.
+
+## An example: Aurora Visa
+
+Aurora Visa has one pending transaction, Tiket Bus Antar Kota for Rp 480.000.
+
+| Figure | Amount | Includes the bus ticket? |
+|---|---|---|
+| Charged so far | Rp 76.000 | no |
+| **Owed on this card** | Rp 556.000 | yes: Rp 76.000 + Rp 480.000 |
+| What it uses of **Everyday cards** | Rp 76.000 from Aurora Visa | no |
+
+When you pay the card, both figures are offered as buttons:
+
+<Shot name="card-pay" alt="The Card payment form for Aurora Visa with two buttons, Charged so far Rp 76.000 and Including pending Rp 556.000, then a note that paying the larger figure leaves the card in credit" marks={[1, 2, null]} />
+
+| Button | What it means |
+|---|---|
+| **Charged so far** <span class="pin">1</span> | Dated transactions only. This is usually what the bank's statement shows. |
+| **Including pending** <span class="pin">2</span> | Plus the pending transactions. Paying this now leaves the card in credit until those pending transactions land. |
+
+## Where pending transactions show
+
+<Shot name="ledger" alt="The Transactions tab for December 2026: a Pending group at the top holding Tiket Bus Antar Kota Rp 480.000 and Servis AC tahunan Rp 650.000, total Rp 1.130.000" marks={[null, null, null, 1]} />
+
+| Place | What shows |
+|---|---|
+| The Dashboard board | `Includes 2 pending transactions not yet on any card statement.` |
+| The **Cards** tab | `Includes 1 pending transaction not yet charged.` under each card's amount owed |
+| The **Transactions** tab | A **Pending** group <span class="pin">1</span> at the top, with its total (Rp 1.130.000 in the example) |
+| The **Status** filter in Transactions | **Pending** or **Dated** |
+
+## Giving it a date
+
+Once the bank charges it, give it a date so it counts against the limit too.
+
+<Steps>
+
+1. Open the transaction in the **Transactions** tab.
+
+2. Tap **Set to today**. Sisaldo first explains what changes: the transaction already counts toward your money, and with a date it also counts against the card's limit.
+
+3. Confirm. The transaction moves from the **Pending** group to today's date.
+
+</Steps>
+
+If the bank charged it on another day, tap **Edit** and choose **Other date**. See [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/).
+
+## Pending in other types
+
+| Pending transaction | What happens |
+|---|---|
+| A refund from **Expect a refund** | Recorded as a pending refund, such as `Refund: Toko Amara`. What the card owes already drops; limit left does not yet. Tap **Refund received** when the money comes back. |
+| **Duplicate** | The copy can be made pending straight away |
+| **Income** or **Transfer** | No wallet moves until it has a date |
+| **Spend** on a cash or debit account that **Takes from** a wallet | The wallet does not move until it has a date |
+| **Spend** on a cash account set to **Nothing, record only** | A record either way, dated or pending |
+| **Card payment** | The wallet goes down and what the card owes drops at once. Limit left goes up only once it has a date. |
+
+<Aside type="note" title="An installment month not billed yet is not pending">
+An installment month the bank has not billed has no date either, but its rule is the reverse: it already holds the limit, and is not owed yet. Tap **Billed today** when the bank bills it. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
+</Aside>

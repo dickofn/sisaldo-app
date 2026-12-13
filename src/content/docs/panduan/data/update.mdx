@@ -1,0 +1,69 @@
+---
+title: Update aplikasi
+description: Cara update kecil masuk sendiri, dan dari mana versi lengkap Sisaldo berikutnya datang.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Perubahan sampai ke Sisaldo lewat dua jalan. Update kecil (perbaikan tampilan, teks, dan perhitungan) masuk sendiri di latar belakang. Versi lengkap yang baru adalah aplikasi baru seutuhnya, dan mulai sekarang datang lewat Google Play.
+
+| | Update aplikasi | Versi lengkap |
+|---|---|---|
+| Isinya | Perbaikan tampilan, teks, perhitungan | Aplikasi baru seutuhnya |
+| Datangnya | Sendiri, di latar belakang | Lewat Google Play |
+| Yang kamu lakukan | Tidak ada; diterapkan saat Sisaldo dibuka berikutnya | Install versi barunya |
+
+## Update aplikasi
+
+Update kecil di-download sendiri saat Sisaldo terbuka dan ada koneksi, lalu diterapkan saat Sisaldo dibuka berikutnya. Tidak ada yang perlu di-download atau di-install manual.
+
+Statusnya ada di **Pengaturan** › **Sistem**, bagian **Update**, di bawah **Backup** dan **Kurs**.
+
+<Shot name="system-updates" max={560} marks={false} alt="Bagian Update aplikasi di Pengaturan, Sistem: tombol Cek lagi, dan keterangan bahwa update ini masuk sendiri di latar belakang" />
+
+| Yang tampil | Artinya |
+|---|---|
+| **Sisaldo v1.3.0** | Versi lengkap yang terpasang. Update aplikasi hanya sampai ke versi lengkap ini. |
+| **Update aplikasi** | Status update kecil. **Terakhir dicek** di bawahnya menyebut kapan terakhir dicek. |
+| **Cek lagi** | Mengecek saat itu juga. |
+| **Update aplikasi kamu sudah yang terbaru untuk v1.3.0.** | Tidak ada update kecil yang baru. |
+| **Update aplikasi ditemukan. Sedang download…** | Update sedang di-download di latar belakang. Kamu bisa terus memakai Sisaldo. |
+| **Update aplikasi sudah siap.** | Update akan diterapkan saat Sisaldo dibuka berikutnya. Mau sekarang? Ketuk **Mulai ulang untuk update**; Sisaldo dimulai ulang dan langsung memakai versi baru. |
+| **Tidak ada koneksi** ... | Wajar kalau sedang offline. Cek lagi kalau sudah online. |
+| **Layanan update sedang tidak menjawab** ... | Masalahnya di layanan update, bukan di aplikasi atau data kamu. Semuanya tetap jalan; coba lagi nanti. |
+
+<Steps>
+
+1. Biarkan Sisaldo terbuka sebentar saat online. Update di-download sendiri.
+
+2. Tutup Sisaldo, lalu buka lagi. Update sudah terpasang.
+
+3. Atau, kalau **Pengaturan** › **Sistem** sudah menulis **Update aplikasi sudah siap.**, ketuk **Mulai ulang untuk update**.
+
+</Steps>
+
+Pengecekan update hanya menanyakan apakah ada yang baru. Data yang kamu catat tidak pernah ikut terkirim (lihat [Privasi dan data](/sisaldo-app/panduan/bantuan/privasi/)).
+
+## Versi lengkap berikutnya
+
+**v1.3.0 adalah APK terakhir.** Sisaldo akan hadir di Google Play, dan versi lengkap setelah v1.3.0 dirilis di sana. Sampai saat itu, v1.3.0 tetap menerima update aplikasi seperti biasa.
+
+Kalau kamu baru mau memasang Sisaldo, lihat [Memasang Sisaldo](/sisaldo-app/panduan/mulai/memasang/).
+
+<Aside type="caution" title="Sebelum memasang versi lengkap apa pun">
+Export backup dulu dan simpan file-nya di luar HP (lihat [Backup dan import](/sisaldo-app/panduan/data/backup/)). Dengan begitu catatan kamu aman, apa pun yang terjadi saat pindah versi.
+</Aside>
+
+## Dua HP dengan versi berbeda
+
+Kalau satu HP sudah memakai Sisaldo yang lebih baru, data yang ditulisnya bisa jadi tidak terbaca oleh versi lama. Versi lama tidak salah menghitungnya diam-diam: ia menolaknya dan memberi tahu kamu.
+
+| Di mana | Pesan di HP yang lebih lama |
+|---|---|
+| [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) | **Sync gagal: Data ini dibuat Sisaldo versi lebih baru. Update dulu aplikasi di perangkat ini.** |
+| [Import backup](/sisaldo-app/panduan/data/backup/) | **Data ini dibuat Sisaldo versi lebih baru. Update dulu aplikasi di perangkat ini.** |
+
+Penyelesaiannya: update Sisaldo di HP yang lebih lama ke versi yang sama.

@@ -1,0 +1,75 @@
+---
+title: Google Drive sync
+description: Keep a copy of your data in your own Google Drive automatically, and use Sisaldo on two phones with the same data.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Google Drive sync keeps Sisaldo's data in a hidden folder in your own Google Drive. Only Sisaldo can see that folder: it never touches your other files and cannot read them. There is no Sisaldo account and no server; there is only your phone and your Drive.
+
+It is optional and off until you connect it. Without it, everything else still works, including [Backup and import](/sisaldo-app/en/panduan/data/backup/).
+
+## Connecting Google Drive
+
+<Shot name="system-backup" marks={[1, 2, null, null]} alt="The System page: Google Drive sync with its note about the hidden folder, the note about the sign-in token in the keychain, and the Connect Google Drive button" />
+
+<Steps>
+
+1. Open **Settings** › **System**. Find the **Google Drive sync** section <span class="pin">1</span>.
+
+2. Tap **Connect Google Drive** <span class="pin">2</span>. Google's sign-in page opens.
+
+3. Choose your Google account.
+
+4. On Google's consent screen, make sure the Google Drive permission for Sisaldo **stays ticked**: "See, create, and delete its own configuration data in your Google Drive". It covers only this app's own data in your Drive. Without it, nothing can sync.
+
+5. Come back to Sisaldo. The section now reads **Connected as** with your Google address. Tap **Sync now** for the first sync, or let the automatic sync run it.
+
+</Steps>
+
+The sign-in token is kept in this phone's secure keychain.
+
+## Once connected
+
+| What you see | What it means |
+|---|---|
+| **Connected as** ... | The Google account used for sync. |
+| **Last synced** ... | When the last sync succeeded. |
+| **Sync now** | Runs a sync straight away. Usually not needed, because sync runs on its own. |
+| **Disconnect** | Stops syncing and removes the sign-in token from this phone. The data on this phone stays, and so does the copy in Drive. |
+
+Sync runs on its own three times: when Sisaldo opens, when you come back to Sisaldo from another app, and when you leave Sisaldo. Leaving is when this phone's changes are sent to Drive. When offline, sync stays quiet and tries again later.
+
+## Two phones, the same data
+
+Connect Sisaldo on a second phone with the same Google account. The first phone's data arrives on the second, and from then on a change on either phone reaches the other through Drive.
+
+```
+Phone A ──(leave Sisaldo: send)──► Drive (hidden folder) ──(open Sisaldo: fetch)──► Phone B
+Phone A ◄──(open Sisaldo: fetch)── Drive ◄──────(leave Sisaldo: send)──────────── Phone B
+```
+
+| Situation | Result |
+|---|---|
+| A new transaction on phone A | Appears on phone B once phone A has left Sisaldo and phone B opens it. |
+| The same record edited on both phones | For each field, the later edit is kept. |
+| A record deleted on one phone | It is deleted on the other too. |
+| The other phone runs a newer Sisaldo | This phone reads **Sync failed: This ledger was written by a newer Sisaldo. Update this device.** See [App updates](/sisaldo-app/en/panduan/data/update/). |
+
+What does not sync is the same as what a backup leaves out: the apps and senders on the **Notifications** and **SMS** pages, stored exchange rates, and theme and language. See [Backup and import](/sisaldo-app/en/panduan/data/backup/#what-a-backup-leaves-out).
+
+## Messages you may see
+
+| Message | Cause | What to do |
+|---|---|---|
+| **No connection right now. This is expected when offline; sync will pick up next time you are online.** | The phone is offline. | Nothing. |
+| **Google signed you in but did not grant Drive access** ... | The Google Drive permission was left unticked at sign-in. | Tap **Connect Google Drive** again and keep the Drive permission ticked. |
+| **Google has expired this device's sign-in, so syncing has stopped.** | Google ended the sign-in on this phone. | Tap **Connect Google Drive** again. Nothing is lost, and sync picks up where it left off. |
+| **Sync failed: This ledger was written by a newer Sisaldo** ... | Another phone runs a newer Sisaldo. | Update Sisaldo on this phone. |
+
+<Aside type="caution" title="Drive sync and Clear all data">
+**Clear all data** records the clear the way any delete is recorded. While sync is connected, it is sent to Drive too, so other phones on the same Google account are emptied after their next sync. Export a backup before clearing. To delete Sisaldo's folder in Drive itself, remove Sisaldo's access on your Google account's permissions page (see [Privacy and data](/sisaldo-app/en/panduan/bantuan/privasi/)).
+</Aside>

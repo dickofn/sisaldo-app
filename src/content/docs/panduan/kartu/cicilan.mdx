@@ -1,0 +1,116 @@
+---
+title: Cicilan
+description: Catat cicilan kartu kredit, baik yang dipilih waktu checkout maupun transaksi yang diubah jadi cicilan, dan pahami kenapa cicilan memakai limit sebelum ditagih.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Cicilan adalah transaksi kartu kredit yang dibayar per bulan. Di Sisaldo ada dua cara mencatatnya:
+
+| Cara | Kapan dipakai |
+|---|---|
+| **Cicilan** waktu checkout | Kamu memilih cicilan di kasir atau di toko online, jadi dari awal sudah cicilan. |
+| **Ubah jadi cicilan** | Transaksinya sudah tercatat sebagai sekali bayar, lalu kamu mengubahnya jadi cicilan lewat bank. |
+
+Kedua cara menghasilkan satu transaksi per bulan, misalnya "Kulkas 1/6", "Kulkas 2/6", dan seterusnya, di kartu yang sama.
+
+## Kenapa cicilan memakai limit sebelum ditagih
+
+Begitu cicilan dibuat, bank menahan seluruh sisa pokoknya di limit kartu. Tapi tagihannya datang sebulan sekali, satu bulan per lembar tagihan. Jadi bulan cicilan yang belum ditagih sudah memakai limit, tapi belum jadi tagihan kamu. Ini kebalikan dari transaksi pending biasa:
+
+| Transaksi | Memakai limit | Masuk tagihan kartu | Mengurangi Sisa uang |
+|---|---|---|---|
+| Transaksi pending biasa (rencana) | belum | ya | ya |
+| Bulan cicilan yang belum ditagih | ya | belum | ya |
+| Bulan cicilan yang sudah ditagih | ya | ya | ya |
+
+Di **Beranda**, bulan yang belum ditagih punya barisnya sendiri di papan, **Cicilan belum ditagih**, yang mengurangi **Sisa uang**. Di tab **Kartu**, kalimat di bawah **Tagihan kartu ini** menyebut berapa bulannya, misalnya **3 bulan cicilan belum ditagih, tapi sudah memakai limit.** Penjelasan lengkap tentang dua angka ini ada di [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/).
+
+## Beli dengan cicilan waktu checkout
+
+<Steps>
+
+1. Buka **Transaksi baru**. Biarkan jenisnya **Pengeluaran**, pilih kartu kreditnya, dan ketik **Nominal** sebesar total harga barang.
+
+2. Isi **Keterangan**, kategori, dan **Tanggal** belanja seperti biasa.
+
+3. Buka **Detail lain**, lalu di **Dibayar** pilih **Cicilan** <span class="pin">1</span>.
+
+   <Shot name="tx-installment" alt="Form Transaksi baru dengan Detail lain terbuka: Dibayar Cicilan terpilih, Tenor (bulan) 3, Per bulan 15.000, Total 3 bulan Rp 45.000, dan Cicilan pertama ditagih" />
+
+4. Di **Tenor (bulan)** <span class="pin">2</span>, pilih 3, 6, 12, atau 24.
+
+5. Cek **Per bulan** <span class="pin">3</span>. Angkanya sudah terisi: total dibagi tenor, dibulatkan ke atas ke rupiah penuh, karena bank membulatkan ke atas. Kalau angka dari bank beda, ketik angka bank. **Total 3 bulan** <span class="pin">4</span> menunjukkan jumlah semua bulannya.
+
+6. Di **Cicilan pertama ditagih**, pilih chip **Ditagih** dengan tanggal belanjanya (misalnya **Ditagih 13 Des**) kalau bulan pertama masuk tagihan bulan ini, atau **Belum** kalau belum.
+
+7. Ketuk **Simpan**.
+
+</Steps>
+
+Sisaldo menyimpan satu transaksi per bulan. Bulan pertama diberi tanggal belanja kalau kamu memilih **Ditagih**; bulan lainnya disimpan tanpa tanggal, sebagai bulan yang belum ditagih.
+
+**Dibayar** hanya muncul untuk pengeluaran baru di kartu kredit dalam rupiah. Untuk transaksi yang sudah tersimpan, pakai **Ubah jadi cicilan**.
+
+## Mengubah transaksi jadi cicilan
+
+<Steps>
+
+1. Buka transaksinya di tab **Transaksi**.
+
+2. Di lembar detail, ketuk **Ubah jadi cicilan**.
+
+3. Pilih **Tenor (bulan)**, cek **Per bulan**, dan isi **Tanggal diubah**, yaitu tanggal bank mengubahnya jadi cicilan. Tidak ada tenor yang terpilih otomatis.
+
+4. Di **Cicilan pertama ditagih**, pilih apakah bulan pertama langsung ditagih di tanggal itu atau **Belum**.
+
+5. Ketuk **Ubah**.
+
+</Steps>
+
+Sisaldo menyimpan tiga hal: transaksi aslinya tetap ada, sebuah refund senilai transaksi asli dengan keterangan "Cicilan: ..." di tanggal diubah, dan satu transaksi per bulan. Refund itu yang mengembalikan nominal sekali bayar ke kartu, lalu bulan-bulannya menagihnya kembali sedikit demi sedikit. Di lembar detail transaksi asli tertulis, misalnya, **Diubah jadi cicilan 3 Des, 3 bulan.**
+
+**Ubah jadi cicilan** hanya muncul kalau:
+
+| Syarat | Kenapa |
+|---|---|
+| **Pengeluaran** di kartu kredit | Hanya kartu kredit yang bisa dicicil. |
+| Sudah punya tanggal | Transaksi pending belum ditagih bank. |
+| Belum ada refund yang terhubung | Refund yang sudah ada akan membuat nominalnya terhitung dua kali. |
+| Belum jadi cicilan | Satu transaksi hanya bisa dicicil sekali. |
+| Mata uang asing sudah punya **Nominal di tagihan** | Bank mencicil angka yang ia tagih, bukan perkiraannya. Lihat [Mata uang asing](/sisaldo-app/panduan/transaksi/mata-uang-asing/). |
+
+## Menagih satu bulan
+
+Bulan yang belum ditagih menunggu sampai bank menagihnya. Waktu bulan itu muncul di tagihan atau aplikasi bank:
+
+<Steps>
+
+1. Buka bulan cicilannya di tab **Transaksi**. Bulan yang belum ditagih ada di grup **Pending**.
+
+2. Ketuk **Ditagih hari ini**. Atau, kalau tanggal tagihannya bukan hari ini, ketuk **Edit** dan isi tanggal dari bank.
+
+</Steps>
+
+Begitu punya tanggal, bulan itu masuk **Tagihan kartu**. Nominal dan tanggal bulan cicilan bisa diubah kalau angka bank beda, tapi akun dan jenisnya tidak: **Cicilan bulanan tetap jadi pengeluaran di kartunya.**
+
+## Membatalkan atau menghapus
+
+| Yang kamu lakukan | Hasilnya |
+|---|---|
+| **Batalkan sisa cicilan** di salah satu transaksi cicilan | Semua bulan yang belum ditagih dihapus, misalnya untuk pelunasan. **Sisa limit** dan **Sisa uang** naik sebesar itu. Bulan yang sudah ditagih tetap ada. |
+| **Hapus** transaksi asli yang sudah diubah | Refund konversi dan semua bulannya ikut terhapus. |
+| **Hapus** refund konversi | Cicilannya dibatalkan: bulan-bulannya ikut terhapus, dan transaksi aslinya kembali jadi satu transaksi sekali bayar. |
+
+Transaksi asli dan refund konversinya dikunci: nominal, akun, tanggal, dan jenisnya tidak bisa diubah, supaya tidak ada saldo yang tidak sesuai dengan tagihan bank. Kalau perlu memperbaiki, hapus refund konversinya untuk membatalkan cicilan, lalu ubah lagi.
+
+## Cicilan di budget, kategori, dan bonus
+
+Cicilan mengubah kapan sebuah barang dibayar, bukan berapa harganya. Karena itu **Budget** dan **Pengeluaran per kategori** tetap menghitung transaksi asli di tanggal belanjanya, dan tidak menghitung refund konversi atau bulan-bulannya. Cicilan checkout tidak punya transaksi asli, jadi bulan-bulannya yang dihitung, dengan kategori yang kamu pilih waktu mencatatnya. Bonus kartu memilih salah satu, tagihan per bulan atau transaksi asli, tidak pernah dua-duanya; atur di [Bonus kartu](/sisaldo-app/panduan/kartu/bonus/).
+
+<Aside type="tip">
+Mau tahu berapa sisa cicilan sebuah kartu? Buka tab **Transaksi**, filter kartunya, lalu lihat grup **Pending**: bulan-bulan yang belum ditagih ada di sana.
+</Aside>

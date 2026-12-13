@@ -1,0 +1,113 @@
+---
+title: Daftar transaksi
+description: Telusuri transaksi per bulan, cari dengan kata atau nominal, saring dengan filter, dan hapus banyak transaksi sekaligus.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Tab **Transaksi** menampilkan semua yang kamu catat, satu bulan sekali tampil. Setiap hari punya judulnya sendiri, dan di bawah layar ada total uang keluar dan masuk untuk transaksi yang sedang tampil.
+
+<Shot name="ledger" alt="Tab Transaksi bulan Desember 2026: kotak Cari transaksi, chip filter Akun, Kategori, Jenis, Status, tulisan 38 transaksi, grup Pending berisi Tiket Bus Antar Kota dan Servis AC tahunan, lalu hari Kemarin, Sab 12 Des, dan total Keluar Rp 13.141.000 dan Masuk Rp 12.295.000 di bawah" />
+
+| Bagian | Artinya |
+|---|---|
+| Bulan <span class="pin">1</span> | Bulan yang sedang tampil, dengan panah ke bulan sebelum dan sesudahnya. |
+| **Cari transaksi** <span class="pin">2</span> | Mencari di semua bulan. Lihat [Mencari](#mencari). |
+| Chip filter <span class="pin">3</span> | **Akun**, **Kategori**, **Jenis**, **Status**, dan **Tanggal**. Baris chip bisa digeser ke samping. |
+| Grup **Pending** <span class="pin">4</span> | Transaksi tanpa tanggal selalu di paling atas, dengan totalnya di kanan. |
+
+## Membaca daftar
+
+Di bawah grup **Pending**, transaksi dikelompokkan per hari, yang terbaru di atas. Judul hari menulis tanggalnya (**Kemarin, Sab 12 Des**) dan total hari itu di kanan.
+
+| Di baris | Artinya |
+|---|---|
+| Teks tebal | **Keterangan** transaksi. |
+| Titik warna dan nama | Akunnya. Warna titik sama dengan warna akun. |
+| Tag abu-abu | Jenisnya, misalnya **Talangin** atau **Bayar kartu**. Tidak ada tag untuk **Pengeluaran**. |
+| Chip dengan titik | Kategorinya, kalau ada. |
+| Nominal biasa | Uang keluar. |
+| **+ Rp** hijau | Uang masuk: refund, cashback, pemasukan, bayar kartu. |
+| Baris abu-abu | Transaksi pending. |
+
+Transaksi **Transfer** menulis kedua wallet-nya di tempat nama akun, misalnya "Rekening bank ke Dompet digital". **Keluar** dan **Masuk** di bawah layar selalu menjumlahkan transaksi yang sedang tampil, jadi angkanya ikut berubah waktu kamu mencari atau memakai filter.
+
+## Pindah bulan
+
+| Cara | Hasilnya |
+|---|---|
+| Panah kiri atau kanan | Pindah ke bulan terdekat yang punya transaksi. Panah yang tidak bisa ke mana-mana tampil pudar. |
+| Ketuk nama bulan | Membuka daftar semua bulan yang punya transaksi, yang terbaru di atas, masing-masing dengan jumlah transaksinya. |
+| Tombol di ujung daftar | Pindah ke bulan sebelumnya. |
+
+Selama ada pencarian atau filter, Sisaldo mencari di semua bulan. Nama bulan berganti jadi **Semua bulan** dan panahnya dinonaktifkan.
+
+## Mencari
+
+Ketik di **Cari transaksi**. Huruf besar dan kecil tidak dibedakan, dan yang dicari:
+
+- keterangan, nama akun, nama orang (untuk talangin), nama kategori, dan nama jenis;
+- nominal, kalau kamu mengetik tiga angka atau lebih. Titik, spasi, dan "Rp" diabaikan, jadi `150.000` menemukan Rp 150.000 dan juga Rp 1.150.000.
+
+Ketuk tanda silang di kotak untuk menghapus pencarian.
+
+## Filter
+
+Ketuk chip filter untuk memilih. Chip yang aktif berganti warna, diberi tanda centang, dan menulis pilihannya.
+
+<Shot name="ledger-filtered" alt="Tab Transaksi dengan filter kategori Belanja dapur aktif, nama bulan berganti jadi Semua bulan, dan tulisan Menampilkan 11 dari 43 transaksi" />
+
+| Bagian | Artinya |
+|---|---|
+| Chip **Belanja dapur** <span class="pin">1</span> | Filter yang aktif. Ketuk lagi untuk mengganti atau mengosongkannya. |
+| **Semua bulan** <span class="pin">2</span> | Selama filter aktif, semua bulan ikut dicari. |
+| **Menampilkan 11 dari 43 transaksi** <span class="pin">3</span> | Berapa transaksi yang lolos filter, dari semua transaksi yang kamu punya. |
+
+| Filter | Pilihan |
+|---|---|
+| **Akun** | Satu akun, atau **Semua akun**. |
+| **Kategori** | Satu kategori, atau **Semua kategori**. Hanya ada kalau kamu punya kategori. |
+| **Jenis** | Satu jenis transaksi, atau **Semua jenis**. |
+| **Status** | **Semua**, **Pending** (tanpa tanggal), atau **Ada tanggal**. |
+| **Tanggal** | **Dari** dan **Sampai**, boleh salah satu saja. |
+
+**Hapus filter** muncul di ujung baris chip begitu ada yang menyaring daftar, dan mengosongkan semuanya sekaligus.
+
+## Datang dari angka lain
+
+Hampir setiap angka di **Beranda** dan **Kartu** bisa diketuk, dan membuka tab **Transaksi** berisi persis transaksi yang membentuk angka itu.
+
+| Yang diketuk | Yang tampil di Transaksi |
+|---|---|
+| Satu kartu | Filter **Akun** untuk kartu itu. Bisa diganti ke kartu lain langsung dari chip-nya. |
+| Limit gabungan | Chip **Kartu: Everyday cards** |
+| Budget | Chip **Budget:** dengan nama dan periodenya |
+| Progres bonus | Chip **Bonus:** dengan nama kartu dan periodenya |
+| Satu orang di **Piutang** | Chip **Piutang dari** dengan nama orangnya |
+
+Chip seperti **Budget:** atau **Bonus:** tidak bisa diedit, tapi bisa dihapus dengan tanda silangnya. Isinya selalu sama dengan angka yang kamu ketuk, jadi jumlah transaksinya cocok dengan angka itu.
+
+## Memilih banyak transaksi
+
+<Steps>
+
+1. Tahan satu transaksi sampai muncul kotak centang. Baris itu sudah tercentang.
+
+2. Ketuk transaksi lain untuk mencentangnya. Bar di atas daftar menulis berapa yang dipilih, misalnya **3 dipilih**.
+
+3. Ketuk **Hapus**, lalu konfirmasi. Sisaldo menyebut berapa transaksi yang akan dihapus.
+
+</Steps>
+
+**Pilih semua** mencentang semua transaksi yang sedang tampil, dan berganti jadi **Batal pilih** setelah semuanya tercentang. **Batal** keluar dari mode pilih tanpa menghapus apa pun. Selama mode pilih, pencarian dan filter disembunyikan supaya daftar tidak berubah di tengah jalan.
+
+Untuk satu transaksi, geser barisnya ke kiri, lalu konfirmasi. Barisnya kembali ke tempat kalau kamu batal.
+
+<Aside type="tip">
+Mau menghapus semua transaksi satu bulan atau satu kategori? Pakai filter dulu, lalu tahan satu baris dan ketuk **Pilih semua**: yang tercentang hanya yang tampil.
+</Aside>
+
+Ketuk satu transaksi untuk membuka detailnya. Lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/).

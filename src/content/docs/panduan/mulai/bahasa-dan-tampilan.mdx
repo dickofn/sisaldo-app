@@ -1,0 +1,67 @@
+---
+title: Bahasa dan tampilan
+description: Ganti bahasa Sisaldo antara Indonesia dan English, dan pilih tema terang, gelap, atau ikut sistem.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Sisaldo tersedia dalam bahasa Indonesia dan English, dengan tema terang dan gelap. Awalnya keduanya ikut pengaturan HP. Kamu bisa menggantinya di **Pengaturan › Sistem › Tampilan**.
+
+## Mengganti bahasa atau tema
+
+<Steps>
+
+1. Buka tab **Pengaturan**, lalu tap **Sistem** di grup **Aplikasi**.
+
+2. Di bagian **Tampilan**, pilih **Tema** <span class="pin">1</span> dan **Bahasa** <span class="pin">2</span>.
+
+   <Shot name="system" alt="Halaman Sistem, bagian Tampilan: Tema dengan pilihan Ikut sistem, Terang, Gelap, dan Bahasa dengan pilihan Ikut sistem, English, Indonesia" marks={[1, 2, null]} />
+
+3. Pilihannya langsung berlaku. Kamu tetap di halaman yang sama, dan semua layar ikut berganti.
+
+</Steps>
+
+| **Tema** | Hasilnya |
+|---|---|
+| **Ikut sistem** | Default. Ikut mode gelap Android, dan ikut berganti saat HP berganti. |
+| **Terang** | Selalu terang |
+| **Gelap** | Selalu gelap |
+
+| **Bahasa** | Hasilnya |
+|---|---|
+| **Ikut sistem** | Default. Bahasa Indonesia kalau HP kamu berbahasa Indonesia, selain itu English. |
+| **English** | Selalu English |
+| **Indonesia** | Selalu bahasa Indonesia |
+
+Pilihan ini cuma disimpan di HP ini. Tidak ikut backup atau sync, jadi HP lain yang memakai data yang sama tetap dengan pilihannya sendiri.
+
+## Yang ikut bahasa aplikasi, dan yang ikut bahasa HP
+
+Sebagian kecil tulisan diatur Android sebelum Sisaldo berjalan, jadi tulisan itu ikut bahasa HP, bukan pilihan di atas.
+
+| Tulisan | Ikut |
+|---|---|
+| Semua layar, dialog, dan pesan di Sisaldo | pilihan **Bahasa** |
+| Isi widget (Sisa uang, tombol, transaksi terakhir) | pilihan **Bahasa** |
+| Isi notifikasi saran transaksi | pilihan **Bahasa** |
+| Nama widget di daftar widget Android | bahasa HP |
+| Pilihan yang muncul saat ikon Sisaldo ditekan lama | bahasa HP |
+| Nama kategori notifikasi Sisaldo di pengaturan Android | bahasa HP |
+
+<Aside type="note" title="Yang tidak pernah diterjemahkan">
+Nominal tampil sama di kedua bahasa. Nama dan keterangan yang kamu ketik tidak diterjemahkan. Keterangan yang dibuat Sisaldo, seperti `Refund: ...` atau `Cicilan: ...`, disimpan dalam bahasa saat itu dan tidak berubah kalau bahasanya diganti.
+</Aside>
+
+## Tema gelap
+
+Isi layarnya sama persis di kedua tema; cuma warnanya yang berubah. Biru tetap untuk papan Sisa uang, merah untuk angka minus dan lewat limit, hijau untuk uang masuk.
+
+<div class="shots">
+  <Shot name="dashboard-dark" alt="Beranda dalam tema gelap, dengan papan Sisa uang tetap biru" marks={false} />
+  <Shot name="ledger-dark" alt="Tab Transaksi dalam tema gelap" marks={false} />
+</div>
+
+Widget di layar HP tetap memakai papan biru terang di tema gelap, karena widget menempel di wallpaper, bukan di dalam aplikasi. Lihat [Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/).

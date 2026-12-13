@@ -1,0 +1,89 @@
+---
+title: Owed to you
+description: Record money you paid for someone else, see who still owes you, and mark it once it is paid back.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+**Paid for someone** is for when you pay for something on someone else's behalf and they will pay you back. Everything not yet paid back is gathered under **Owed to you**: as one figure on the Dashboard board, and person by person further down.
+
+## Recording a payment for someone
+
+<Steps>
+
+1. Tap the yellow **+**, then tap **Type** and choose **Paid for someone**.
+
+2. Type the **Amount**, then pick the **Account** you paid with.
+
+3. Under **For whom**, pick the person, or tap **Someone new** and type their name. The name is saved, so next time you can pick it from the list.
+
+4. Fill in the **Description**, for example `Tiket konser (Rani)`, pick the **Date**, then tap **Save**.
+
+</Steps>
+
+## What it does to the figures
+
+Paying for someone makes you neither poorer nor richer: the money goes out, but it is coming back. So Left over usually does not move.
+
+| Paid with | Wallet | Owed on cards | Owed to you | Left over |
+|---|---|---|---|---|
+| A credit card | unchanged | up | up | same |
+| A cash or debit account that **Takes from** wallet X | X down | unchanged | up | same |
+| A cash account set to **Nothing, record only** | unchanged | unchanged | listed only | unchanged |
+
+The last row is left out on purpose. The current money you type yourself already lacks the cash you handed over, so adding it back as owed to you would count the same rupiah twice. A payment from a wallet counts under Owed to you once it has a date. See [Cash and debit accounts](/sisaldo-app/en/panduan/angka/cash/).
+
+## Seeing who still owes you
+
+The **Owed to you** section of the Dashboard is there while anything is unpaid.
+
+<Shot name="dashboard-bonus" alt="The Owed to you section of the Dashboard: Rani 1 transaction Rp 750.000, Bagas 1 transaction lent in cash Rp 150.000, Total Rp 900.000, and a note that Rp 750.000 is counted in Left over" marks={[null, null, 1]} />
+
+| Part | In the picture |
+|---|---|
+| One row per person <span class="pin">1</span> | **Rani**, `1 transaction`, Rp 750.000: a concert ticket paid with the Harbour Platinum card |
+| `lent in cash` | **Bagas**, Rp 150.000, paid from the Cash account, which takes from no wallet |
+| **Total** | Rp 900.000, everything still owed |
+| The note under it | `Rp 750.000 of this is counted in Left over. Rp 150.000 was lent in cash, which current money already reflects.` |
+
+That is why **Owed to you** on the Dashboard board reads + Rp 750.000, not Rp 900.000. Tap a person's row to open the **Transactions** tab showing only what you paid for them.
+
+## Marking it paid back
+
+<Steps>
+
+1. Open the transaction: tap the person's row on the Dashboard, then tap the transaction. You can also find it in the **Transactions** tab.
+
+2. In the transaction's details, choose one:
+
+   | Choice | What happens | Left over |
+   |---|---|---|
+   | **Paid back, add to my money** | It leaves Owed to you, and the amount is added to a wallet's balance. With more than one wallet, Sisaldo first asks **Which wallet did it go into?** | same |
+   | **Paid back** | It leaves Owed to you. No wallet balance changes. | down, until you update the wallet's balance yourself |
+
+3. The details now show **Paid back** with the date, and the person leaves Owed to you if they owe nothing else.
+
+</Steps>
+
+<Aside type="tip" title="Which one?">
+Use **Paid back, add to my money** when the money went into one of your wallets and you have not updated its balance. Use **Paid back** when you will update the wallet's balance yourself from your banking app. A cash payment that took from no wallet offers only **Paid back**, because that money never left a wallet in the first place.
+</Aside>
+
+What stays the same once it is paid back: if you paid on a credit card, the card still owes that amount. The bank still bills you, and you pay it as usual through [Paying a card](/sisaldo-app/en/panduan/kartu/bayar-kartu/).
+
+## The list of people
+
+**Settings › People** lists everyone you have paid for, with their number of transactions.
+
+<Shot name="people" alt="The People page: Rani and Bagas, each with the number of transactions they still owe" marks={false} />
+
+| Action | Result |
+|---|---|
+| **Add a person** | Adds a name before you use it. Names can also be added straight from the transaction form. |
+| Rename | The new name shows on every one of their transactions |
+| **Delete** | Their transactions stay with the same amounts, but no longer show a name. If it is a duplicate or a typo, rename it instead. |
+
+Paying for someone does not count toward a budget, because the money is coming back. See [Budgets](/sisaldo-app/en/panduan/anggaran/budget/).

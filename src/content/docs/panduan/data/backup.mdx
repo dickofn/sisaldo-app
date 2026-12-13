@@ -1,0 +1,112 @@
+---
+title: Backup dan import
+description: Simpan semua data Sisaldo ke satu file, lalu baca lagi di HP yang sama atau HP lain.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Sisaldo tidak punya server, jadi data kamu cuma ada di HP ini. Kalau HP hilang, rusak, atau aplikasinya di-uninstall tanpa backup, catatannya ikut hilang. Ada dua cara menjaganya: file backup yang kamu pegang sendiri (halaman ini), dan [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) yang berjalan otomatis.
+
+Keduanya ada di **Pengaturan** › **Sistem**.
+
+<Shot name="system-backup" marks={[null, null, 1, 2]} alt="Halaman Sistem: bagian Sync Google Drive dengan tombol Hubungkan Google Drive, lalu bagian Backup dengan tombol Export backup dan Import backup" />
+
+| Tombol | Gunanya |
+|---|---|
+| **Export backup** <span class="pin">1</span> | Menyimpan semua data ke satu file. |
+| **Import backup** <span class="pin">2</span> | Membaca file backup dan menggabungkannya dengan data di HP ini. |
+
+## Export backup
+
+<Steps>
+
+1. Buka **Pengaturan** › **Sistem**, lalu scroll ke **Backup**.
+
+2. Ketuk **Export backup**. Sisaldo membuat file bernama seperti `sisaldo-2026-12-13.json` (tanggal hari ini).
+
+3. Menu bagikan Android terbuka. Pilih tempat menyimpannya: Google Drive, email ke diri sendiri, aplikasi chat, atau folder di HP.
+
+4. Sisaldo menyebut nama file, ukurannya dalam KB, dan jumlah perubahan di dalamnya, dimulai dengan **Tersimpan:**.
+
+</Steps>
+
+File backup berisi setiap perubahan yang pernah kamu catat, jadi jumlah perubahannya bisa lebih banyak dari jumlah transaksi kamu.
+
+<Aside type="caution" title="File backup tidak dikunci">
+File backup berisi semua catatan keuangan kamu dalam bentuk teks biasa, tanpa password. Simpan hanya di tempat yang cuma bisa kamu buka.
+</Aside>
+
+## Import backup
+
+<Steps>
+
+1. Buka **Pengaturan** › **Sistem**, lalu ketuk **Import backup**.
+
+2. Pilih file backup Sisaldo (file `.json`).
+
+3. Sisaldo membaca file itu dan menampilkan **Import backup ini?** dengan rinciannya, sebelum mengubah apa pun.
+
+   <Shot name="import-confirm" alt="Dialog Import backup ini?: File ini berisi 68 perubahan, 68 di antaranya baru untuk perangkat ini, menyentuh 68 data, dengan tombol BATAL dan IMPORT" />
+
+4. Ketuk **Import** <span class="pin">1</span> untuk menggabungkan, atau **Batal** kalau ini bukan file yang kamu maksud.
+
+5. Sisaldo menyebut hasilnya, misalnya **Import selesai. 68 perubahan baru diterapkan.**
+
+</Steps>
+
+| Kalimat di dialog | Artinya |
+|---|---|
+| **File ini berisi 68 perubahan.** | Semua perubahan yang tercatat di file itu. |
+| **68 di antaranya baru untuk perangkat ini** | Yang belum ada di HP ini. Hanya bagian ini yang diterapkan. |
+| **menyentuh 68 data** | Berapa data (transaksi, akun, budget, dan lainnya) yang ikut berubah. |
+| **... data yang dihapus di perangkat ini setelah file dibuat akan kembali.** | Hanya muncul kalau ada data di file yang sudah kamu hapus di HP ini setelah file itu dibuat. Data itu dikembalikan sebagai bagian dari import. |
+
+### Import menggabungkan, tidak menimpa
+
+Import tidak pernah menghapus atau menimpa yang sudah ada di HP ini.
+
+| Keadaan | Hasil import |
+|---|---|
+| File yang sama di-import dua kali | Import kedua tidak mengubah apa-apa. |
+| File dari HP lain | Data kedua HP digabung. Tidak ada yang menimpa yang lain. |
+| HP baru yang masih kosong | Semua isi file masuk. |
+| Setelah **Hapus semua data** | Data di file dikembalikan. Dialog menyebut berapa data yang kembali. |
+| File dibuat Sisaldo versi lebih baru | Import ditolak dengan pesan **Data ini dibuat Sisaldo versi lebih baru. Update dulu aplikasi di perangkat ini.** Lihat [Update aplikasi](/sisaldo-app/panduan/data/update/). |
+
+## Yang tidak ikut backup
+
+Beberapa hal sengaja disimpan di HP ini saja, karena tidak berarti apa-apa di HP lain atau bisa diambil lagi:
+
+| Tidak ikut backup | Kenapa |
+|---|---|
+| Daftar aplikasi dan pengirim di **Notifikasi** dan **SMS** | Nama aplikasi berbeda di tiap HP. Pilih lagi di HP baru. Lihat [Saran dari notifikasi dan SMS](/sisaldo-app/panduan/otomatis/notifikasi-dan-sms/). |
+| Kurs yang tersimpan | Salinan file kurs publik; diambil lagi otomatis. |
+| Tema dan bahasa | Disimpan per HP. |
+| Login Google Drive | Hubungkan lagi di HP baru. |
+
+## Hapus semua data
+
+Di bagian paling bawah **Pengaturan** › **Sistem**, **Zona bahaya** punya **Hapus semua data**. Ini menghapus semua data di HP ini secara permanen.
+
+<Steps>
+
+1. Ketuk **Hapus semua data**. Sisaldo menyebut semua yang akan dihapus.
+
+2. Ketuk **Export backup dulu** kalau ada kemungkinan kamu masih butuh datanya, lalu simpan file-nya di tempat aman.
+
+3. Ketik `HAPUS SEMUA DATA` di kolom konfirmasi.
+
+4. Ketuk **Hapus semuanya**.
+
+</Steps>
+
+Tiga teks biaya admin bawaan tetap ada, seperti di install baru.
+
+Penghapusan ini dicatat seperti hapus biasa. Kalau [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) terhubung, penghapusannya ikut terkirim, dan HP lain yang memakai akun Google yang sama juga ikut kosong setelah sync. Data bisa dikembalikan dengan import file backup yang dibuat sebelumnya.
+
+<Aside type="caution" title="Uninstall juga menghapus data">
+Uninstall Sisaldo menghapus semua data di HP ini. Export backup dulu, atau pastikan Sync Google Drive sudah jalan, sebelum uninstall atau ganti HP.
+</Aside>

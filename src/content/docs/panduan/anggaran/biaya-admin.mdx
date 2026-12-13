@@ -1,0 +1,75 @@
+---
+title: Biaya admin
+description: Tandai biaya dari bank (biaya notifikasi, materai, biaya tahunan) supaya bonus kartu bisa mengecualikannya.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Bank menagih biaya kecil yang bukan belanja kamu: biaya notifikasi, bea materai, biaya tahunan. Sisaldo menyimpan tanda **Biaya admin** di setiap transaksi seperti itu. Tanda ini dipakai [bonus kartu](/sisaldo-app/panduan/kartu/bonus/), karena kebanyakan bank tidak menghitung biayanya sendiri sebagai transaksi untuk bonus.
+
+Tanda ini tidak mengubah **Sisa uang** atau tagihan kartu. Biaya admin tetap uang yang kamu bayar, jadi tetap dihitung di semua angka itu.
+
+## Tanda di form transaksi
+
+Di form transaksi, buka **Detail lain**. Di sana ada **Biaya admin** dengan pilihan **Ya** atau **Bukan**.
+
+Untuk transaksi baru, Sisaldo memilih **Ya** sendiri kalau keterangannya berisi salah satu teks di halaman Biaya admin, atau kalau kategorinya dicentang di sana. Begitu kamu ketuk pilihannya sendiri, pilihanmu yang dipakai. **Detail lain** terbuka sendiri kalau tandanya **Ya**, jadi tanda itu tidak pernah tersembunyi.
+
+Transaksi yang ditandai menampilkan **Ditandai sebagai biaya admin.** di detailnya.
+
+## Halaman Biaya admin
+
+Buka **Pengaturan** › **Biaya admin**. Halaman ini berisi daftar yang memberi saran tanda tadi.
+
+<Shot name="fees" alt="Halaman Biaya admin: daftar Teks berisi notification fee, bea materai, statement fee, kolom Contoh: biaya tahunan dengan tombol Tambah, lalu Kategori dengan Ditandai biaya admin dan chip Biaya bank yang dicentang" />
+
+| Bagian | Artinya |
+|---|---|
+| **Teks** <span class="pin">1</span> | Teks yang membuat transaksi baru otomatis ditandai biaya admin. Install baru sudah berisi tiga: `notification fee`, `bea materai`, dan `statement fee`. |
+| Teks `notification fee` <span class="pin">2</span> | Satu teks di daftar. Tombol tempat sampah menghapusnya. Ketik teks baru di kolom di bawahnya lalu ketuk **Tambah**. |
+| **Ditandai biaya admin** <span class="pin">3</span> | Muncul setelah kamu punya [kategori](/sisaldo-app/panduan/anggaran/kategori/). Centang kategori supaya transaksi barunya ditandai biaya admin. |
+| Chip **Biaya bank** <span class="pin">4</span> | Kategori yang sedang dicentang. Ketuk lagi untuk menghapus centangnya. |
+
+<Aside type="note" title="Daftar ini hanya memberi saran">
+Teks dan kategori di halaman ini cuma memilih tanda di form transaksi baru. Menambah, mengubah, atau menghapus teks tidak pernah mengubah transaksi yang sudah tersimpan. Yang tersimpan adalah tanda di tiap transaksi.
+</Aside>
+
+## Menandai transaksi lama di sebuah kategori
+
+Mencentang kategori adalah satu-satunya cara mengubah transaksi lama sekaligus, dan Sisaldo selalu bertanya dulu.
+
+<Steps>
+
+1. Di **Pengaturan** › **Biaya admin**, ketuk kategori di bawah **Ditandai biaya admin**, misalnya **Biaya bank**.
+
+2. Kalau kategori itu sudah punya transaksi yang belum bertanda, muncul **Tandai transaksi sebelumnya?** dengan jumlahnya, misalnya "3 transaksi sudah di kategori Biaya bank. Tandai juga sebagai biaya admin?"
+
+3. Pilih **Tandai** untuk menandai semuanya, atau **Nanti dulu** untuk membiarkannya.
+
+4. Setelah **Tandai**, Sisaldo menyebut berapa transaksi yang ditandai. Transaksi yang bagian dari [cicilan](/sisaldo-app/panduan/kartu/cicilan/) dilewati dan disebut terpisah.
+
+</Steps>
+
+| Yang kamu lakukan | Transaksi lama |
+|---|---|
+| Centang kategori, lalu **Tandai** | Semua transaksi di kategori itu yang belum bertanda ditandai biaya admin, kecuali yang bagian dari cicilan. |
+| Centang kategori, lalu **Nanti dulu** | Tidak berubah. Hanya transaksi baru yang otomatis ditandai. |
+| Hapus centang kategori | Tidak berubah. |
+| Tambah atau hapus teks | Tidak berubah. |
+
+## Waktu mengedit transaksi
+
+Mengedit transaksi tidak menghitung ulang tandanya dari keterangan. Tanda yang tersimpan tetap, dengan satu pengecualian: kalau kamu memindahkan transaksi ke kategori yang dicentang di halaman Biaya admin, tandanya jadi **Ya**, sama seperti transaksi baru. Ini berlaku juga untuk edit cepat di detail transaksi, yang tidak punya kolom Biaya admin. Transaksi yang sengaja kamu biarkan **Bukan** di kategori itu tetap **Bukan**.
+
+Lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/).
+
+## Di mana tanda ini dipakai
+
+| Di mana | Pengaruhnya |
+|---|---|
+| [Bonus kartu](/sisaldo-app/panduan/kartu/bonus/) | Setiap aturan bonus punya pilihan **Biaya admin**: **Tidak dihitung** atau **Dihitung**. Dengan **Tidak dihitung**, transaksi bertanda tidak masuk hitungan bonus. |
+| [Budget](/sisaldo-app/panduan/anggaran/budget/) | Tidak berpengaruh. Biaya admin tetap dihitung kalau cocok dengan budget. |
+| **Sisa uang**, sisa limit, tagihan kartu | Tidak berpengaruh. Biaya tetap biaya. |

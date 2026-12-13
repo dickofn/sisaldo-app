@@ -1,0 +1,87 @@
+---
+title: Transaction types
+description: Know the seven transaction types, the fields each one asks for, and which figures each one moves.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Every transaction has one type. The type decides which fields the form asks for and which figures change when the transaction is saved. Nine transactions in ten are a **Spend**, so the form always opens on that.
+
+## Picking a type
+
+<Steps>
+
+1. On the **New transaction** form, tap the **Type** button at the top left, beside the close button.
+
+2. The **Type** sheet opens. Each row has a name and one line saying what the type is.
+
+   <Shot name="tx-kinds" alt="The Type sheet open over the form: Spend (picked), Paid for someone, Card payment, Income, Transfer, Refund and Cashback or bonus, each with one line of explanation" marks={false} />
+
+3. Tap the type you want. The sheet closes and one part of the form changes to suit it. The amount, description and date stay as you typed them.
+
+</Steps>
+
+A type that could not be saved is not offered. **Card payment** appears only once you have a credit card, and **Transfer** only once you have two wallets. With no account at all, only **Income** (and **Transfer**, with two wallets) can be picked.
+
+## The seven types and their fields
+
+| Type | The line on screen | Fields it asks for |
+|---|---|---|
+| **Spend** | You bought something. | **Account** |
+| **Paid for someone** | You paid, and they owe you. | **For whom**, then **Account** |
+| **Card payment** | You paid a card bill from a wallet. | **Account** (credit cards only), then **Paid from** |
+| **Income** | Money came into a wallet. | **Goes into** |
+| **Transfer** | You moved money between wallets. | **From** and **To** |
+| **Refund** | Money came back from a purchase. | **Account** |
+| **Cashback or bonus** | A card or shop gave money back. | **Account** |
+
+**Paid from** and **Goes into** appear only with two or more wallets. With one wallet there is only one answer, so the form uses it without asking. **Income** and **Transfer** involve no card, so neither has **More details**, and a **Transfer** is always in rupiah.
+
+## The figures each type moves
+
+There is one rule: **a transaction moves the wallet it names, or none.** A credit card never touches a wallet. A cash or debit account touches one only when that account **Takes from** a wallet (see [Cards and accounts](/sisaldo-app/en/panduan/kartu/kartu-dan-akun/)).
+
+| Transaction | Wallet balance | Owed on cards | Owed to you | Left over |
+|---|---|---|---|---|
+| **Spend** on a card | - | up | - | down |
+| **Spend** on cash or debit, takes from X | X down | - | - | down |
+| **Spend** on cash or debit, **Nothing, record only** | - | - | - | - |
+| **Paid for someone** on a card | - | up | up | same |
+| **Paid for someone**, takes from X | X down | - | up | same |
+| **Paid for someone**, **Nothing, record only** | - | - | listed only | - |
+| **Card payment**, paid from X | X down | down | - | same |
+| **Refund** or **Cashback or bonus** on a card | - | down | - | up |
+| **Refund** or **Cashback or bonus**, takes from X | X up | - | - | up |
+| **Income**, goes into X | X up | - | - | up |
+| **Transfer** from X to Y | X down, Y up | - | - | same |
+
+The **Paid for someone** rows need a word. Money you paid for someone from a card or a wallet did leave, but they owe it to you, so **Owed to you** goes up by the same amount and **Left over** does not move. A payment for someone that took from no wallet is still listed under **Owed to you**, but is not counted in **Left over**, because the current money you set by hand already reflects it. Marking one as paid back is covered in [Owed to you](/sisaldo-app/en/panduan/uang/piutang/).
+
+<Aside type="note">
+A **Pending** transaction (one with no date) moves no wallet until you give it a date. One exception: a **Card payment** lowers the wallet's balance at once, pending or not. See [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
+</Aside>
+
+## Which one to use
+
+| Situation | Type |
+|---|---|
+| Shopping by card or in cash | **Spend** |
+| Paying a friend's ticket, to be paid back | **Paid for someone** |
+| Paying a card bill from your bank account | **Card payment** (see [Paying a card](/sisaldo-app/en/panduan/kartu/bayar-kartu/)) |
+| Salary, a sale, any money coming in | **Income** (see [Income and transfers](/sisaldo-app/en/panduan/uang/pemasukan-dan-transfer/)) |
+| Topping up an e-wallet from your bank account | **Transfer** |
+| A returned item, the money back on the card | **Refund** |
+| Cashback from the bank, points cashed in | **Cashback or bonus** |
+
+For a refund you are still waiting for, **Expect a refund** on the original spend is easier: Sisaldo makes a pending refund linked to that spend (see [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/#other-actions)).
+
+## Changing the type of a saved transaction
+
+Open the transaction in the **Transactions** tab. The quick edit under the detail sheet has the same **Type** button; tap it, pick the new type, then **Save**.
+
+<Shot name="tx-detail" alt="The detail sheet of Refund Toko Amara, with the Type button reading Refund in the quick edit" marks={[null, null, null, 1]} />
+
+If the new type needs a field that is empty (**Paid for someone** with no person, for example), the quick edit says so: **This needs a person. Use Edit to choose who it was for.** A row that is part of an installment plan cannot change type; see [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).

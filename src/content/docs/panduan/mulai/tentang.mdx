@@ -1,0 +1,74 @@
+---
+title: Mengenal Sisaldo
+description: Apa yang dijawab Sisaldo, isi Beranda, empat tab di bawah layar, dan tombol tambah transaksi.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Sisaldo mencatat pengeluaran dan kartu kredit kamu, lalu menghitung satu angka: **Sisa uang**, yaitu uang yang benar-benar tersisa setelah semua tagihan kartu dihitung. Namanya dari "sisa saldo". Halaman ini mengenalkan layar utamanya supaya kamu tahu di mana mencari setiap angka. Baru install? Lanjut ke [Langkah pertama](/sisaldo-app/panduan/mulai/langkah-pertama/).
+
+## Pertanyaan yang dijawab Sisaldo
+
+| Pertanyaan | Jawabannya di | Penjelasan |
+|---|---|---|
+| Berapa uang yang benar-benar sisa? | **Sisa uang** di atas **Beranda** | [Cara Sisa uang dihitung](/sisaldo-app/panduan/angka/sisa-uang/) |
+| Berapa sisa limit tiap kartu? | **Sisa limit** di Beranda dan tab **Kartu** | [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/) |
+| Berapa tagihan yang harus dibayar? | **Tagihan kartu ini** di tab **Kartu** | [Bayar tagihan kartu](/sisaldo-app/panduan/kartu/bayar-kartu/) |
+| Bonus kartu bulan ini sudah dekat? | **Progres bonus** | [Bonus kartu](/sisaldo-app/panduan/kartu/bonus/) |
+| Siapa yang masih utang ke saya? | **Piutang** | [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/) |
+
+## Beranda
+
+**Beranda** adalah layar pertama setiap kali Sisaldo dibuka. Papan biru di atas berisi Sisa uang dan tiga angka yang membentuknya.
+
+<Shot name="dashboard" alt="Beranda: Sisa uang Rp 6.029.000, di bawahnya Uang sekarang, Piutang, dan Tagihan kartu, lalu catatan 2 transaksi pending, kartu Hari ini, dan Sisa limit" eager />
+
+| Bagian | Artinya |
+|---|---|
+| **Sisa uang** <span class="pin">1</span> | Angka utama: Uang sekarang + Piutang − Tagihan kartu. Kalau di bawah nol, papannya jadi merah. |
+| **Uang sekarang** <span class="pin">2</span> | Total saldo semua wallet kamu. Tap pensilnya untuk update saldo. Lihat [Wallet dan uang sekarang](/sisaldo-app/panduan/uang/wallet/). |
+| **Piutang** <span class="pin">3</span> | Uang yang kamu talangin dan belum dibayar balik. Tap untuk scroll ke daftar orangnya. |
+| **Tagihan kartu** <span class="pin">4</span> | Total tagihan semua kartu kredit, termasuk transaksi pending. Tap untuk buka tab **Kartu**. |
+| Catatan pending <span class="pin">5</span> | Berapa transaksi pending yang sudah dihitung tapi belum masuk tagihan kartu mana pun. Lihat [Transaksi pending](/sisaldo-app/panduan/angka/pending/). |
+
+Di bawah papan ada **Hari ini** (pengeluaran hari ini) dan **Sisa limit** tiap kartu. Bagian **Budget**, **Progres bonus**, **Piutang**, dan **Pengeluaran per kategori** baru muncul setelah ada isinya. Setiap angka di Beranda bisa di-tap untuk melihat transaksi yang membentuknya.
+
+## Empat tab dan tombol tambah
+
+Di bawah layar ada empat tab dan satu tombol kuning **+**.
+
+| Tab | Isinya | Panduan |
+|---|---|---|
+| **Beranda** | Sisa uang, Hari ini, Sisa limit, budget, progres bonus, piutang | halaman ini |
+| **Transaksi** | Semua transaksi per bulan, dengan pencarian dan filter | [Daftar transaksi](/sisaldo-app/panduan/transaksi/daftar-transaksi/) |
+| **Kartu** | Tagihan tiap kartu, tombol **Bayar**, progres bonus, catatan | [Kartu dan akun](/sisaldo-app/panduan/kartu/kartu-dan-akun/) |
+| **Pengaturan** | Wallet, akun, bonus, budget, kategori, sistem | bagian berikut |
+
+Tombol kuning **+** di kanan bawah ada di setiap tab dan membuka **Transaksi baru**. Lihat [Mencatat transaksi](/sisaldo-app/panduan/transaksi/menambah/). Kalau HP diputar ke landscape atau HP lipat dibuka, tab pindah ke kolom di kiri layar dan tombol **+** ada di bagian atas kolom itu.
+
+## Pengaturan
+
+<Shot name="settings" alt="Pengaturan: grup Uang kamu berisi Wallet, Akun, Bonus kartu, Biaya admin, Budget, Kategori, dan Orang, lalu grup Aplikasi berisi Notifikasi dan SMS" />
+
+| Baris | Untuk apa | Panduan |
+|---|---|---|
+| **Wallet** <span class="pin">1</span> | Tempat uang kamu: rekening bank, e-wallet, cash di dompet. Angka di kanan adalah Uang sekarang. | [Wallet dan uang sekarang](/sisaldo-app/panduan/uang/wallet/) |
+| **Akun** <span class="pin">2</span> | Kartu kredit, dan akun cash atau debit yang kamu pakai belanja | [Kartu dan akun](/sisaldo-app/panduan/kartu/kartu-dan-akun/) |
+| **Bonus kartu** <span class="pin">3</span> | Target bonus atau cashback dari kartu | [Bonus kartu](/sisaldo-app/panduan/kartu/bonus/) |
+| **Biaya admin** <span class="pin">4</span> | Teks dan kategori yang menandai biaya dari bank | [Biaya admin](/sisaldo-app/panduan/anggaran/biaya-admin/) |
+| **Budget** <span class="pin">5</span> | Batas pengeluaran per minggu, bulan, atau rentang tanggal | [Budget](/sisaldo-app/panduan/anggaran/budget/) |
+| **Kategori** <span class="pin">6</span> | Label warna untuk pengeluaran | [Kategori](/sisaldo-app/panduan/anggaran/kategori/) |
+| **Orang** | Nama orang yang kamu talangin | [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/) |
+| **Notifikasi**, **SMS** | Saran transaksi dari notifikasi dan SMS bank | [Saran dari notifikasi dan SMS](/sisaldo-app/panduan/otomatis/notifikasi-dan-sms/) |
+| **Sistem** | Tampilan, sync Drive, backup, update, hapus semua data | [Bahasa dan tampilan](/sisaldo-app/panduan/mulai/bahasa-dan-tampilan/) |
+
+Budget dan kategori opsional. Selama belum kamu buat, tidak ada yang berubah di layar lain: form transaksi, Beranda, dan Transaksi tetap seperti biasa.
+
+## Offline, tanpa akun
+
+<Aside type="note" title="Data kamu ada di HP ini">
+Sisaldo tidak punya server dan tidak butuh akun atau login. Semua data tersimpan di HP kamu dan semua fitur jalan tanpa internet. Kalau mau, kamu bisa menyalakan [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/): data disimpan di folder tersembunyi di Google Drive kamu sendiri. Lihat juga [Privasi dan data](/sisaldo-app/panduan/bantuan/privasi/).
+</Aside>

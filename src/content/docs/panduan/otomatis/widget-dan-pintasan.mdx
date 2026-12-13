@@ -1,0 +1,75 @@
+---
+title: Widget dan pintasan
+description: Lihat Sisa uang di layar utama dan catat transaksi tanpa membuka Beranda dulu.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Ada dua jalan pintas ke Sisaldo dari layar utama HP: widget yang menampilkan **Sisa uang**, dan dua pintasan yang muncul saat ikon Sisaldo ditekan lama. Keduanya cuma ada di Android.
+
+## Widget Sisa uang
+
+Widget ini papan **Sisa uang** dari **Beranda**, dibawa ke layar utama. Angkanya sama persis dengan yang di Beranda, termasuk kalau kamu punya beberapa wallet.
+
+<Shot name="dashboard" marks={[1, 2, null, null, null]} alt="Beranda Sisaldo: papan biru dengan Sisa uang Rp 6.029.000 dan baris Uang sekarang dengan ikon pensil" />
+
+Angka <span class="pin">1</span> adalah yang tampil di widget. Tombol **Update uang sekarang** di widget membuka editor yang sama dengan pensil di baris **Uang sekarang** <span class="pin">2</span>.
+
+Yang tampil di widget tergantung ukurannya. Makin besar widgetnya, makin banyak isinya, dengan urutan ini:
+
+| Urutan | Isi | Gunanya |
+|---|---|---|
+| 1 | **Sisa uang** | Selalu tampil, di ukuran terkecil sekalipun. Lihat [Cara Sisa uang dihitung](/sisaldo-app/panduan/angka/sisa-uang/). |
+| 2 | **Tambah transaksi** | Membuka form **Transaksi baru**. |
+| 3 | **Update uang sekarang** | Membuka editor uang sekarang. Dengan satu wallet, editor wallet itu langsung terbuka; dengan beberapa, daftar wallet yang muncul. Lihat [Wallet dan uang sekarang](/sisaldo-app/panduan/uang/wallet/). |
+| 4 | Transaksi terakhir | Sisa ruangnya diisi daftar transaksi terakhir, yang bisa di-scroll. Yang tampil hanya pengeluaran dan talangin yang sudah ada tanggalnya dan tercatat di sebuah akun, jadi **Pemasukan** dan **Transfer** tidak muncul di sini. |
+
+Kalau widgetnya sempit dan tombolnya bertumpuk, labelnya jadi pendek: **Tambah** dan **Uang**. Ketuk bagian lain widget untuk membuka Sisaldo.
+
+| Tampilan | Artinya |
+|---|---|
+| Latar biru | Warna papan **Beranda**. **Sisa uang** nol atau lebih. |
+| Latar merah | **Sisa uang** di bawah nol. |
+| **Buka Sisaldo** | Sisaldo belum pernah dibuka sejak widget dipasang, jadi belum ada angka. Buka aplikasinya sekali. |
+
+Latar widget tetap biru terang di tema gelap, karena widget ada di atas wallpaper, bukan di dalam aplikasi. Hanya panel daftar transaksinya yang ikut tema HP. Tulisan di widget mengikuti bahasa yang kamu pilih di Sisaldo.
+
+<Aside type="note" title="Kapan angkanya diperbarui">
+Widget tidak menghitung sendiri. Sisaldo mengirim angka baru setiap kali aplikasi dibuka dan setiap kali kamu keluar dari aplikasi. Karena data hanya bisa berubah di dalam Sisaldo, angka di widget selalu sama dengan terakhir kali kamu memakai aplikasinya, dan widget tidak memakai baterai untuk mengecek ulang secara berkala.
+</Aside>
+
+### Memasang widget
+
+Langkahnya sedikit beda di tiap merek HP, tapi umumnya seperti ini:
+
+<Steps>
+
+1. Tekan lama bagian kosong di layar utama.
+
+2. Ketuk **Widget** (di sebagian HP, **Widgets**).
+
+3. Cari Sisaldo di daftar. Widget-nya bernama **Sisa uang** (atau **Left over** kalau bahasa HP kamu Inggris).
+
+4. Tekan lama widget itu, lalu tarik ke layar utama.
+
+5. Untuk mengubah ukurannya, tekan lama widget yang sudah terpasang, lalu tarik garis tepinya. Lepas setelah isinya sesuai keinginan.
+
+</Steps>
+
+## Pintasan dari ikon
+
+Tekan lama ikon Sisaldo di layar utama atau di daftar aplikasi. Muncul dua pintasan:
+
+| Pintasan | Membuka |
+|---|---|
+| **Transaksi baru** (di sebagian launcher tertulis **Tambah**) | Form **Transaksi baru**, seperti tombol **+** di aplikasi. Lihat [Mencatat transaksi](/sisaldo-app/panduan/transaksi/menambah/). |
+| **Update uang sekarang** (di sebagian launcher tertulis **Uang**) | Editor uang sekarang di atas **Beranda**, sama dengan pensil di baris **Uang sekarang**. |
+
+Nama pintasan mengikuti bahasa HP, bukan bahasa yang dipilih di Sisaldo. Di banyak launcher, pintasan ini juga bisa ditarik ke layar utama dan jadi ikon sendiri.
+
+<Aside type="caution" title="Setelah force stop">
+Kalau Sisaldo di-force stop, tombol di widget tidak bereaksi: Android tidak mau membukanya sampai aplikasinya dibuka sekali. Buka Sisaldo sekali dari ikonnya, lalu tombol widget jalan lagi.
+</Aside>

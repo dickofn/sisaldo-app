@@ -1,0 +1,68 @@
+---
+title: Privasi dan data
+description: Apa yang disimpan Sisaldo di HP kamu, apa yang lewat internet, dan cara menghapus semuanya.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Sisaldo tidak punya server dan tidak punya akun. Semua yang kamu catat ada di HP kamu sendiri, dan pembuat Sisaldo tidak menerima data apa pun dari aplikasi ini. Semua fitur jalan offline.
+
+## Yang tersimpan di HP
+
+| Apa | Di mana | Ikut sync dan backup? |
+|---|---|---|
+| Transaksi, wallet, akun, limit, bonus, budget, kategori, orang | Satu database di penyimpanan pribadi aplikasi di HP ini | Ya |
+| Daftar aplikasi dan pengirim yang boleh menyarankan, dan **Baru terlihat** | HP ini saja. Yang diingat cuma nama aplikasi atau ID pengirim. | Tidak |
+| Isi notifikasi dan SMS | Tidak disimpan sama sekali. Pesan dicocokkan di HP, lalu dilupakan. Yang tersimpan hanya transaksi yang kamu pilih untuk disimpan. | - |
+| Kurs yang sudah diambil | HP ini saja. Ini salinan file kurs publik, bukan data kamu. | Tidak |
+| Tema dan bahasa | HP ini saja | Tidak |
+| Token login Google Drive (kalau terhubung) | Keychain yang aman di HP ini | Tidak |
+
+<div class="shots">
+<Shot name="notifications" marks={[null, null, null, 1]} alt="Halaman Notifikasi, bagian Baru terlihat: yang diingat di sini cuma nama aplikasinya, teks notifikasi tidak pernah disimpan" />
+<Shot name="system-backup" marks={[2, null, null, null]} alt="Halaman Sistem, bagian Sync Google Drive: sync ke folder tersembunyi yang cuma bisa dilihat aplikasi ini, token login disimpan di keychain yang aman" />
+</div>
+
+**Baru terlihat** <span class="pin">1</span> menulis sendiri bahwa yang diingat cuma nama aplikasinya. **Sync Google Drive** <span class="pin">2</span> menjelaskan folder tersembunyi yang dipakainya.
+
+## Yang lewat internet
+
+Sisaldo menghubungi internet hanya untuk hal-hal ini. Kalau HP offline, semuanya cukup gagal diam-diam dan aplikasi tetap jalan.
+
+| Untuk apa | Ke mana | Yang dikirim |
+|---|---|---|
+| Kurs mata uang asing | File kurs publik di CDN (currency-api di jsDelivr, dengan mirror di Cloudflare Pages), dicek sekali sehari | Tidak ada data tentang kamu. Cuma mengambil file publik bertanggal. |
+| Update aplikasi | Layanan update Expo (EAS Update) | Versi aplikasi, platform, dan ID install acak yang dipakai Expo untuk menghitung install. Tidak ada yang kamu catat. |
+| Cek versi lengkap terbaru | GitHub, saat kamu membuka **Pengaturan** › **Sistem** | Tidak ada data tentang kamu. Cuma menanyakan nomor versi terbaru yang dirilis. Hanya di APK v1.3.0; versi dari Google Play tidak melakukannya. |
+| Sync Google Drive, hanya kalau kamu hubungkan | Google Drive milik kamu sendiri | Data kamu, ke folder tersembunyi khusus Sisaldo. Login terjadi langsung antara HP dan Google. |
+
+Sync Google Drive hanya meminta satu izin dari Google: akses ke folder tersembunyi khusus aplikasi ini. Sisaldo tidak bisa melihat, membuka, atau mengubah file lain di Drive kamu, dan aplikasi lain tidak bisa melihat folder itu. Lihat [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/).
+
+Sisaldo tidak memakai analitik, laporan crash, iklan, atau pelacakan apa pun.
+
+## Izin yang diminta
+
+Semua izin di bawah opsional dan mati sampai kamu memberikannya. Semuanya bisa dicabut lagi di pengaturan Android.
+
+| Izin | Untuk apa | Lihat |
+|---|---|---|
+| Akses notifikasi | Mengenali pembelian dari notifikasi bank atau e-wallet | [Saran dari notifikasi dan SMS](/sisaldo-app/panduan/otomatis/notifikasi-dan-sms/) |
+| Tampilkan notifikasi | Menampilkan saran transaksi | sama |
+| Baca SMS masuk | Membaca SMS bank saat masuk. Ini izin yang sempit: Sisaldo tidak bisa membaca kotak masuk, jadi SMS yang masuk sebelum izin diberikan tidak pernah terbaca. | sama |
+
+## Menghapus data kamu
+
+| Di mana | Caranya |
+|---|---|
+| HP ini | Uninstall Sisaldo, atau **Pengaturan** › **Sistem** › **Hapus semua data**. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/#hapus-semua-data). |
+| Google Drive | Buka halaman izin akun Google kamu (myaccount.google.com/permissions), lalu hapus akses Sisaldo. Folder tersembunyinya ikut terhapus. |
+| File backup | File yang kamu export ada di tempat kamu menyimpannya. Hapus sendiri dari sana. |
+
+Karena tidak ada server, juga tidak ada pemulihan. Kalau HP hilang dan kamu tidak punya backup atau sync, catatannya ikut hilang.
+
+## Kebijakan privasi
+
+Versi resminya ada di <a href="/sisaldo-app/privacy.html">kebijakan privasi Sisaldo</a> (bahasa Inggris).

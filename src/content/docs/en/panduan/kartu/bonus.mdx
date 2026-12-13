@@ -1,0 +1,78 @@
+---
+title: Card bonuses
+description: Track how close each card is to its monthly bonus or cashback, and see exactly which transactions count.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Many credit cards give a bonus when you use them often enough or spend enough in a period: say 10 transactions of Rp 100.000 or more a month, or cashback once you have spent Rp 5.000.000. Sisaldo works out the progress from your transactions, so you know how far off you are before the period ends.
+
+## Adding a bonus
+
+<Steps>
+
+1. Open **Settings** › **Card bonuses**.
+
+2. Under **Add a bonus for** <span class="pin">2</span>, tap the card.
+
+   <Shot name="bonus" alt="The Card bonuses page: the Aurora Visa bonus (10 transactions of Rp 100.000 or more, resets after day 1) with progress 4 of 10, then Add a bonus for Nimbus Mastercard and Harbour Platinum" />
+
+3. Fill in the editor (see the table below), then tap **Save**.
+
+</Steps>
+
+One card has one bonus. A card that has one leaves **Add a bonus for**, and its bonus appears under **Your bonuses** <span class="pin">1</span>; tap it to edit it, or to remove it with **Delete bonus**. Bonuses are for credit cards only, so a cash account does not appear here.
+
+## The bonus editor
+
+<Shot name="bonus-editor" alt="The bonus editor for Aurora Visa: Earned by Number of transactions, Target, in transactions 10, Smallest transaction that counts 100.000, Resets after 1, Bank fees Leave out, Refunded transactions Leave out, and Installments" />
+
+| Field | What goes in it |
+|---|---|
+| **Earned by** <span class="pin">1</span> | **Number of transactions** for a bonus on a count of transactions, or **Total spent** for one on total spending. |
+| **Target** <span class="pin">2</span> | **Target, in transactions**, such as 10, or **Target, in rupiah**, such as 5.000.000. |
+| **Smallest transaction that counts** <span class="pin">3</span> | A transaction below this amount never counts. Zero means every transaction counts. |
+| **Resets after** <span class="pin">4</span> | The last day of the period, 1 to 31, or type `last` for the end of the month. The count starts over the day after. |
+| **Bank fees** <span class="pin">5</span> | **Leave out** or **Count**. Banks usually leave out their own fees and annual charges. |
+| **Refunded transactions** | **Leave out** or **Count**. A bank usually takes a spend whose refund has arrived out of the count. |
+| **Installments** | **Count each bill**: each billed installment month counts in its own month. **Count the original**: the converted transaction counts where it was made, and the installment months do not, installments chosen at checkout included. |
+
+An example period: with **Resets after** 1, the period runs 2 Dec to 1 Jan, then 2 Jan to 1 Feb, and so on. With `last`, it is one whole calendar month.
+
+## Which transactions count
+
+A transaction counts toward the bonus when all of these hold:
+
+| Condition | Detail |
+|---|---|
+| On that card | A transaction on another card does not count, even on the same shared limit. |
+| A **Spend** or **Paid for someone** | Paying for someone is still card usage, so the bank counts it. Refunds, cashback and card payments do not count. |
+| It has a date | A pending transaction has not reached the card, so it does not count yet. |
+| Inside the period | Its date falls between the start and the end of the current period. |
+| Not below the smallest | Its amount is at least **Smallest transaction that counts**. |
+| As you chose | Bank fees, refunded transactions and installments follow your choices in the editor. |
+
+For a foreign currency transaction, the amount compared with the smallest is the statement amount once entered, or the estimate until then. Which transactions are marked as bank fees is set on [Bank fees](/sisaldo-app/en/panduan/anggaran/biaya-admin/).
+
+## Seeing the progress
+
+Bonus progress shows in two places: on the **Dashboard** and in the card's tile on the **Cards** tab.
+
+<div class="shots">
+<Shot name="dashboard-bonus" alt="Part of the Dashboard with the Bonus progress of Aurora Visa, 4 of 10" marks={[null, 1]} />
+<Shot name="cards" alt="The Cards tab with the Bonus progress of Aurora Visa at 4 of 10, qualifying transactions so far, 2 Dec to 1 Jan" marks={[null, null, null, 2]} />
+</div>
+
+| Part | What it means |
+|---|---|
+| Progress on the **Dashboard** <span class="pin">1</span> | All your card bonuses at once. |
+| Progress on the **Cards** tab <span class="pin">2</span> | **4 of 10** and the line **qualifying transactions so far, 2 Dec to 1 Jan**. Once the target is reached, the line says **bonus earned**. |
+
+Tap the progress to open the **Transactions** tab with the chip **Bonus: Aurora Visa, 2 Dec to 1 Jan**. It lists exactly the transactions that count, no more and no fewer, so you can check them one by one against the bank's rules.
+
+<Aside type="note">
+Sisaldo's figure can differ from the bank's when the bank's rules differ from what you entered, or when a transaction still has no date. Open the list of counted transactions to find the difference, then adjust the editor.
+</Aside>

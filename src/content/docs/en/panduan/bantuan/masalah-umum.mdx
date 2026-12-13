@@ -1,0 +1,69 @@
+---
+title: Common problems
+description: Causes and fixes for the problems that come up most often in Sisaldo.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Find the symptom in a table and follow the last column. Almost none of the problems below means damaged data: your data is still whole on the phone.
+
+## Suggestions, widget and shortcuts
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Suggestions from notifications or SMS stop after Sisaldo was force-stopped | After a force stop, Android does not run the notification and SMS readers again until the app has been opened. | Open Sisaldo once. |
+| Suggestions stop after a while, with no force stop | The phone's battery saver stopped Sisaldo in the background. Some phone brands do this to save power. | In Android's settings, exempt Sisaldo from battery optimisation. |
+| The bank app is under **Apps that may suggest**, but no suggestion ever appears | **Show notifications** is not granted, so Sisaldo can read but cannot post a suggestion. | In **Settings** › **Notifications**, tap **Open notification settings** and allow it. |
+| The bank app appears under **Hidden by Android** | From Android 15, Android empties notifications it judges sensitive before Sisaldo can read them. Nothing in this app can change that. | If the bank also texts you, use suggestions from SMS. See [Suggestions from notifications and SMS](/sisaldo-app/en/panduan/otomatis/notifikasi-dan-sms/#hidden-by-android). |
+| An older bank text never shows under **Seen recently** | Sisaldo sees a text only at the moment it arrives, and cannot read the inbox. | Wait for the next text from that bank. |
+| The widget's buttons do nothing | After a force stop, Android will not open the widget's buttons until Sisaldo has been opened once. | Open Sisaldo once from its icon. |
+| The widget only reads **Open Sisaldo** | Sisaldo has not been opened since the widget was placed, so there is no figure yet. | Open Sisaldo once. See [Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/). |
+
+The **Notifications** page itself warns about the battery and force stops, right under the permissions:
+
+<Shot name="notifications" marks={false} alt="The Notifications page: under Notification access and Show notifications, a note says to check that Sisaldo is exempt from battery optimisation if suggestions stop, and that opening the app once restarts this after a force stop" />
+
+## Sync, backup and import
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **This ledger was written by a newer Sisaldo. Update this device.** on a sync or an import | The Drive files or the backup file were written by a newer Sisaldo than the one on this phone. The older version refuses them on purpose rather than miscount. | Update Sisaldo on this phone. See [App updates](/sisaldo-app/en/panduan/data/update/). |
+| You used **Clear all data** and now want the data back from an older backup file | **Clear all data** records a delete for every record. | Import the backup file as usual. The **Import this backup?** dialog says how many records deleted after the file was made will come back, then brings them back. See [Backup and import](/sisaldo-app/en/panduan/data/backup/). |
+| **Google signed you in but did not grant Drive access** ... | The Google Drive permission was left unticked on Google's consent screen. | Tap **Connect Google Drive** again and keep the Drive permission ticked. |
+| **Google has expired this device's sign-in, so syncing has stopped.** | Google ended the sign-in on this phone. | Tap **Connect Google Drive** again. Nothing is lost. |
+| **No connection right now** ... under Google Drive sync | The phone is offline. | Nothing. Sync picks up once you are online. |
+
+The full story is on [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/).
+
+## Foreign-currency rates
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The **Rate, in rupiah** field is empty and offers nothing | Sisaldo has never managed to fetch a rate, for example because the phone has been offline since it was installed. When a fetch fails, the form stays quiet, with no error. | Type the rate yourself. **Settings** › **System** › **Exchange rates** explains the state: **No rates stored yet** means it has never succeeded. Once online, rates are fetched by themselves. |
+| The rate offered is several days old | The last rate fetched is used until a newer one arrives. Its date is always written under the field. | Tap **Check for a newer rate** on the form while online, or type the rate yourself. |
+| **Could not reach the rate feed. Nothing changed.** | The rate source could not be reached just then. | The old rate stays in the field. Type your own if needed, or try again later. |
+
+The rate offered is a mid-market rate, not the card's rate. The amount on the statement records what was really charged. See [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/).
+
+## Figures that disagree with the bank
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **Owed on this card** differs from the bank's statement | There may be pending transactions the bank has not billed yet, or bank fees you have not recorded. | First check whether the difference is exactly a pending transaction (see [Pending transactions](/sisaldo-app/en/panduan/angka/pending/)), then look for an unrecorded bank fee (see [Bank fees](/sisaldo-app/en/panduan/anggaran/biaya-admin/)). |
+| **Limit left** is not the limit minus what is owed | Limit left and amount owed answer two different questions; installments, for example, hold the limit before they are billed. | See [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/). |
+
+Once they agree, write the bank's figure in that card's **Note**, so next time you know when they last matched.
+
+## Updates
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **The update service isn't answering right now** ... | The problem is at the update service, not with Sisaldo or your data. | Nothing. Everything keeps working; try **Check again** later. |
+| A small update is ready, but nothing looks different | An update applies the next time Sisaldo opens. | Close Sisaldo and open it again, or tap **Restart to update**. See [App updates](/sisaldo-app/en/panduan/data/update/). |
+
+<Aside type="tip" title="Before anything drastic">
+Before you uninstall, change phones or use **Clear all data**, export a backup under **Settings** › **System** › **Export backup**. That file is the only way back if this phone is emptied and Google Drive sync is not connected.
+</Aside>

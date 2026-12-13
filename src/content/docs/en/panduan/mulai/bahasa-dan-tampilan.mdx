@@ -1,0 +1,67 @@
+---
+title: Language and theme
+description: Switch Sisaldo between Indonesian and English, and choose a light, dark or system theme.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Sisaldo comes in Indonesian and English, with a light and a dark theme. At first both follow the phone's settings. You can change them under **Settings › System › Appearance**.
+
+## Changing the language or theme
+
+<Steps>
+
+1. Open the **Settings** tab, then tap **System** in **The app** group.
+
+2. Under **Appearance**, choose a **Theme** <span class="pin">1</span> and a **Language** <span class="pin">2</span>.
+
+   <Shot name="system" alt="The System page, Appearance section: Theme with System, Light and Dark, and Language with System, English and Indonesia" marks={[1, 2, null]} />
+
+3. The choice applies at once. You stay on the same page, and every screen changes with it.
+
+</Steps>
+
+| **Theme** | Result |
+|---|---|
+| **System** | The default. Follows Android's dark mode, and changes when the phone does. |
+| **Light** | Always light |
+| **Dark** | Always dark |
+
+| **Language** | Result |
+|---|---|
+| **System** | The default. Indonesian on a phone set to Indonesian, English otherwise. |
+| **English** | Always English |
+| **Indonesia** | Always Indonesian |
+
+These choices are kept on this phone only. They are not in a backup and do not sync, so another phone using the same data keeps its own.
+
+## What follows the app's language, and what follows the phone's
+
+A few words are decided by Android before Sisaldo runs, so they follow the phone's language rather than the choice above.
+
+| Text | Follows |
+|---|---|
+| Every screen, dialog and message in Sisaldo | the **Language** choice |
+| What the widget shows (Left over, its buttons, recent transactions) | the **Language** choice |
+| The text of a suggestion notification | the **Language** choice |
+| The widget's name in Android's widget list | the phone's language |
+| The choices that appear when you long-press the Sisaldo icon | the phone's language |
+| The name of Sisaldo's notification category in Android's settings | the phone's language |
+
+<Aside type="note" title="What is never translated">
+Amounts look the same in both languages. Names and descriptions you typed are not translated. A description Sisaldo writes for you, such as `Refund: ...` or `Installments: ...`, is saved in the language of the moment and does not change when you switch.
+</Aside>
+
+## The dark theme
+
+The screens hold exactly the same in both themes; only the colours change. Blue stays for the Left over board, red for negative and over-limit figures, green for money coming in.
+
+<div class="shots">
+  <Shot name="dashboard-dark" alt="The Dashboard in the dark theme, with the Left over board still blue" marks={false} />
+  <Shot name="ledger-dark" alt="The Transactions tab in the dark theme" marks={false} />
+</div>
+
+The home-screen widget keeps its light blue board in the dark theme, because it sits on your wallpaper rather than inside the app. See [Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/).

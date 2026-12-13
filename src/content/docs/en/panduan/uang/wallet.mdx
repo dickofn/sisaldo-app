@@ -1,0 +1,119 @@
+---
+title: Wallets and current money
+description: Record where your money sits, update a balance to match your bank, and see how Current money is worked out.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+A wallet is a place your own money sits: a bank account, an e-wallet, or cash in a purse. Each wallet has a **Balance**, and **Current money** on the Dashboard is the total of every wallet's balance. A wallet is always in rupiah. A credit card is not a wallet: cards are recorded under [Accounts](/sisaldo-app/en/panduan/kartu/kartu-dan-akun/).
+
+## The Wallets page
+
+Open **Settings › Wallets**.
+
+<Shot name="wallets" alt="The Wallets page: Current money Rp 12.750.000, then Rekening bank Rp 11.500.000 and Dompet digital Rp 1.250.000, with the Transfer and Add wallet buttons" />
+
+| Part | What it means |
+|---|---|
+| **Current money** <span class="pin">1</span> | The total of every wallet. The Dashboard shows the same figure. |
+| A wallet row <span class="pin">2</span> | One wallet's name and balance. `set 1 Dec, 3 transactions since` means you last typed its balance on 1 December, and 3 transactions have moved it since. Tap to edit. |
+| **Transfer** <span class="pin">3</span> | Moves money between wallets. Shown once you have two wallets or more. See [Income and transfers](/sisaldo-app/en/panduan/uang/pemasukan-dan-transfer/). |
+| **Add wallet** <span class="pin">4</span> | Makes a new wallet |
+
+## Where a wallet's balance comes from
+
+A wallet's balance is the last figure you typed for it, plus every transaction that named that wallet since. The example in the picture:
+
+| Rekening bank | Amount |
+|---|---|
+| Set on 1 Dec | Rp 6.500.000 |
+| Gaji bulanan (**Income**) | + Rp 8.500.000 |
+| Isi saldo dompet digital (**Transfer** to Dompet digital) | − Rp 500.000 |
+| Bayar tagihan Harbour (**Card payment**) | − Rp 3.000.000 |
+| **Balance now** | **Rp 11.500.000** |
+
+| Dompet digital | Amount |
+|---|---|
+| Set on 1 Dec | Rp 400.000 |
+| Isi saldo dompet digital (**Transfer** from Rekening bank) | + Rp 500.000 |
+| Jual barang bekas (**Income**) | + Rp 350.000 |
+| **Balance now** | **Rp 1.250.000** |
+
+Current money = Rp 11.500.000 + Rp 1.250.000 = **Rp 12.750.000**.
+
+A transaction moves the wallet it names, or no wallet at all. Which one it names is saved on the transaction when you save it.
+
+| Transaction | Effect on a wallet |
+|---|---|
+| **Income**, **Goes into** X | X up |
+| **Transfer** from X to Y | X down, Y up |
+| **Card payment**, **Paid from** X | X down |
+| **Spend** or **Paid for someone** on a cash or debit account that **Takes from** X | X down |
+| **Refund** or **Cashback or bonus** on an account that **Takes from** X | X up |
+| Anything on a credit card | no wallet moves |
+| Anything on a cash account set to **Nothing, record only** | no wallet moves |
+
+<Aside type="note" title="Pending transactions">
+A pending transaction does not move a wallet until you give it a date. The one exception is a **Card payment**: the wallet goes down at once, dated or not. See [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
+</Aside>
+
+## Updating a balance to match your bank
+
+Now and then, match the balance in Sisaldo to your banking or e-wallet app.
+
+<Steps>
+
+1. On the **Dashboard**, tap the pencil on the **Current money** row. With more than one wallet, the list of wallets opens:
+
+   <Shot name="money-sheet" alt="The Current money sheet with two wallets: Rekening bank Rp 11.500.000 and Dompet digital Rp 1.250.000" marks={[1, null]} />
+
+   Tap the wallet to update, for example **Rekening bank** <span class="pin">1</span>. With only one wallet, its sheet opens straight away.
+
+2. Replace the figure under **Balance** with the right balance now.
+
+   <Shot name="money-wallet" alt="The Rekening bank sheet: Balance 11.500.000, the line Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since, and a note that the 3 transactions since 1 Dec are ignored if you save" />
+
+3. Read the note under the field, then tap **Save**.
+
+</Steps>
+
+| Part | What it means |
+|---|---|
+| **Balance** <span class="pin">1</span> <span class="pin">2</span> | The balance you are typing for this wallet now |
+| The working line <span class="pin">3</span> | `Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since`: where the current balance came from |
+| The note under it | Shown when transactions were recorded since the balance was last set. If you save, they are ignored for this wallet, and its balance becomes the figure you typed. |
+
+<Aside type="tip">
+Typing a balance again restarts only that wallet. Other wallets are untouched, and the transactions stay in the **Transactions** tab. **Save** with the figure unchanged is useful too: it records that you checked that balance against the bank today.
+</Aside>
+
+Shortcut: long-press the Sisaldo icon on your home screen to open this sheet directly. See [Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/).
+
+## Adding a wallet
+
+<Steps>
+
+1. Open **Settings › Wallets** and tap **Add wallet**.
+
+2. Fill in the **Name** (for example BCA) and the wallet's **Balance** now.
+
+3. If you also spend straight from this wallet, turn on **I also spend from this directly**. An **Account to create** section appears: a **Cash or debit** account that **Takes from** this wallet. You can change its name. See [Cash and debit accounts](/sisaldo-app/en/panduan/angka/cash/).
+
+4. Tap **Save**.
+
+</Steps>
+
+## Renaming, reordering or deleting a wallet
+
+On **Settings › Wallets**, tap the wallet. Its sheet holds the name, the balance, buttons to move it up or down, and **Delete**. Renaming it without touching the balance does not restart it.
+
+<Aside type="caution" title="Deleting a wallet">
+Its balance leaves your current money. Its transactions stay in the **Transactions** tab but no longer move anything.
+</Aside>
+
+## With only one wallet
+
+With one wallet, Sisaldo stays simple. The wallet is called **Main** until you rename it. **Paid from** and **Goes into** are not shown, since each has only one possible answer, and **Transfer** is not offered. Once a second wallet exists, all of them appear.

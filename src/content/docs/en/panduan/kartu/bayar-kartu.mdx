@@ -1,0 +1,61 @@
+---
+title: Paying a card
+description: Record paying a credit card bill from a wallet, with the amount ready from what that card owes.
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+When you pay a credit card bill from your bank account, record it as a **Card payment**. What the card owes goes down, the balance of the wallet you paid from goes down, and **Left over** does not move: the money only moved from a wallet to the card, and the debt was already counted when you spent it.
+
+## From the Cards tab
+
+<Steps>
+
+1. Open the **Cards** tab. On the card you are paying, tap **Pay** beside **Owed on this card**.
+
+   **Pay** appears only on an active credit card that still owes something.
+
+2. The form opens on **Card payment** with that card picked. Under **Amount**, tap one of the ready amounts <span class="pin">1</span> <span class="pin">2</span>, or type your own.
+
+   <Shot name="card-pay" alt="The Card payment form: the chips Charged so far Rp 76.000 and Including pending Rp 556.000, an explanation about pending transactions, the account Aurora Visa picked, and Paid from Rekening bank with Rp 11.500.000 in Rekening bank" />
+
+3. Under **Paid from** <span class="pin">3</span>, pick the wallet you paid from. Its balance is shown under it.
+
+4. Pick the **Date**, then tap **Save**.
+
+</Steps>
+
+| Part | What it means |
+|---|---|
+| **Charged so far** <span class="pin">1</span> | What this card owes from dated transactions only. That is what the bank is asking for now. |
+| **Including pending** <span class="pin">2</span> | Plus the pending transactions not yet charged. Shown only when it differs from the first. |
+| **Paid from** <span class="pin">3</span> | The wallet that goes down. Shown only with two or more wallets; with one, the payment comes from that wallet. |
+
+In the example, Aurora Visa has charged Rp 76.000. There is one pending transaction, Tiket Bus Antar Kota at Rp 480.000, so **Including pending** is Rp 556.000, the same as **Owed on this card** on the **Cards** tab.
+
+<Aside type="caution">
+If you pay the **Including pending** figure now, the card is in credit until those pending transactions are really charged. Paying **Charged so far**, as the bank's statement asks, is usually enough.
+</Aside>
+
+## From the + button
+
+Tap **+**, then under **Type** pick **Card payment**. The type appears only once you have a credit card. Under **Account**, only credit cards are offered. Once the card is picked, the same ready amounts appear under **Amount**.
+
+## The figures that change
+
+| Figure | After the **Card payment** is saved |
+|---|---|
+| **Owed on cards** | Goes down by the payment. |
+| The balance of the **Paid from** wallet | Goes down by the payment. |
+| **Current money** | Goes down, because the wallet's balance did. |
+| **Left over** | Stays the same. |
+| The card's limit left | Goes up, once the payment has a date. |
+
+A payment recorded as **Pending** lowers what you owe and the wallet's balance at once, but the card's limit left comes back only once you give it a date, because the limit left counts dated transactions only. See [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
+
+<Aside type="note">
+If, after paying, you set that wallet's balance again from the bank app, a payment recorded before the new balance is not counted twice: the balance you typed already includes it. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/).
+</Aside>

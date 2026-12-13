@@ -1,0 +1,65 @@
+---
+title: Installing Sisaldo
+description: Download the Sisaldo v1.3.0 APK, allow the install, get past the Play Protect warning, then open the app.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Sisaldo v1.3.0 is installed from an APK file, not from Google Play. It needs Android 7.0 or newer, and the file is 57 MB. Once installed, Sisaldo needs no internet to use.
+
+<Aside type="caution" title="v1.3.0 is the last APK">
+Sisaldo is coming to Google Play, and later versions ship there. Until then, small updates for v1.3.0 still arrive by themselves in the background. See [App updates](/sisaldo-app/en/panduan/data/update/).
+</Aside>
+
+## Installing the APK
+
+<Steps>
+
+1. On the phone, open this link in the browser to download the file:
+
+   [`https://github.com/dickofn/sisaldo-app/releases/download/v1.3.0/sisaldo.apk`](https://github.com/dickofn/sisaldo-app/releases/download/v1.3.0/sisaldo.apk)
+
+2. When the download finishes, open `sisaldo.apk` from the download notification or from a file manager.
+
+3. Android asks you to allow that browser or file manager to install apps. Tap through to its setting, turn it on, then go back. On an English phone this permission is called **Install unknown apps**; its name and place can differ a little between phone brands. It applies only to the app that opened the file.
+
+4. Confirm the install on Android's screen.
+
+5. Play Protect may warn you because Sisaldo was not installed from Google Play. Choose to install it anyway. The wording on the buttons depends on the Android version.
+
+6. Open Sisaldo from your home screen.
+
+</Steps>
+
+## The first time it opens
+
+Sisaldo opens on the **Dashboard**, empty: no accounts, no cards, no sample data. Its language follows the phone's (Indonesian on a phone set to Indonesian, English otherwise), and you can change it at any time in [Language and theme](/sisaldo-app/en/panduan/mulai/bahasa-dan-tampilan/).
+
+<Shot name="first-run" alt="The empty Dashboard: Left over will show here once you set your current money, then the three steps Set your money, Add your first card and Record your first spend" marks={false} />
+
+| What you see | What it means |
+|---|---|
+| **Left over will show here once you set your current money.** | There is no wallet or account yet, so there is nothing to work a figure out from. |
+| Three numbered steps | The Dashboard's starting guide. Follow [First steps](/sisaldo-app/en/panduan/mulai/langkah-pertama/). |
+| **Not now** | Closes the three-step panel for good on this phone. |
+
+There is nothing to sign up for. Sisaldo has no account and no sign-in: everything is stored on this phone.
+
+## If you already have an old Sisaldo
+
+<Aside type="caution" title="An old version cannot be installed over">
+Old Sisaldo versions (v0.25.2 or older) were signed with a different key. Android refuses to install v1.3.0 over one, saying only that the app was not installed. Move your data first, because uninstalling deletes everything on the phone:
+
+<Steps>
+
+1. In the old version, export a backup file and keep it off the phone. See [Backup and import](/sisaldo-app/en/panduan/data/backup/).
+2. Uninstall the old Sisaldo.
+3. Install v1.3.0 with the steps above.
+4. Import that backup file, or connect [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/) again.
+5. Allow notifications and SMS again if you used them, and put the widget back on your home screen.
+
+</Steps>
+</Aside>

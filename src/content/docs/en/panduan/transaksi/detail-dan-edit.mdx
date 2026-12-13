@@ -1,0 +1,113 @@
+---
+title: Detail, editing and deleting
+description: Open one transaction to see its detail, correct it, copy it, settle a refund or a payment for someone, or delete it.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Tap a transaction in the **Transactions** tab and its detail sheet rises from the bottom. The sheet answers first and edits second: at the top what the transaction says, in the middle what can be done to it, and below the fields most often corrected.
+
+<Shot name="tx-detail" alt="The detail sheet of Refund Toko Amara: + Rp 445.000 in green, Aurora Visa, the Refund tag, the category Belanja dapur, Fri 11 Dec, the line Refunds Toko Amara, the Delete, Duplicate and Edit buttons, then the quick edit with Type Refund, Amount 445.000, Account, Description and Category" />
+
+| Part | What it means |
+|---|---|
+| Amount <span class="pin">1</span> | Money out is written plain. Money in (a refund, cashback, income, a card payment) reads **+ Rp** in green. A pending transaction is greyed. |
+| Extra facts <span class="pin">2</span> | Lines with no field in the quick edit. Here **Refunds** names the spend this refund is for, Toko Amara. Others that can appear: **For whom**, **Linked refund**, **Currency**, **Estimated** and **Bank fee**. |
+| **Edit** <span class="pin">3</span> | Opens the full form, the same as **New transaction**, **More details** included. |
+| Quick edit <span class="pin">4</span> | The fields most often corrected, right in this sheet. It starts with the **Type** button. |
+
+Under the amount come the account, a type tag (except for **Spend**), the category, then the date in words, such as **Fri 11 Dec**, or the **Pending** tag when there is no date.
+
+## Quick edit
+
+The quick edit holds the form's fields in the form's order: **Type**, **Amount**, the account or wallet, **Description**, **Category** and **Date**.
+
+<Steps>
+
+1. Change what is wrong, the amount or the category for example.
+
+2. Tap **Save** at the foot of the sheet. **Close** leaves without saving.
+
+</Steps>
+
+Under **Amount** one line says what it does to the card, such as **Reduces what you owe.** for a refund or **Adds to what you owe.** for a spend. Once a foreign currency transaction has an **Amount on the statement**, the amount field is hidden; change that figure through **Edit**.
+
+If you leave the sheet (with **Close**, Back, or a tap outside it) while there are unsaved changes, Sisaldo asks **Discard changes?** Pick **Keep editing** to go back, or **Discard**.
+
+<Aside type="note">
+Changing the account of a cash or debit transaction changes its wallet too, to whatever the new account **Takes from**. If the account stays the same, the saved wallet stays, even if that account's **Takes from** has changed since the transaction was made.
+</Aside>
+
+## Duplicate
+
+**Duplicate** makes a copy of this transaction: the amount, currency, account, description, category and person all come along. It suits a subscription or a repeated top-up.
+
+<Steps>
+
+1. Tap **Duplicate**. The row of buttons turns into the question **Date the copy**.
+
+2. Pick the copy's date.
+
+   | Choice | Result |
+   |---|---|
+   | **Pending** | A copy with no date, as a plan. |
+   | The original's date | A copy on the same day as the original. |
+   | The same day this month | The 5th of this month, say, for a subscription billed on the 5th. |
+   | **Today** | A copy dated today. |
+
+   Choices that fall on the same day appear once.
+
+3. The copy is saved at once, and the sheet names its date, such as **Duplicated, dated today.**
+
+</Steps>
+
+## Other actions
+
+Below **Delete**, **Duplicate** and **Edit**, more buttons can appear, depending on the state of the transaction. Each one saves a single change at once, and the sheet stays open.
+
+| Button | Appears on | What happens |
+|---|---|---|
+| **Set to today** | A pending transaction | Gives it today's date. Sisaldo first explains what changes (for instance that the card's limit left goes down too), then you confirm. |
+| **Expect a refund** | A spend with no refund yet | Makes a pending refund linked to this spend, described "Refund: ..." for the same amount. The sheet then says **A refund is expected for this spend but has not arrived yet.** |
+| **Refund received** | A pending refund linked to a spend | Gives it today's date. The refund now reduces what you owe and raises **Left over**. |
+| **Paid back** | A **Paid for someone** not yet repaid | Marks it as paid back, so it leaves **Owed to you**. |
+| **Paid back, add to my money** | A **Paid for someone** on a card, or on an account that takes from a wallet | Like **Paid back**, and adds the money to a wallet's balance too. With several wallets, Sisaldo asks **Which wallet did it go into?** |
+| **Convert to installments** | A dated spend on a credit card | Opens the installments sheet. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/). |
+| **Billed today** | An installment month not billed yet | Gives that month today's date, so it becomes owed. |
+| **Cancel the remaining months** | A transaction in an installment plan, while months remain unbilled | Removes the months not billed yet. Months already billed stay. |
+
+For payments for someone and the two **Paid back** buttons, read [Owed to you](/sisaldo-app/en/panduan/uang/piutang/). For dates and pending, read [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
+
+## Deleting
+
+<Steps>
+
+1. Tap **Delete** in the detail sheet. In the transaction list you can also drag the row to the left.
+
+2. Sisaldo asks **Delete this transaction?** and names it, such as "Toko Amara (Rp 445.000) on Aurora Visa. This cannot be undone."
+
+3. Tap **Delete** again to delete it.
+
+</Steps>
+
+When the transaction is linked to another, the question explains that too:
+
+| What you delete | What happens to its partner |
+|---|---|
+| A spend that has a refund | The refund stays, no longer attached to anything. |
+| A refund linked to a spend | The spend stays, with no refund attached. |
+| A transaction converted to installments | Its conversion refund and every month go with it. |
+| An installment conversion refund | The installments are undone: the months go too, and the original becomes one transaction again. |
+
+To delete many transactions at once, see [The transaction list](/sisaldo-app/en/panduan/transaksi/daftar-transaksi/#selecting-many-transactions).
+
+<Aside type="caution">
+A deleted transaction cannot be brought back from inside the app. If you make backups, the old data is still in that backup file (see [Backup and import](/sisaldo-app/en/panduan/data/backup/)).
+</Aside>
+
+## On a wide screen
+
+On an open foldable held sideways, or on a tablet, the **Transactions** tab shows the list on the left and the picked transaction on the right. The right pane is the full form with its action buttons, so no sheet rises from the bottom and rows cannot be dragged to delete. Delete with the **Delete** button in the right pane.

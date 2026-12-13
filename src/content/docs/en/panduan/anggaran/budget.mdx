@@ -1,0 +1,113 @@
+---
+title: Budgets
+description: Set an amount for a week, a month or one stretch of dates, counted by category, text or account.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+A budget is an amount you allow yourself for a period, such as Rp 1.000.000 a month for eating out. Sisaldo counts a transaction toward it by its category, by the text in its description, or by the account it was paid with. There is nothing extra to fill in when you record a transaction.
+
+Budgets are optional. Until one exists, there is no **Budgets** section on the **Dashboard**.
+
+<Aside type="tip" title="A budget never changes the main figures">
+A budget only counts; it moves no money. **Left over**, limit left and what a card owes are the same with or without a budget, and whether you are under it or over it.
+</Aside>
+
+## The Budgets page
+
+Open **Settings** › **Budgets**.
+
+<Shot name="budgets" alt="The Budgets page: Belanja bulanan with Rp 1.059.000 left of Rp 2.000.000, Makan di luar with Rp 203.500 left of Rp 1.000.000, both 1 to 31 Dec, and the Add a budget button" />
+
+| Part | What it means |
+|---|---|
+| **Belanja bulanan** <span class="pin">1</span> | The budget's name, what is left of it (Rp 1.059.000), a bar filled by what has been spent, then **left, Rp 941.000 spent of Rp 2.000.000** and the period, **1 to 31 Dec**. |
+| **Makan di luar** <span class="pin">2</span> | A second budget, read the same way. Tap a budget to edit it. |
+| **Add a budget** <span class="pin">3</span> | Makes a new budget. |
+
+Once spending passes the amount, the caption changes to **over, ... spent of ...** and turns red.
+
+## Making a budget
+
+<Steps>
+
+1. In **Settings** › **Budgets**, tap **Add a budget**.
+
+2. Fill in **Name** and **Amount for each period**.
+
+3. Choose the **Period** and set when it starts over (see the table below).
+
+4. Under **Counts**, tick one or more of **Category**, **Text** and **Accounts**. **Category** is offered only once you have a [category](/sisaldo-app/en/panduan/anggaran/kategori/).
+
+5. Choose the **Currency**: **All**, **Rupiah only**, or **Foreign currency only** (transactions recorded in a currency other than rupiah).
+
+6. Tap **Save**. The lists of categories, texts and accounts can be filled in only once the budget is saved.
+
+7. Open the budget again and choose what it counts: categories under **Transactions in**, texts under **Description contains**, or accounts under **Transactions on**. Tap **Save**.
+
+</Steps>
+
+<Shot name="budget-editor" alt="Editing the budget Makan di luar: Amount for each period 1.000.000, Period Monthly, Resets after last, Counts Category, Currency All, and Transactions in with Makan & kopi picked" />
+
+| Part of the editor | What it does |
+|---|---|
+| **Amount for each period** <span class="pin">1</span> | The amount for every period, here Rp 1.000.000. |
+| **Period** <span class="pin">2</span> | **Weekly**, **Monthly** or **One time**. |
+| **Counts** <span class="pin">3</span> | Where transactions are counted from. The line under it sums up your choice, for example **Category or text, on chosen accounts**. |
+| **Transactions in** <span class="pin">4</span> | The categories it counts. Here only **Makan & kopi**. |
+
+Below these, a saved budget's editor shows this period's figure and how many transactions match.
+
+### When a period starts over
+
+| Period | What you set | Example |
+|---|---|---|
+| **Weekly** | **Week ends on**: the last day of each week. The new week starts the morning after. | Sunday gives Monday-to-Sunday weeks. |
+| **Monthly** | **Resets after**: a day from 1 to 31, or type `last` for the end of the month. The budget starts over the day after. | `last` gives the 1st to the end of the month. `24` gives the 25th to the 24th of the next month. |
+| **One time** | **Starts** and **Ends**. Both days count. | A holiday budget from 10 to 17 Dec. Once it ends it leaves the **Dashboard**, and its final figure stays on **Settings** › **Budgets**. |
+
+## Which transactions count
+
+You can tick more than one under **Counts**. Category and text add to each other (either one matching is enough), while accounts narrow it down.
+
+| Ticked | Transactions that count |
+|---|---|
+| **Category** | Those whose category is under **Transactions in**. |
+| **Text** | Those whose description contains one of the texts under **Description contains**. |
+| **Accounts** | Every transaction on the chosen accounts. |
+| **Category** and **Text** | A matching category **or** a matching text. One that matches both still counts once. |
+| **Category** or **Text**, plus **Accounts** | Matching as above **and** paid with one of the chosen accounts. |
+
+Plain text matches anywhere in a description. A star stands for the rest of the words, so `kedai*` matches only a description that starts with it.
+
+<Aside type="caution" title="Text and categories work differently">
+Text is matched again every time a figure is drawn, so editing a budget's text changes past periods too. A category is read from the label saved on each transaction, so it changes only when a transaction's label changes. A category that has been deleted no longer counts.
+</Aside>
+
+Some transaction types have rules of their own:
+
+| Type | In a budget |
+|---|---|
+| Spend | Reduces what is left in the period it is dated in. |
+| **Refund** | Gives its amount back in the period the refund is dated in. A refund matches by its own category or description, or by being linked to a spend that matches. |
+| **Cashback or bonus** and **Income** | Raise that period's amount instead of reducing what was spent. Selling something on pays for the next one. The budget then spells it out, for example **Rp 1.000.000 budget + Rp 280.000 extra**. |
+| **Paid for someone** | Does not count. That money is coming back, and it is already under [Owed to you](/sisaldo-app/en/panduan/uang/piutang/). |
+| A transaction marked as a [bank fee](/sisaldo-app/en/panduan/anggaran/biaya-admin/) | Still counts if it matches. If you wrote a text that matches the fee, you meant it to count. |
+| **Transfer** | Never counts. |
+
+A new **Income** has no account, so it can raise a budget through its text or category but never through an account. See [Income and transfers](/sisaldo-app/en/panduan/uang/pemasukan-dan-transfer/).
+
+## Budgets on the Dashboard
+
+Every running budget has a tile in the **Budgets** section of the **Dashboard**, the same as on the Budgets page. Tap the tile to open **Transactions** with exactly the transactions it counted, so you can see where the figure came from.
+
+<Shot name="dashboard-bonus" marks={[1, null, null]} alt="The Dashboard's Budgets section: tiles for Belanja bulanan and Makan di luar, with Bonus progress for Aurora Visa and Owed to you below" />
+
+The **Belanja bulanan** tile <span class="pin">1</span> shows Rp 1.059.000 left of Rp 2.000.000 for 1 to 31 Dec.
+
+## Deleting a budget
+
+Open the budget and tap **Delete budget**. The budget and the text it matches are deleted. No transaction changes.

@@ -1,0 +1,113 @@
+---
+title: The transaction list
+description: Browse transactions by month, search by word or amount, narrow with filters, and delete many transactions at once.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+The **Transactions** tab shows everything you have recorded, one month at a time. Each day has its own heading, and the foot of the screen totals the money out and in for what is listed.
+
+<Shot name="ledger" alt="The Transactions tab for December 2026: the Search transactions box, the filter chips Account, Category, Type and Status, the line 38 transactions, the Pending group holding Tiket Bus Antar Kota and Servis AC tahunan, then the day Yesterday, Sat 12 Dec, and the totals Out Rp 13.141.000 and In Rp 12.295.000 at the foot" />
+
+| Part | What it means |
+|---|---|
+| Month <span class="pin">1</span> | The month on show, with arrows to the months before and after. |
+| **Search transactions** <span class="pin">2</span> | Searches every month. See [Searching](#searching). |
+| Filter chips <span class="pin">3</span> | **Account**, **Category**, **Type**, **Status** and **Dates**. The row scrolls sideways. |
+| **Pending** group <span class="pin">4</span> | Transactions with no date always sit at the top, with their total on the right. |
+
+## Reading the list
+
+Below the **Pending** group, transactions are grouped by day, newest first. A day heading gives the date (**Yesterday, Sat 12 Dec**) and the day's total on the right.
+
+| On a row | What it means |
+|---|---|
+| Bold text | The transaction's **Description**. |
+| Coloured dot and name | Its account. The dot is the account's colour. |
+| Grey tag | Its type, such as **Paid for someone** or **Card payment**. A **Spend** has no tag. |
+| Chip with a dot | Its category, if any. |
+| Plain amount | Money out. |
+| Green **+ Rp** | Money in: a refund, cashback, income, a card payment. |
+| Greyed row | A pending transaction. |
+
+A **Transfer** shows both wallets where an account's name would be, such as "Rekening bank to Dompet digital". **Out** and **In** at the foot always total the transactions listed, so they follow your search and filters.
+
+## Changing month
+
+| How | Result |
+|---|---|
+| The left or right arrow | Goes to the nearest month that has transactions. An arrow with nowhere to go is faded. |
+| Tap the month's name | Opens a list of every month that has transactions, newest first, each with its count. |
+| The button at the end of the list | Goes to the month before. |
+
+While a search or a filter is on, Sisaldo searches every month. The month's name reads **All months** and its arrows are disabled.
+
+## Searching
+
+Type in **Search transactions**. Capitals do not matter, and it looks at:
+
+- the description, the account's name, the person's name (for a payment for someone), the category's name and the type's name;
+- the amount, once you type three digits or more. Dots, spaces and "Rp" are ignored, so `150.000` finds Rp 150.000 and Rp 1.150.000 too.
+
+Tap the cross in the box to clear the search.
+
+## Filters
+
+Tap a filter chip to choose. A chip that is on changes colour, gets a tick, and shows its choice.
+
+<Shot name="ledger-filtered" alt="The Transactions tab with the category filter Belanja dapur on, the month name now All months, and the line Showing 11 of 43 transactions" />
+
+| Part | What it means |
+|---|---|
+| The **Belanja dapur** chip <span class="pin">1</span> | The filter that is on. Tap it again to change or clear it. |
+| **All months** <span class="pin">2</span> | While a filter is on, every month is searched. |
+| **Showing 11 of 43 transactions** <span class="pin">3</span> | How many transactions pass the filter, out of all you have. |
+
+| Filter | Choices |
+|---|---|
+| **Account** | One account, or **All accounts**. |
+| **Category** | One category, or **All categories**. There only once you have categories. |
+| **Type** | One transaction type, or **All types**. |
+| **Status** | **All**, **Pending** (no date) or **Dated**. |
+| **Dates** | **From** and **To**, either one alone if you like. |
+
+**Clear all** appears at the end of the chip row once anything narrows the list, and empties everything at once.
+
+## Arriving from another figure
+
+Nearly every figure on the **Dashboard** and **Cards** can be tapped, and opens the **Transactions** tab with exactly the transactions that make up that figure.
+
+| What you tap | What Transactions shows |
+|---|---|
+| One card | The **Account** filter for that card. You can switch to another card straight from its chip. |
+| A shared limit | The chip **Cards: Everyday cards** |
+| A budget | A **Budget:** chip with its name and period |
+| Bonus progress | A **Bonus:** chip with the card's name and period |
+| One person under **Owed to you** | An **Owed by:** chip with the person's name |
+
+A chip like **Budget:** or **Bonus:** cannot be edited, but its cross removes it. What it lists is always the same as the figure you tapped, so the count matches that figure.
+
+## Selecting many transactions
+
+<Steps>
+
+1. Press and hold a transaction until a check box appears. That row is already ticked.
+
+2. Tap other transactions to tick them. The bar above the list says how many are chosen, such as **3 selected**.
+
+3. Tap **Delete**, then confirm. Sisaldo says how many transactions will be removed.
+
+</Steps>
+
+**Select all** ticks every transaction listed, and reads **Clear** once they all are. **Cancel** leaves selection without deleting anything. While selecting, the search and filters are hidden so the list cannot change under your ticks.
+
+For one transaction, drag its row to the left, then confirm. The row springs back if you cancel.
+
+<Aside type="tip">
+Want to delete every transaction of one month or one category? Filter first, then hold one row and tap **Select all**: only what is listed gets ticked.
+</Aside>
+
+Tap a transaction to open its detail. See [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/).

@@ -1,0 +1,73 @@
+---
+title: Shared limits
+description: Put two or more cards that draw on one bank limit together, so their limit left is worked out jointly.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Some banks give one limit to two or more cards. Spending on any of them uses up the same limit. In Sisaldo those cards go on one **shared limit**, so their limit left is worked out together, not card by card.
+
+In the example, Aurora Visa and Nimbus Mastercard share **Everyday cards**, a limit of Rp 30.000.000. Together they have used Rp 2.061.000, so Rp 27.939.000 is left, and that is the figure under **Account** when you pick either card on the form.
+
+## Making a shared limit
+
+A shared limit is made from the card's own editor.
+
+<Steps>
+
+1. Open **Settings** › **Accounts** and tap one of the cards.
+
+2. Under **Shares a limit with** <span class="pin">1</span>, tap the other card that shares its limit.
+
+   <Shot name="account-editor" alt="The account editor for Aurora Visa with Shares a limit with offering No, it has its own limit, Everyday cards (picked) and Harbour Platinum" marks={[null, null, 1]} />
+
+3. A line appears under it, such as **Saving puts both cards on a new shared limit, "Aurora Visa and Nimbus Mastercard", of Rp 25.000.000.** The limit is the larger of the two cards' limits.
+
+4. Tap **Save**. Rename it and change its limit later if you need to (see below).
+
+</Steps>
+
+| Choice under **Shares a limit with** | Result |
+|---|---|
+| **No, it has its own limit** | The card uses its own **Limit**. |
+| A shared limit's name, such as **Everyday cards** | The card joins that existing shared limit. |
+| Another card's name, such as **Harbour Platinum** | Makes a new shared limit from the two cards. |
+
+The other cards offered are active credit cards that are not on a shared limit yet. For a third card, pick the shared limit's name, not a card's.
+
+## Renaming and changing the limit
+
+<Steps>
+
+1. Open **Settings** › **Accounts**. The **Shared limits** section <span class="pin">1</span> is under the list of accounts.
+
+   <Shot name="accounts" alt="The Accounts page with the Shared limits section holding Everyday cards, Rp 30.000.000, 2 cards" marks={[null, null, 1]} />
+
+2. Tap the shared limit. The **Edit shared limit** editor opens.
+
+3. Change **Name** or **Shared limit**, then tap **Save**.
+
+</Steps>
+
+The same editor has **Delete**. Deleting a shared limit does not delete the cards: each goes back to its own limit. To take just one card out, open that card and pick **No, it has its own limit**.
+
+## How the figures work
+
+| Figure | For a card on a shared limit |
+|---|---|
+| Limit left | The **Shared limit** less what every card on it has used. A card's own **Limit** is not used while it is on a shared limit, but it is kept for when the card leaves. |
+| What you owe | Still per card. Each card has its own **Owed on this card** and **Pay** button, because the bank bills each card separately. |
+| Card bonus | Still per card. |
+
+On the **Cards** tab a shared limit is one tile with one track <span class="pin">1</span>. The track is made of a segment in each card's colour, so you can see which card uses the most. Under it, each card has its own section with its name and dot.
+
+<Shot name="cards" alt="The Cards tab: the Everyday cards tile with Rp 27.939.000 left, Rp 2.061.000 used of Rp 30.000.000, and a track in blue and violet" marks={[1]} />
+
+Tap the shared limit's name to open the **Transactions** tab with the chip **Cards: Everyday cards**, holding the transactions of every card on it. Tap one card's name to see that card's transactions alone.
+
+<Aside type="note">
+A shared limit changes only how the limit left is worked out. **Left over** and **Owed on cards** on the **Dashboard** are the same with a shared limit or without. More in [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/).
+</Aside>

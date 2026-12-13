@@ -1,0 +1,75 @@
+---
+title: Sync Google Drive
+description: Simpan salinan data otomatis di Google Drive kamu sendiri, dan pakai Sisaldo di dua HP dengan data yang sama.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Sync Google Drive menyimpan data Sisaldo ke folder tersembunyi di Google Drive kamu sendiri. Folder itu cuma bisa dilihat Sisaldo: file kamu yang lain tidak disentuh dan tidak bisa dibaca. Tidak ada akun Sisaldo dan tidak ada server; yang ada cuma HP kamu dan Drive kamu.
+
+Fitur ini opsional dan mati sampai kamu menghubungkannya. Tanpa sync, semua fitur lain tetap jalan, termasuk [Backup dan import](/sisaldo-app/panduan/data/backup/).
+
+## Menghubungkan Google Drive
+
+<Shot name="system-backup" marks={[1, 2, null, null]} alt="Halaman Sistem: Sync Google Drive dengan penjelasan folder tersembunyi, catatan token login di keychain, dan tombol Hubungkan Google Drive" />
+
+<Steps>
+
+1. Buka **Pengaturan** › **Sistem**. Cari bagian **Sync Google Drive** <span class="pin">1</span>.
+
+2. Ketuk **Hubungkan Google Drive** <span class="pin">2</span>. Halaman login Google terbuka.
+
+3. Pilih akun Google kamu.
+
+4. Di layar izin Google, pastikan izin Google Drive untuk Sisaldo **tetap dicentang**. Izin itu hanya untuk data konfigurasi aplikasi ini sendiri di Drive kamu. Tanpa izin itu, tidak ada yang bisa di-sync.
+
+5. Kembali ke Sisaldo. Bagian ini sekarang menulis **Terhubung sebagai** dengan alamat Google kamu. Ketuk **Sync sekarang** untuk sync pertama, atau biarkan sync otomatis yang menjalankannya.
+
+</Steps>
+
+Token login disimpan di keychain yang aman di HP ini.
+
+## Setelah terhubung
+
+| Yang tampil | Artinya |
+|---|---|
+| **Terhubung sebagai** ... | Akun Google yang dipakai untuk sync. |
+| **Terakhir sync** ... | Kapan sync terakhir berhasil. |
+| **Sync sekarang** | Menjalankan sync saat itu juga. Biasanya tidak perlu, karena sync jalan sendiri. |
+| **Putuskan** | Menghentikan sync dan menghapus token login dari HP ini. Data di HP ini tetap ada, begitu juga salinan di Drive. |
+
+Sync jalan sendiri tiga kali: saat Sisaldo dibuka, saat kamu kembali ke Sisaldo dari aplikasi lain, dan saat kamu keluar dari Sisaldo. Saat keluar itulah perubahan dari HP ini dikirim ke Drive. Kalau sedang offline, sync diam saja dan mencoba lagi nanti.
+
+## Dua HP, data yang sama
+
+Hubungkan Sisaldo di HP kedua dengan akun Google yang sama. Data dari HP pertama masuk ke HP kedua, dan sejak itu perubahan di salah satu HP sampai ke HP lain lewat Drive.
+
+```
+HP A ──(keluar dari Sisaldo: kirim)──► Drive (folder tersembunyi) ──(buka Sisaldo: ambil)──► HP B
+HP A ◄──(buka Sisaldo: ambil)──────── Drive ◄──────(keluar dari Sisaldo: kirim)────────── HP B
+```
+
+| Keadaan | Hasilnya |
+|---|---|
+| Transaksi baru di HP A | Muncul di HP B setelah HP A keluar dari Sisaldo dan HP B membuka Sisaldo. |
+| Data yang sama diedit di kedua HP | Untuk setiap kolom, edit yang terakhir yang dipakai. |
+| Data dihapus di salah satu HP | Ikut terhapus di HP lain. |
+| HP lain memakai Sisaldo versi lebih baru | HP ini menulis **Sync gagal: Data ini dibuat Sisaldo versi lebih baru. Update dulu aplikasi di perangkat ini.** Lihat [Update aplikasi](/sisaldo-app/panduan/data/update/). |
+
+Yang tidak ikut sync sama dengan yang tidak ikut backup: daftar aplikasi dan pengirim di **Notifikasi** dan **SMS**, kurs yang tersimpan, serta tema dan bahasa. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/#yang-tidak-ikut-backup).
+
+## Pesan yang mungkin muncul
+
+| Pesan | Penyebab | Yang dilakukan |
+|---|---|---|
+| **Tidak ada koneksi. Wajar kalau sedang offline; sync jalan lagi nanti saat kamu online.** | HP sedang offline. | Tidak perlu apa-apa. |
+| **Login Google berhasil, tapi akses Drive tidak diberikan** ... | Izin Google Drive tidak dicentang waktu login. | Ketuk **Hubungkan Google Drive** lagi, dan biarkan izin Drive tetap dicentang. |
+| **Login Google di perangkat ini sudah habis, jadi sync berhenti.** | Google mengakhiri login di HP ini. | Ketuk **Hubungkan Google Drive** lagi. Data tidak hilang, dan sync lanjut dari terakhir. |
+| **Sync gagal: Data ini dibuat Sisaldo versi lebih baru** ... | Ada HP lain dengan Sisaldo yang lebih baru. | Update Sisaldo di HP ini. |
+
+<Aside type="caution" title="Sync Drive dan Hapus semua data">
+**Hapus semua data** mencatat penghapusan seperti hapus biasa. Selama sync terhubung, penghapusan itu ikut terkirim ke Drive, jadi HP lain yang memakai akun Google yang sama juga ikut kosong setelah sync. Export backup dulu sebelum menghapus. Untuk menghapus folder Sisaldo di Drive sendiri, cabut akses Sisaldo dari halaman izin akun Google kamu (lihat [Privasi dan data](/sisaldo-app/panduan/bantuan/privasi/)).
+</Aside>

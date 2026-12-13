@@ -1,0 +1,66 @@
+---
+title: Cash and debit accounts
+description: When a transaction on a cash or debit account moves your money and when it is only a record, and how Takes from decides it.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+A **Cash or debit** account is for recording spending that does not go through a credit card: cash, a debit card, or an e-wallet. It has no limit and no bill. Whether its transactions move your money is decided by one setting: **Takes from**.
+
+<Shot name="accounts" alt="The Accounts page: Aurora Visa, Nimbus Mastercard, Harbour Platinum, and Cash with the type Cash or debit and No limit" marks={[null, 1, null, null]} />
+
+In the example, the **Cash** account <span class="pin">1</span> reads **No limit**. An account and a wallet are different things: an account is how you pay, a wallet is where your money sits. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/).
+
+## Two ways it can work
+
+| Transaction on this account | **Takes from** wallet X | **Nothing, record only** |
+|---|---|---|
+| **Spend** | X down, Left over down | a record only, no figure changes |
+| **Paid for someone** | X down, Owed to you up, Left over same | listed under Owed to you, but not counted in Left over |
+| **Refund** or **Cashback or bonus** | X up, Left over up | a record only |
+| A **Pending** transaction | X does not move until it has a date | a record only |
+| Owed on cards and limit left | none | none |
+
+## Why "record only" exists
+
+Many people set their current money by looking straight at their purse or banking app. By the time you type that figure, the cash you spent is already gone from it. If cash transactions then came off the balance as well, the same rupiah would be taken off twice.
+
+With **Nothing, record only**, cash spending is recorded so you can see where it went (in the **Transactions** tab, budgets and categories) without touching a balance. The Cash account in the example works this way: Parkir dan bensin for Rp 85.000 or Sarapan pasar for Rp 25.000 do not move Current money, and the Rp 150.000 paid for Bagas is listed under Owed to you without being counted in Left over.
+
+## Which to choose
+
+| You use this account for | Choose under **Takes from** |
+|---|---|
+| Cash in your purse, whose balance you update yourself by counting it | **Nothing, record only** |
+| A debit card on a bank account you record as a wallet | that account's wallet, for example **Rekening bank** |
+| Paying by an e-wallet you record as a wallet | that e-wallet's wallet, for example **Dompet digital** |
+| Cash in your purse that you record as a wallet of its own | that purse wallet |
+
+Choose a wallet and its balance goes down with every spend, so you need to update the balance less often.
+
+## Setting Takes from
+
+<Steps>
+
+1. Open **Settings › Accounts** and tap the cash or debit account.
+
+2. Under **Takes from**, pick the wallet, or **Nothing, record only**. This field appears only once a wallet exists.
+
+3. Tap **Save**.
+
+</Steps>
+
+Quicker: when you make a new wallet, turn on **I also spend from this directly**. Sisaldo makes a **Cash or debit** account that already **Takes from** that wallet.
+
+In the transaction form, an account that takes from a wallet shows `Takes from Rekening bank` (with the wallet's name) under the account choice, so you know which wallet will move.
+
+<Aside type="caution" title="Earlier transactions do not change">
+The wallet is saved on each transaction when the transaction is saved. Changing **Takes from** later applies to new transactions only. Cash transactions from before v1.3.0 stay records only, so your existing figures do not shift after the update. If you edit a transaction's account, its wallet follows the new account.
+</Aside>
+
+## On the Cards tab
+
+A cash or debit account also shows on the **Cards** tab, with the words `No limit and no bill.` and a **Note** field. The note is free text, for example how much cash you are holding right now. It changes no figure.

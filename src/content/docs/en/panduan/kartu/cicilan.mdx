@@ -1,0 +1,116 @@
+---
+title: Installments
+description: Record credit card installments, whether chosen at checkout or converted from an existing charge, and see why an installment uses the limit before it is billed.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+An installment plan is a credit card charge paid back month by month. Sisaldo records one in two ways:
+
+| Way | When to use it |
+|---|---|
+| **Installments** at checkout | You chose installments at the till or in an online shop, so it was an installment plan from the start. |
+| **Convert to installments** | The charge is already recorded as paid in full, and you then converted it with the bank. |
+
+Both make one transaction per month, such as "Kulkas 1/6", "Kulkas 2/6" and so on, on the same card.
+
+## Why an installment uses the limit before it is billed
+
+Once an installment plan exists, the bank holds the whole remaining principal against the card's limit. But it bills one month per statement. So a month not billed yet already uses the limit, but is not yet owed. That is the mirror image of an ordinary pending transaction:
+
+| Transaction | Uses the limit | Owed on the card | Lowers Left over |
+|---|---|---|---|
+| An ordinary pending transaction (a plan) | not yet | yes | yes |
+| An installment month not billed yet | yes | not yet | yes |
+| An installment month already billed | yes | yes | yes |
+
+On the **Dashboard**, the months not billed yet have their own line on the board, **Installments not billed yet**, which lowers **Left over**. On the **Cards** tab, the line under **Owed on this card** says how many, such as **3 installment months not billed yet, held against the limit.** The full story of these two figures is in [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/).
+
+## Buying with installments at checkout
+
+<Steps>
+
+1. Open **New transaction**. Leave the type on **Spend**, pick the credit card, and type the item's full price as the **Amount**.
+
+2. Fill in **Description**, the category and the purchase **Date** as usual.
+
+3. Open **More details**, and under **Paid as** pick **Installments** <span class="pin">1</span>.
+
+   <Shot name="tx-installment" alt="The New transaction form with More details open: Paid as Installments picked, Months 3, Each month 15.000, Total over 3 months Rp 45.000, and Month 1 billed" />
+
+4. Under **Months** <span class="pin">2</span>, pick 3, 6, 12 or 24.
+
+5. Check **Each month** <span class="pin">3</span>. It is filled already: the total over the months, rounded up to a whole rupiah, because banks round up. If the bank's figure differs, type the bank's. **Total over 3 months** <span class="pin">4</span> shows what all the months add up to.
+
+6. Under **Month 1 billed**, pick the **Billed on** chip with the purchase date (such as **Billed on 13 Dec**) if the first month is on this month's statement, or **Not yet** if it is not.
+
+7. Tap **Save**.
+
+</Steps>
+
+Sisaldo saves one transaction per month. The first month gets the purchase date if you picked **Billed on**; the others are saved with no date, as months not billed yet.
+
+**Paid as** appears only for a new spend on a credit card in rupiah. For a transaction already saved, use **Convert to installments**.
+
+## Converting a charge to installments
+
+<Steps>
+
+1. Open the transaction in the **Transactions** tab.
+
+2. In the detail sheet, tap **Convert to installments**.
+
+3. Pick **Months**, check **Each month**, and fill **Converted on**, the day the bank converted it. No number of months is picked for you.
+
+4. Under **Month 1 billed**, choose whether the first month is billed on that day, or **Not yet**.
+
+5. Tap **Convert**.
+
+</Steps>
+
+Sisaldo saves three things: the original transaction stays, a refund of the original's amount described "Installments: ..." on the conversion day, and one transaction per month. The refund gives the one-off amount back to the card, and the months bill it again bit by bit. The original's detail sheet then says, for example, **Converted to installments on 3 Dec, 3 months.**
+
+**Convert to installments** appears only when:
+
+| Condition | Why |
+|---|---|
+| A **Spend** on a credit card | Only a credit card can be converted. |
+| It has a date | A pending transaction has not been charged yet. |
+| No refund is linked to it | An existing refund would count the amount twice. |
+| It is not converted already | A transaction can be converted once. |
+| A foreign charge has its **Amount on the statement** | The bank converts what it charged, not the estimate. See [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/). |
+
+## Billing a month
+
+A month not billed yet waits until the bank bills it. When it appears on the statement or in the bank app:
+
+<Steps>
+
+1. Open that installment month in the **Transactions** tab. Months not billed yet are in the **Pending** group.
+
+2. Tap **Billed today**. Or, if the bank billed it on another day, tap **Edit** and give it the bank's date.
+
+</Steps>
+
+Once it has a date, that month counts in **Owed on cards**. An installment month's amount and date can be changed if the bank's figures differ, but not its account or type: **An installment month stays on its card as a spend.**
+
+## Cancelling or deleting
+
+| What you do | Result |
+|---|---|
+| **Cancel the remaining months** on any transaction of the plan | Every month not billed yet is removed, for an early payoff for example. **Limit left** and **Left over** go up by that much. Months already billed stay. |
+| **Delete** a converted original | Its conversion refund and every month go with it. |
+| **Delete** the conversion refund | The installments are undone: the months go too, and the original becomes one paid-in-full transaction again. |
+
+A converted original and its conversion refund are locked: their amount, account, date and type cannot change, so no balance can disagree with the bank's statement. To correct one, delete the conversion refund to undo the installments, then convert again.
+
+## Installments in budgets, categories and bonuses
+
+An installment plan changes when something is paid, not what it cost. So **Budgets** and **Spending by category** keep counting the original where it was bought, and skip the conversion refund and its months. An installment plan bought at checkout has no original, so its months are what count, with the category you chose when you recorded it. A card bonus counts one or the other, the monthly bills or the original, never both; set that on [Card bonuses](/sisaldo-app/en/panduan/kartu/bonus/).
+
+<Aside type="tip">
+Want to see how much of a card's installments is left? Open the **Transactions** tab, filter by the card, and look at the **Pending** group: the months not billed yet are there.
+</Aside>

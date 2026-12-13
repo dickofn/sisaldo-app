@@ -1,0 +1,87 @@
+---
+title: Transaksi pending
+description: Apa arti transaksi pending, angka mana yang sudah menghitungnya dan mana yang belum, dan cara memberinya tanggal.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Transaksi **Pending** adalah transaksi tanpa tanggal: uangnya sudah kamu putuskan untuk dibelanjakan, tapi belum ditagih ke kartu. Contohnya tiket yang sudah dipesan tapi belum dipotong, atau tagihan servis yang pasti datang bulan ini. Kamu memilihnya di **Tanggal › Pending** waktu mencatat transaksi.
+
+Satu aturan menentukan semuanya: **angka tentang uang kamu menghitung transaksi pending, angka tentang kartu tidak.**
+
+## Angka mana yang menghitung pending
+
+| Angka | Pending | Ada tanggal |
+|---|---|---|
+| **Tagihan kartu** dan **Tagihan kartu ini** | dihitung | dihitung |
+| **Sisa uang** | dihitung | dihitung |
+| **Sisa limit** | tidak | dihitung |
+| **Progres bonus** | tidak | dihitung |
+| **Budget**, **Pengeluaran per kategori**, **Hari ini** | tidak | dihitung |
+| Saldo wallet | tidak, kecuali **Bayar kartu** | dihitung |
+
+Kenapa beda? Sisa limit adalah fakta tentang kartu: bank baru mengurangi limit setelah transaksinya benar-benar masuk. Tagihan adalah fakta tentang uang kamu: pengeluaran yang sudah kamu putuskan tetap harus dibayar, sudah masuk atau belum. Kedua angka itu benar, dan memang tidak harus sama.
+
+## Contoh: Aurora Visa
+
+Aurora Visa punya satu transaksi pending, Tiket Bus Antar Kota Rp 480.000.
+
+| Angka | Nominal | Termasuk tiket bus? |
+|---|---|---|
+| Yang sudah ditagih | Rp 76.000 | tidak |
+| **Tagihan kartu ini** | Rp 556.000 | ya: Rp 76.000 + Rp 480.000 |
+| Pemakaian limit di **Everyday cards** | Rp 76.000 dari Aurora Visa | tidak |
+
+Waktu membayar kartu, kedua angka ditawarkan sebagai tombol:
+
+<Shot name="card-pay" alt="Form Bayar kartu untuk Aurora Visa dengan dua tombol: Yang sudah ditagih Rp 76.000 dan Termasuk pending Rp 556.000, lalu penjelasan bahwa membayar angka yang lebih besar membuat kartu kelebihan bayar" marks={[1, 2, null]} />
+
+| Tombol | Artinya |
+|---|---|
+| **Yang sudah ditagih** <span class="pin">1</span> | Transaksi ber-tanggal saja. Biasanya ini yang ada di tagihan bank. |
+| **Termasuk pending** <span class="pin">2</span> | Ditambah transaksi pending. Kalau dibayar sekarang, kartunya jadi kelebihan bayar sampai transaksi pending itu masuk. |
+
+## Di mana transaksi pending terlihat
+
+<Shot name="ledger" alt="Tab Transaksi bulan Desember 2026: grup Pending di paling atas berisi Tiket Bus Antar Kota Rp 480.000 dan Servis AC tahunan Rp 650.000, total Rp 1.130.000" marks={[null, null, null, 1]} />
+
+| Tempat | Yang tampil |
+|---|---|
+| Papan Beranda | `Termasuk 2 transaksi pending yang belum masuk tagihan kartu mana pun.` |
+| Tab **Kartu** | `Termasuk 1 transaksi pending yang belum masuk ke kartu.` di bawah tagihan tiap kartu |
+| Tab **Transaksi** | Grup **Pending** <span class="pin">1</span> di paling atas, dengan totalnya (di contoh Rp 1.130.000) |
+| Filter **Status** di tab Transaksi | **Pending** atau **Ada tanggal** |
+
+## Memberi tanggal
+
+Begitu bank menagih, beri tanggal supaya transaksinya ikut mengurangi sisa limit.
+
+<Steps>
+
+1. Buka transaksinya di tab **Transaksi**.
+
+2. Tap **Jadikan hari ini**. Sisaldo menjelaskan dulu apa yang berubah: transaksi ini sudah dihitung di uang kamu, dan setelah diberi tanggal, sisa limit kartunya ikut berkurang.
+
+3. Konfirmasi. Transaksinya pindah dari grup **Pending** ke tanggal hari ini.
+
+</Steps>
+
+Kalau tanggal tagihnya bukan hari ini, tap **Edit** dan pilih **Tanggal lain**. Lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/).
+
+## Pending di jenis lain
+
+| Transaksi pending | Yang terjadi |
+|---|---|
+| Refund dari **Tunggu refund** | Dicatat sebagai refund pending, misalnya `Refund: Toko Amara`. Tagihan kartu sudah turun, sisa limit belum. Tap **Refund sudah masuk** waktu uangnya kembali. |
+| **Duplikat** | Salinan transaksi bisa dibuat langsung sebagai pending |
+| **Pemasukan** atau **Transfer** | Saldo wallet belum berubah sampai diberi tanggal |
+| **Pengeluaran** di akun cash atau debit yang **Ambil dari** wallet | Saldo wallet belum berubah sampai diberi tanggal |
+| **Pengeluaran** di akun cash dengan **Tidak ada, catat saja** | Cuma dicatat, ada tanggal atau tidak |
+| **Bayar kartu** | Saldo wallet langsung turun dan tagihan kartu langsung berkurang. Sisa limit baru naik setelah diberi tanggal. |
+
+<Aside type="note" title="Cicilan yang belum ditagih bukan pending">
+Bulan cicilan yang belum ditagih juga tidak punya tanggal, tapi aturannya kebalikan: sudah memakai limit, belum jadi tagihan. Tap **Ditagih hari ini** waktu bank menagihnya. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
+</Aside>

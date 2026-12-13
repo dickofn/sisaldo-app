@@ -1,0 +1,113 @@
+---
+title: Budget
+description: Batasi pengeluaran per minggu, per bulan, atau untuk satu rentang tanggal, dihitung dari kategori, teks, atau akun.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Budget adalah nominal yang kamu batasi untuk satu periode, misalnya Rp 1.000.000 sebulan untuk makan di luar. Sisaldo menghitung transaksi yang masuk budget dari kategorinya, dari teks di keterangannya, atau dari akun yang dipakai. Tidak ada kolom tambahan yang perlu diisi waktu mencatat transaksi.
+
+Budget opsional. Selama belum ada budget, bagian **Budget** tidak muncul di **Beranda**.
+
+<Aside type="tip" title="Budget tidak pernah mengubah angka utama">
+Budget cuma menghitung, tidak memindahkan uang. **Sisa uang**, sisa limit, dan tagihan kartu tetap sama, ada budget atau tidak, dan lewat budget atau tidak.
+</Aside>
+
+## Halaman Budget
+
+Buka **Pengaturan** › **Budget**.
+
+<Shot name="budgets" alt="Halaman Budget: Belanja bulanan sisa Rp 1.059.000 dari Rp 2.000.000, Makan di luar sisa Rp 203.500 dari Rp 1.000.000, keduanya 1 sampai 31 Des, dan tombol Tambah budget" />
+
+| Bagian | Artinya |
+|---|---|
+| **Belanja bulanan** <span class="pin">1</span> | Nama budget, sisa nominalnya (Rp 1.059.000), garis yang terisi sesuai yang terpakai, lalu **sisa, terpakai Rp 941.000 dari Rp 2.000.000** dan periodenya, **1 sampai 31 Des**. |
+| **Makan di luar** <span class="pin">2</span> | Budget kedua, dengan cara baca yang sama. Ketuk sebuah budget untuk mengeditnya. |
+| **Tambah budget** <span class="pin">3</span> | Membuat budget baru. |
+
+Kalau pengeluaran melewati nominalnya, keterangannya berubah jadi **lewat, terpakai ...** dan tampil merah.
+
+## Membuat budget
+
+<Steps>
+
+1. Di **Pengaturan** › **Budget**, ketuk **Tambah budget**.
+
+2. Isi **Nama** dan **Nominal tiap periode**.
+
+3. Pilih **Periode** dan atur kapan periodenya berganti (lihat tabel di bawah).
+
+4. Di **Yang dihitung**, centang satu atau lebih: **Kategori**, **Teks**, **Akun**. Pilihan **Kategori** hanya muncul kalau kamu sudah punya [kategori](/sisaldo-app/panduan/anggaran/kategori/).
+
+5. Pilih **Mata uang**: **Semua**, **Rupiah saja**, atau **Mata uang asing saja** (transaksi yang dicatat dalam mata uang selain rupiah).
+
+6. Ketuk **Simpan**. Daftar kategori, teks, dan akun baru bisa diisi setelah budget tersimpan.
+
+7. Buka lagi budgetnya, lalu pilih apa yang dihitung: kategori di **Transaksi di kategori**, teks di **Keterangan berisi**, atau akun di **Transaksi di akun**. Ketuk **Simpan**.
+
+</Steps>
+
+<Shot name="budget-editor" alt="Edit budget Makan di luar: Nominal tiap periode 1.000.000, Periode Bulanan, Reset setiap tanggal last, Yang dihitung Kategori, Mata uang Semua, dan Transaksi di kategori dengan Makan & kopi terpilih" />
+
+| Bagian editor | Gunanya |
+|---|---|
+| **Nominal tiap periode** <span class="pin">1</span> | Batas untuk setiap periode, di sini Rp 1.000.000. |
+| **Periode** <span class="pin">2</span> | **Mingguan**, **Bulanan**, atau **Sekali**. |
+| **Yang dihitung** <span class="pin">3</span> | Dari mana transaksi dihitung. Teks di bawahnya merangkum pilihanmu, misalnya **Kategori atau teks, di akun yang dipilih**. |
+| **Transaksi di kategori** <span class="pin">4</span> | Kategori yang dihitung. Di sini cuma **Makan & kopi**. |
+
+Di bawahnya, editor budget yang sudah tersimpan menampilkan angka periode ini dan berapa transaksi yang cocok.
+
+### Kapan periode berganti
+
+| Periode | Yang diisi | Contoh |
+|---|---|---|
+| **Mingguan** | **Minggu berakhir hari**: hari terakhir setiap minggu. Minggu baru mulai besok paginya. | Hari Minggu memberi minggu Senin sampai Minggu. |
+| **Bulanan** | **Reset setiap tanggal**: tanggal 1 sampai 31, atau ketik `last` untuk akhir bulan. Budget mulai lagi hari berikutnya. | `last` memberi periode tanggal 1 sampai akhir bulan. `24` memberi periode tanggal 25 sampai 24 bulan depan. |
+| **Sekali** | **Mulai** dan **Berakhir**. Kedua hari dihitung. | Budget liburan 10 sampai 17 Des. Setelah berakhir, budget ini hilang dari **Beranda**, dan angka akhirnya tetap ada di **Pengaturan** › **Budget**. |
+
+## Transaksi mana yang dihitung
+
+**Yang dihitung** bisa dicentang lebih dari satu. Kategori dan teks saling melengkapi (salah satu cocok sudah cukup), sedangkan akun mempersempit.
+
+| Yang dicentang | Transaksi yang masuk |
+|---|---|
+| **Kategori** | Transaksi yang kategorinya ada di **Transaksi di kategori**. |
+| **Teks** | Transaksi yang keterangannya berisi salah satu teks di **Keterangan berisi**. |
+| **Akun** | Semua transaksi di akun yang dipilih. |
+| **Kategori** dan **Teks** | Cocok kategorinya **atau** teksnya. Transaksi yang cocok dua-duanya tetap dihitung sekali. |
+| **Kategori** atau **Teks**, plus **Akun** | Yang cocok seperti di atas **dan** dibayar dari akun yang dipilih. |
+
+Teks biasa cocok di mana saja dalam keterangan. Tanda bintang mewakili sisa kata, jadi `kedai*` hanya cocok dengan keterangan yang diawali kata itu.
+
+<Aside type="caution" title="Teks dan kategori bekerja beda">
+Teks dicocokkan ulang setiap kali angka ditampilkan, jadi mengubah teks sebuah budget ikut mengubah angka periode yang sudah lewat. Kategori dibaca dari label yang tersimpan di tiap transaksi, jadi hanya berubah kalau label transaksinya diganti. Kategori yang sudah dihapus tidak lagi dihitung.
+</Aside>
+
+Beberapa jenis transaksi punya aturan sendiri:
+
+| Jenis | Di budget |
+|---|---|
+| Pengeluaran | Mengurangi sisa budget di periode tanggalnya. |
+| **Refund** | Mengembalikan nominalnya ke periode tanggal refund itu. Refund cocok kalau kategorinya atau keterangannya cocok, atau kalau ia terhubung ke pengeluaran yang cocok. |
+| **Cashback / bonus** dan **Pemasukan** | Menambah nominal periode itu, bukan mengurangi yang terpakai. Hasil jual barang bisa dipakai untuk budget berikutnya. Kartu budget lalu menulis rinciannya, misalnya **Budget Rp 1.000.000 + tambahan Rp 280.000**. |
+| **Talangin** | Tidak dihitung. Uang itu masih akan kembali, dan sudah tercatat di [Piutang](/sisaldo-app/panduan/uang/piutang/). |
+| Transaksi bertanda [biaya admin](/sisaldo-app/panduan/anggaran/biaya-admin/) | Tetap dihitung kalau cocok. Kalau kamu menulis teks yang cocok dengan biaya itu, berarti memang mau dihitung. |
+| **Transfer** | Tidak pernah dihitung. |
+
+**Pemasukan** baru tidak punya akun, jadi ia bisa menambah budget lewat teks atau kategorinya, tapi tidak lewat akun. Lihat [Pemasukan dan transfer](/sisaldo-app/panduan/uang/pemasukan-dan-transfer/).
+
+## Budget di Beranda
+
+Setiap budget yang sedang berjalan punya kartu di bagian **Budget** di **Beranda**, sama seperti di halaman Budget. Ketuk kartunya untuk membuka **Transaksi** yang masuk budget itu, jadi kamu bisa lihat persis dari mana angkanya.
+
+<Shot name="dashboard-bonus" marks={[1, null, null]} alt="Beranda, bagian Budget: kartu Belanja bulanan dan Makan di luar, lalu Progres bonus Aurora Visa dan Piutang di bawahnya" />
+
+Kartu **Belanja bulanan** <span class="pin">1</span> menunjukkan sisa Rp 1.059.000 dari Rp 2.000.000 untuk 1 sampai 31 Des.
+
+## Menghapus budget
+
+Buka budgetnya, lalu ketuk **Hapus budget**. Budget dan teks yang dicocokkannya dihapus. Tidak ada transaksi yang berubah.

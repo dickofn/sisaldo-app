@@ -1,0 +1,122 @@
+---
+title: Mencatat transaksi
+description: Catat pengeluaran dalam beberapa detik, dari nominal sampai Simpan, dan pahami setiap bagian form Transaksi baru.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Kebanyakan transaksi cukup tiga langkah: ketik nominal, pilih akun, lalu **Simpan**. Sisanya sudah terisi: jenisnya **Pengeluaran**, tanggalnya **Hari ini**, dan keterangan yang sering kamu pakai tinggal diketuk.
+
+Form **Transaksi baru** dibuka dari tombol kuning **+** di kanan bawah, yang ada di setiap tab (di layar lebar, tombol ini ada di atas menu samping). Form yang sama juga dibuka dari pintasan di ikon aplikasi dan dari widget ([Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/)), dan dari saran notifikasi bank ([Saran dari notifikasi dan SMS](/sisaldo-app/panduan/otomatis/notifikasi-dan-sms/)).
+
+## Bagian-bagian form
+
+Kiri: form yang baru dibuka. Kanan: form yang sudah diisi untuk segelas kopi.
+
+<div class="shots">
+<Shot name="tx-new" alt="Form Transaksi baru yang masih kosong: tombol Jenis berisi Pengeluaran, Nominal Rp 0 dengan pilihan IDR, chip akun Aurora Visa terpilih, Sisa limit Rp 27.939.000, kolom Keterangan dengan chip Swalayan Kirana, Toko Amara, Restoran Bukit Hijau, chip kategori, chip tanggal Hari ini, dan tombol angka di bawah" />
+<Shot name="tx-new-filled" alt="Form Transaksi baru yang sudah diisi: Nominal Rp 45.000, akun Aurora Visa, keterangan Kopi Senja, kategori Makan & kopi, tanggal Hari ini, lalu Detail lain yang masih tertutup" marks={[null, null, null, 6, 7, 8]} />
+</div>
+
+| Bagian | Gunanya |
+|---|---|
+| **Jenis** <span class="pin">1</span> | Jenis transaksi. Defaultnya **Pengeluaran**; ketuk untuk memilih jenis lain. Lihat [Jenis transaksi](/sisaldo-app/panduan/transaksi/jenis/). |
+| **Nominal** <span class="pin">2</span> | Nominal yang kamu bayar. Di kanannya ada pilihan mata uang, **IDR** kalau rupiah. Untuk mata uang lain, lihat [Mata uang asing](/sisaldo-app/panduan/transaksi/mata-uang-asing/). |
+| **Akun** <span class="pin">3</span> | Kartu atau akun cash yang dipakai bayar. Akun aktif pertama di urutan kamu sudah terpilih. |
+| **Sisa limit** <span class="pin">4</span> | Sisa limit kartu yang terpilih, sebelum transaksi ini. Kalau kartunya ada di [limit gabungan](/sisaldo-app/panduan/kartu/limit-gabungan/), angkanya sisa limit gabungan itu. Kalau sudah lewat limit, tulisannya **Lewat limit** dan berapa lewatnya. Tidak muncul untuk akun cash. |
+| Keterangan yang diingat <span class="pin">5</span> | Lima keterangan yang paling sering kamu pakai. Satu ketukan mengisi **Keterangan**. |
+| **Kategori** <span class="pin">6</span> | Label berwarna, hanya ada kalau kamu sudah membuat kategori. Bisa terpilih sendiri dari keterangan. |
+| **Tanggal** <span class="pin">7</span> | **Hari ini** sudah terpilih. |
+| **Simpan** <span class="pin">8</span> | Ada dua: di kanan atas, dan tombol kuning besar di sebelah tombol angka. Keduanya sama. |
+
+## Mencatat pengeluaran
+
+<Steps>
+
+1. Ketuk **+**. Form terbuka dengan **Nominal** siap diisi dan tombol angka muncul di bawah.
+
+2. Ketik nominalnya di **Nominal** <span class="pin">2</span>. Untuk Rp 45.000, ketuk **4**, **5**, lalu **000**. Titik ribuan muncul sendiri.
+
+3. Di **Akun** <span class="pin">3</span>, ketuk kartu atau akun yang dipakai. Lihat **Sisa limit** <span class="pin">4</span> di bawahnya kalau kamu mau tahu masih cukup atau tidak.
+
+4. Di **Keterangan**, ketik untuk apa, misalnya `Kopi Senja`, atau ketuk salah satu chip keterangan <span class="pin">5</span> di bawahnya.
+
+5. Kalau kamu punya kategori, cek **Kategori** <span class="pin">6</span>. Kategori yang teksnya cocok dengan keterangan sudah terpilih sendiri: di contoh, `kopi` memilih **Makan & kopi**.
+
+6. Biarkan **Tanggal** <span class="pin">7</span> di **Hari ini**, atau pilih tanggal lain (lihat [Tanggal](#tanggal)).
+
+7. Ketuk **Simpan** <span class="pin">8</span>. Transaksinya langsung masuk ke tab **Transaksi**, dan semua angka di **Beranda** dan **Kartu** ikut berubah.
+
+</Steps>
+
+Untuk pembelian yang sama seperti kemarin, langkahnya jadi lebih pendek lagi: nominal, satu chip keterangan, **Simpan**.
+
+## Tombol angka
+
+Selama **Nominal** aktif, Sisaldo memakai tombol angkanya sendiri, bukan keyboard HP.
+
+| Tombol | Gunanya |
+|---|---|
+| **0** sampai **9** | Angka biasa. |
+| **000** | Tiga nol sekaligus. Nominal rupiah hampir selalu berakhir dengan 000. |
+| **,** | Koma desimal, untuk sen di mata uang asing, misalnya USD 10,99. |
+| Hapus (ikon panah dengan silang) | Menghapus satu angka sebelum kursor. |
+| **Simpan** | Menyimpan transaksi, sama dengan **Simpan** di kanan atas. |
+
+Kolom nominalnya tetap kolom teks biasa, jadi kamu bisa menggeser kursor, menahan untuk memilih, atau paste angka. Di HP yang diputar mendatar, atau dengan ukuran teks besar yang membuat layarnya terlalu pendek, tombol ini tidak dipakai dan keyboard angka HP yang muncul. Keyboard fisik selalu bisa dipakai.
+
+## Keterangan yang diingat
+
+Sisaldo mengingat setiap keterangan yang pernah kamu tulis, lalu menawarkannya lagi dengan urutan paling sering dipakai.
+
+| Kapan | Yang muncul |
+|---|---|
+| Sebelum kolom **Keterangan** diketuk | Lima chip keterangan paling sering dipakai, dalam satu baris yang bisa digeser ke samping. |
+| Kolom diketuk, masih kosong | Daftar di bawah kolom dengan judul **Paling sering dipakai**. |
+| Sambil mengetik | Hanya keterangan yang berisi huruf yang kamu ketik. Yang cocok di awal kata ada di atas, misalnya `sen` menemukan "Kopi Senja". |
+
+Huruf besar dan kecil tidak dibedakan, jadi "kopi senja" dan "Kopi Senja" dihitung satu keterangan. Memilih keterangan hanya mengisi **Keterangan**: nominal, akun, dan tanggal tidak ikut berubah. Kalau kamu mau menyalin seluruh transaksi lama, pakai **Duplikat** (lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/#duplikat)).
+
+## Kategori
+
+Kolom **Kategori** hanya muncul kalau kamu sudah membuat minimal satu kategori. Kategori dipilih otomatis dari teks yang kamu atur di kategori itu, tapi yang disimpan adalah pilihan terakhir di form. Ketuk chip yang sedang terpilih untuk mengosongkannya. Cara membuat kategori dan teksnya ada di [Kategori](/sisaldo-app/panduan/anggaran/kategori/).
+
+## Tanggal
+
+| Pilihan | Artinya |
+|---|---|
+| **Hari ini** | Default. Transaksi terjadi hari ini. |
+| **Kemarin** | Untuk yang lupa dicatat kemarin. |
+| **Tanggal lain** | Membuka kalender untuk memilih tanggal mana pun. |
+| **Pending** | Belum ada tanggal: rencana yang belum masuk ke kartu. |
+
+Transaksi **Pending** di kartu sudah menambah tagihan dan mengurangi **Sisa uang**, tapi belum mengurangi sisa limit sampai kamu isi tanggalnya. Form menjelaskan ini di bawah chip waktu **Pending** dipilih. Penjelasan lengkapnya ada di [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
+
+## Detail lain
+
+**Detail lain** ada di paling bawah dan tertutup sampai kamu ketuk. Bagian ini hanya ada untuk jenis yang memakai kartu, jadi tidak muncul untuk **Pemasukan** dan **Transfer**.
+
+| Kolom | Kapan dipakai |
+|---|---|
+| **Nominal di tagihan** | Nominal rupiah yang benar-benar ditagih bank, untuk transaksi mata uang asing. Kosongkan sampai tagihan keluar. Lihat [Mata uang asing](/sisaldo-app/panduan/transaksi/mata-uang-asing/#saat-tagihan-keluar). |
+| **Biaya admin** | **Ya** atau **Bukan**. Otomatis jadi **Ya** kalau keterangan atau kategorinya ada di daftar [Biaya admin](/sisaldo-app/panduan/anggaran/biaya-admin/). Kamu bisa menggantinya. |
+| **Dibayar** | **Sekali bayar** atau **Cicilan**. Hanya untuk pengeluaran baru di kartu kredit dalam rupiah. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/). |
+
+## Kalau Simpan menolak
+
+Kolom yang bermasalah diberi garis merah, dan form menggulir ke sana dengan pesannya.
+
+| Pesan | Yang perlu diperbaiki |
+|---|---|
+| **Pilih akun dulu.** | Belum ada akun yang dipilih. |
+| **Isi keterangan.** | **Keterangan** masih kosong. |
+| **Nominal harus lebih dari nol.** | **Nominal** masih 0. |
+| **Kurs harus lebih dari nol.** | Mata uang asing tanpa kurs. |
+| **Isi buat siapa.** | **Talangin** tanpa nama orangnya. |
+
+<Aside type="note">
+Belum punya akun? Form tetap bisa dibuka, tapi langsung di jenis **Pemasukan**, karena pengeluaran selalu dicatat di sebuah akun. Tambah kartu atau akun cash dulu di [Kartu dan akun](/sisaldo-app/panduan/kartu/kartu-dan-akun/).
+</Aside>

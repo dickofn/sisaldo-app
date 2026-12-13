@@ -1,0 +1,89 @@
+---
+title: Foreign currencies
+description: Record a purchase in another currency, see its rupiah estimate from a prefilled rate, then enter the amount from the bank statement.
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Shopping abroad, or at an online shop that charges in dollars? Record the amount in its own currency. Sisaldo fills in a rate from a daily rate feed, works out the rupiah estimate, and uses that estimate in every figure until you enter what the bank actually charged.
+
+So one transaction has two rupiah figures:
+
+| Figure | Where it comes from | When it is used |
+|---|---|---|
+| **Estimated** | The original amount times the rate on the form | From the moment it is saved until the statement lands |
+| **Amount on the statement** | The figure from the statement or the bank app, entered by you | Once entered, it replaces the estimate in every figure |
+
+## Recording a foreign currency transaction
+
+The currency choice is to the right of **Amount** <span class="pin">1</span>, and reads **IDR** while the transaction is in rupiah.
+
+<Shot name="tx-new" alt="The New transaction form with Amount Rp 0 and the IDR currency choice to its right" marks={[null, 1]} />
+
+<Steps>
+
+1. On the **New transaction** form, tap **IDR** beside **Amount** and pick the currency. The choices are IDR, VND, USD, SGD, MYR, THB, PHP, JPY, KRW, CNY, HKD, AUD, EUR and GBP, each with its name, such as **US Dollar**.
+
+2. Type the amount in that currency. The **Rp** in front of the amount changes to the currency's code. Use the **,** key for decimals: USD 10,99 is typed **1**, **0**, **,**, **9**, **9**.
+
+3. Check **Rate, in rupiah**, which appears under the amount. When Sisaldo has a rate for that currency the field is already filled, with a line under it such as **Mid-market, 12 Dec. What the card charges will differ.** Type over it if you know a better rate.
+
+4. Read **Estimated:** under it, for example **Estimated: Rp 162.500** for USD 10 at a rate of 16.250. That is the amount used in **Left over**, the card's limit left and what you owe.
+
+5. Fill in the account, description and date as usual, then tap **Save**.
+
+</Steps>
+
+| Under the amount | What it means |
+|---|---|
+| **Rate, in rupiah** | How many rupiah one unit of the currency is. A dot groups thousands and a comma is the decimal, as in every amount: `16.250,5`. |
+| **Mid-market, 12 Dec.** | The rate was filled from the mid-market rates published on that day. Once the rates are two days old or more, their age is added, such as **10 Dec (3 days old)**. |
+| **Value of 1 USD in rupiah.** | Sisaldo has no rate for this currency yet, so you type it. |
+| **Check for a newer rate** | Appears when the stored rates are not today's. Tap it to fetch newer ones. |
+| **Estimated: Rp ...** | The amount times the rate, in rupiah. While the amount or the rate is empty, it reads **Enter an amount and a rate to see the estimated Rupiah amount.** |
+
+The rate a bank applies nearly always differs a little from the mid-market rate, because the bank adds its own margin and fees. That is why the figure is called an estimate.
+
+## When the statement lands
+
+Once the bank has charged it, enter the real rupiah figure.
+
+<Steps>
+
+1. Open the transaction in the **Transactions** tab and tap **Edit**.
+
+2. Open **More details** and fill **Amount on the statement** with the rupiah figure from the statement or the bank app.
+
+3. Tap **Save**.
+
+</Steps>
+
+From then on every figure uses the statement amount instead of the estimate. In the detail sheet the amount becomes that figure, with an **Amount on the statement** line under it; before that, the detail sheet shows **Currency** (such as "USD at rate 16250") and **Estimated**. While the field is empty, its placeholder is the reminder: **Leave blank until the statement lands**.
+
+## Where the rate comes from
+
+The rates come from a free, public, daily feed of mid-market rates. There is no account and no API key.
+
+| Topic | How it works |
+|---|---|
+| How often | Checked once a day, when the app opens. Once today's rates are in, it does not ask again until tomorrow. |
+| Without internet | The last rates stored are still used, with their date. No error is shown. |
+| The date shown | The day the rates were published, not the day they were downloaded. |
+| Your data | Rates are never part of your data: they stay on this device, are not in a backup and do not sync. |
+
+If the rate field has never filled itself, open **Settings** › **System** › **Exchange rates**. It shows the date of the stored rates (or says none are stored yet) and a **Check now** button to try again without waiting for tomorrow. If the feed cannot be reached, it says **Could not reach the rate feed. Nothing changed.**
+
+## Rupiah only
+
+| Feature | Why |
+|---|---|
+| **Transfer** | Wallets are always in rupiah. If the currency is not IDR, the form asks you to change it to IDR first. |
+| **Installments** at checkout | The **Paid as** choice appears only for a rupiah spend. |
+| **Convert to installments** | A foreign currency charge can be converted only once its **Amount on the statement** is filled, because the bank converts what it charged, not the estimate. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/). |
+
+<Aside type="tip">
+A bank SMS for a charge abroad usually states its own currency, such as "USD 100.00". A suggestion from such an SMS opens the form on the right currency, with the rate from the stored rates. See [Suggestions from notifications and SMS](/sisaldo-app/en/panduan/otomatis/notifikasi-dan-sms/). A budget can also be limited to **Foreign currency only**; see [Budgets](/sisaldo-app/en/panduan/anggaran/budget/).
+</Aside>

@@ -1,0 +1,91 @@
+---
+title: Income and transfers
+description: Record money coming into a wallet, and move money between wallets without changing Left over.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+**Income** is money that comes into one of your wallets: a salary, a sale, money from someone else. A **Transfer** moves money from one wallet to another, such as topping up an e-wallet from your bank account. Neither uses an account or a card.
+
+| Type | Effect on wallets | Current money | Left over |
+|---|---|---|---|
+| **Income**, **Goes into** X | X up | up | up |
+| **Transfer** from X to Y | X down, Y up | same | same |
+
+## Choosing the type
+
+The type is chosen with the **Type** button at the top left of the **New transaction** form. Tap it to open the list of every type, each with one line saying what it is.
+
+<Shot name="tx-kinds" alt="The list of transaction types: Spend, Paid for someone, Card payment, Income, Transfer, Refund, and Cashback or bonus, each with one line of explanation" marks={false} />
+
+**Transfer** appears only once you have two wallets or more. Every type is explained in [Transaction types](/sisaldo-app/en/panduan/transaksi/jenis/).
+
+## Recording income
+
+<Steps>
+
+1. Tap the yellow **+**, then tap **Type** and choose **Income**.
+
+2. Type the **Amount**.
+
+3. Pick the wallet under **Goes into**. This field appears with more than one wallet; with one, the money goes into that wallet.
+
+4. Fill in the **Description**, for example `Gaji bulanan`.
+
+5. Pick the **Date**, then tap **Save**.
+
+</Steps>
+
+That wallet's balance goes up, and Current money and Left over go up by the same amount.
+
+| Case | What happens |
+|---|---|
+| No account or card yet | That is fine. Income needs no account, and the form opens on **Income** by itself. |
+| **Pending** income (a salary not paid in yet) | The wallet does not move until you give it a date |
+| Income that matches a budget | Adds to that budget's amount for the period, rather than counting against it. See [Budgets](/sisaldo-app/en/panduan/anggaran/budget/). |
+| Income recorded before v1.3.0 | Stays on the cash account it was recorded on. When edited, **Goes into** offers **Nothing, record only** beside the wallets. |
+
+## Moving money between wallets
+
+<Steps>
+
+1. Open **Settings › Wallets** and tap **Transfer**. **New transaction** opens with the type **Transfer**. You can also tap **+**, then **Type › Transfer**.
+
+2. Type the **Amount**.
+
+3. Pick the wallet it leaves under **From** <span class="pin">1</span>. Its balance now shows under it <span class="pin">2</span>.
+
+4. Pick the wallet it goes to under **To** <span class="pin">3</span>.
+
+5. Fill in the **Description**, pick the **Date**, then tap **Save**.
+
+</Steps>
+
+<Shot name="tx-transfer" alt="The Transfer form: amount Rp 45.000, From Rekening bank with Rp 11.500.000 in Rekening bank under it, To Dompet digital, description Isi saldo e-wallet, date Today" />
+
+In the **Transactions** tab, a transfer shows both wallets' names, for example `Rekening bank to Dompet digital`.
+
+| Transfer rule | Why |
+|---|---|
+| Rupiah only | A wallet is always in rupiah |
+| **From** and **To** must be different wallets | Moving money to the same wallet changes nothing |
+| Not counted in the Transactions tab's **Out** and **In** totals, in budgets, or in **Spending by category** | The money only changed place; it was not spent or received |
+| A **Pending** transfer moves no wallet | Until you give it a date |
+
+## Which one to use
+
+| What happened | Record it as |
+|---|---|
+| A salary or other money paid into your account | **Income** |
+| Topping up an e-wallet from your bank account | **Transfer** |
+| Taking cash from an ATM, when you record your purse as a wallet | **Transfer** |
+| Paying a credit card bill from your bank account | **Card payment**. See [Paying a card](/sisaldo-app/en/panduan/kartu/bayar-kartu/). |
+| A friend paying back money you paid for them | Mark that transaction **Paid back**. See [Owed to you](/sisaldo-app/en/panduan/uang/piutang/). |
+| A refund from a shop, or cashback from a card | **Refund** or **Cashback or bonus** |
+
+<Aside type="caution">
+Do not record an e-wallet top-up as a **Spend**. The money has not been spent, so Left over would drop while your money is still there.
+</Aside>

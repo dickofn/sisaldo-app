@@ -1,0 +1,114 @@
+---
+title: Backup and import
+description: Save all of Sisaldo's data to one file, then read it back on the same phone or another one.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Sisaldo has no server, so your data exists only on this phone. If the phone is lost or broken, or the app is uninstalled with no backup, the records go with it. There are two ways to guard against that: a backup file you keep yourself (this page), and [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/), which runs on its own.
+
+Both are under **Settings** › **System**.
+
+<Shot name="system-backup" marks={[null, null, 1, 2]} alt="The System page: the Google Drive sync section with the Connect Google Drive button, then the Backup section with the Export backup and Import backup buttons" />
+
+| Button | What it does |
+|---|---|
+| **Export backup** <span class="pin">1</span> | Saves all your data to one file. |
+| **Import backup** <span class="pin">2</span> | Reads a backup file and merges it with the data on this phone. |
+
+## Export backup
+
+<Steps>
+
+1. Open **Settings** › **System** and scroll to **Backup**.
+
+2. Tap **Export backup**. Sisaldo makes a file named like `sisaldo-2026-12-13.json` (today's date).
+
+3. Android's share menu opens. Choose where to keep it: Google Drive, an email to yourself, a chat app, or a folder on the phone.
+
+4. Sisaldo names the file, its size in KB and the number of entries in it, starting with **Saved**.
+
+</Steps>
+
+A backup file holds every change you have ever recorded, so the number of entries can be larger than the number of your transactions.
+
+<Aside type="caution" title="A backup file is not locked">
+A backup file holds all your financial records as plain text, with no password. Keep it only somewhere that only you can open.
+</Aside>
+
+## Import backup
+
+<Steps>
+
+1. Open **Settings** › **System** and tap **Import backup**.
+
+2. Pick a Sisaldo backup file (a `.json` file).
+
+3. Sisaldo reads it and shows **Import this backup?** with the details, before changing anything.
+
+   <Shot name="import-confirm" alt="The Import this backup? dialog: the file holds 68 entries, 68 of them new to this device, touching 68 records, with the Cancel and Import buttons" />
+
+4. Tap **Import** <span class="pin">1</span> to merge it, or **Cancel** if it is not the file you meant.
+
+5. Sisaldo reports the result, for example **Imported. 68 new entries applied.**
+
+</Steps>
+
+The capture above shows the dialog in Indonesian; in English it reads:
+
+| Line in the dialog | What it means |
+|---|---|
+| **This file holds 68 entries.** | Every change recorded in the file. |
+| **68 of them are new to this device** | Those this phone does not have yet. Only these are applied. |
+| **touching 68 records** | How many records (transactions, accounts, budgets and so on) they change. |
+| **... deleted on this device after the file was made come back.** | Appears only when the file holds records you deleted on this phone after the file was made. They are brought back as part of the import. |
+
+### Import merges, it does not overwrite
+
+An import never deletes or overwrites what is already on this phone.
+
+| Situation | Result of the import |
+|---|---|
+| The same file imported twice | The second import changes nothing. |
+| A file from another phone | The two phones' data is combined. Neither overwrites the other. |
+| A new, empty phone | Everything in the file comes in. |
+| After **Clear all data** | The file's records come back. The dialog says how many. |
+| A file made by a newer Sisaldo | The import is refused with **This ledger was written by a newer Sisaldo. Update this device.** See [App updates](/sisaldo-app/en/panduan/data/update/). |
+
+## What a backup leaves out
+
+A few things are kept on this phone only on purpose, because they mean nothing on another phone or can be fetched again:
+
+| Not in a backup | Why |
+|---|---|
+| The apps and senders on the **Notifications** and **SMS** pages | App names differ between phones. Pick them again on a new phone. See [Suggestions from notifications and SMS](/sisaldo-app/en/panduan/otomatis/notifikasi-dan-sms/). |
+| Stored exchange rates | A copy of a public rate file, fetched again by itself. |
+| Theme and language | Kept per phone. |
+| The Google Drive sign-in | Connect again on a new phone. |
+
+## Clear all data
+
+At the very bottom of **Settings** › **System**, the **Danger zone** holds **Clear all data**. It permanently deletes everything on this phone.
+
+<Steps>
+
+1. Tap **Clear all data**. Sisaldo lists everything that will be deleted.
+
+2. Tap **Export a backup first** if there is any chance you will want the data, and keep the file somewhere safe.
+
+3. Type `CLEAR ALL DATA` in the confirmation field.
+
+4. Tap **Clear everything**.
+
+</Steps>
+
+The three shipped bank fee texts stay, as on a fresh install.
+
+The clear is recorded the way any delete is. If [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/) is connected, it is sent on too, and other phones on the same Google account are emptied after their next sync. The data can be brought back by importing a backup file made earlier.
+
+<Aside type="caution" title="Uninstalling deletes the data too">
+Uninstalling Sisaldo deletes everything on this phone. Export a backup, or make sure Google Drive sync has run, before you uninstall or change phones.
+</Aside>

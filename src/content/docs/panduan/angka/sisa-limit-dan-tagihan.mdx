@@ -1,0 +1,85 @@
+---
+title: Sisa limit dan tagihan
+description: Kenapa Sisa limit dan Tagihan kartu ini adalah dua angka yang berbeda, dan cara keduanya dihitung untuk kartu biasa, limit gabungan, dan cicilan.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Setiap kartu kredit punya dua angka. **Sisa limit** menjawab "berapa lagi yang bisa saya belanjakan dengan kartu ini?". **Tagihan kartu ini** menjawab "berapa yang harus saya bayar ke bank?". Keduanya dihitung dari transaksi yang sama, tapi tidak dari baris yang sama.
+
+```
+Sisa limit         = Limit − (transaksi ber-tanggal + cicilan belum ditagih)
+Tagihan kartu ini  = semua transaksi di kartu, ber-tanggal dan pending, kecuali cicilan belum ditagih
+```
+
+"Transaksi" di sini berarti pengeluaran dan talangin, dikurangi refund, cashback, dan pembayaran kartu.
+
+## Di mana angkanya tampil
+
+<Shot name="cards" alt="Tab Kartu: limit gabungan Everyday cards dengan sisa Rp 27.939.000 dari Rp 30.000.000, lalu Aurora Visa dengan Tagihan kartu ini Rp 556.000 termasuk 1 transaksi pending" marks={[1, 2, null, null, null]} />
+
+| Bagian | Artinya |
+|---|---|
+| Blok limit <span class="pin">1</span> | **Sisa limit** kartu atau limit gabungan. `sisa, terpakai Rp 2.061.000 dari Rp 30.000.000` menunjukkan pemakaian dan limitnya. |
+| **Tagihan kartu ini** <span class="pin">2</span> | Yang harus dibayar ke bank, termasuk pending. Catatan di bawahnya menyebut berapa transaksi pending yang ikut. |
+
+Sisa limit juga tampil di **Beranda** (bagian **Sisa limit**) dan di form transaksi, di bawah kartu yang dipilih (`Sisa limit Rp 27.939.000`).
+
+## Contoh dengan angka
+
+| Kartu | Limit | Ber-tanggal | Pending | Sisa limit | Tagihan kartu ini |
+|---|---|---|---|---|---|
+| Aurora Visa | gabungan | Rp 76.000 | Rp 480.000 | lihat Everyday cards | Rp 556.000 |
+| Nimbus Mastercard | gabungan | Rp 1.985.000 | Rp 650.000 | lihat Everyday cards | Rp 2.635.000 |
+| **Everyday cards** (limit gabungan) | Rp 30.000.000 | Rp 2.061.000 | | **Rp 27.939.000** | |
+| Harbour Platinum | Rp 40.000.000 | Rp 4.280.000 | - | **Rp 35.720.000** | Rp 4.280.000 |
+
+Cara membacanya:
+
+- Everyday cards: Rp 30.000.000 − (Rp 76.000 + Rp 1.985.000) = **Rp 27.939.000**. Pending Rp 480.000 dan Rp 650.000 tidak mengurangi limit.
+- Aurora Visa: Rp 76.000 + Rp 480.000 = **Rp 556.000** tagihan. Pending ikut dihitung.
+- Harbour Platinum tidak punya pending, jadi pemakaian limit dan tagihannya sama: Rp 4.280.000.
+
+## Kenapa limit + tagihan tidak sama dengan limit
+
+| Pertanyaan | Jawabannya |
+|---|---|
+| Kenapa pending tidak mengurangi sisa limit? | Bank belum memotongnya. Kalau dikurangi, kamu akan mengira limit sudah habis padahal belum. |
+| Kenapa pending masuk tagihan? | Kamu sudah memutuskan pengeluaran itu, jadi uangnya harus disiapkan. Ini juga yang membuat Sisa uang jujur. |
+| Kenapa sisa limit kartu Aurora Visa bukan Rp 25.000.000 − Rp 76.000? | Aurora Visa ada di limit gabungan **Everyday cards**. Kartu di limit gabungan memakai satu limit bersama, jadi sisa limitnya milik grup. Lihat [Limit gabungan](/sisaldo-app/panduan/kartu/limit-gabungan/). |
+
+Lihat juga [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
+
+## Cicilan: kebalikan dari pending
+
+Bank menahan seluruh sisa pokok cicilan di limit sejak hari konversi, tapi menagih satu bulan per tagihan. Jadi bulan cicilan yang belum ditagih adalah kebalikan dari transaksi pending:
+
+| Baris | Mengurangi sisa limit | Masuk tagihan kartu ini | Mengurangi Sisa uang |
+|---|---|---|---|
+| Transaksi pending | tidak | ya | ya |
+| Bulan cicilan belum ditagih | ya | tidak | ya, di baris **Cicilan belum ditagih** |
+| Transaksi ber-tanggal, bulan cicilan yang sudah ditagih | ya | ya | ya |
+
+Di tab **Kartu**, kartu dengan cicilan menulis berapa bulan cicilan yang belum ditagih tapi sudah memakai limit. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
+
+## Yang mengubah kedua angka
+
+| Transaksi di kartu | Sisa limit | Tagihan kartu ini |
+|---|---|---|
+| **Pengeluaran** atau **Talangin**, ber-tanggal | turun | naik |
+| **Pengeluaran** atau **Talangin**, pending | tidak berubah | naik |
+| **Refund** atau **Cashback / bonus**, ber-tanggal | naik | turun |
+| **Bayar kartu**, ber-tanggal | naik | turun |
+| **Bayar kartu**, pending | tidak berubah | turun |
+| **Pemasukan** | tidak pernah | tidak pernah |
+
+Untuk transaksi dalam mata uang asing, yang dihitung adalah **Nominal di tagihan** begitu kamu mengisinya, dan perkiraan dari kurs sebelum itu. Lihat [Mata uang asing](/sisaldo-app/panduan/transaksi/mata-uang-asing/).
+
+<Aside type="caution" title="Lewat limit">
+Kalau pemakaian melebihi limit, blok limitnya menulis **Lewat** sekian **dari limit** kartunya dengan warna merah, dan form transaksi menulis **Lewat limit** dengan nominalnya di bawah kartu itu.
+</Aside>
+
+Akun cash atau debit tidak punya limit dan tagihan, jadi kedua angka ini tidak ada untuknya. Lihat [Akun cash dan debit](/sisaldo-app/panduan/angka/cash/).

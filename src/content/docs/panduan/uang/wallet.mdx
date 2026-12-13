@@ -1,0 +1,119 @@
+---
+title: Wallet dan uang sekarang
+description: Catat di mana uang kamu ada, update saldonya agar cocok dengan aplikasi bank, dan pahami dari mana Uang sekarang dihitung.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Wallet adalah tempat uang kamu sendiri ada: rekening bank, e-wallet, atau cash di dompet. Setiap wallet punya **Saldo**, dan **Uang sekarang** di Beranda adalah total saldo semua wallet. Wallet selalu dalam rupiah. Kartu kredit bukan wallet: kartu dicatat di [Akun](/sisaldo-app/panduan/kartu/kartu-dan-akun/).
+
+## Halaman Wallet
+
+Buka **Pengaturan › Wallet**.
+
+<Shot name="wallets" alt="Halaman Wallet: Uang sekarang Rp 12.750.000, lalu Rekening bank Rp 11.500.000 dan Dompet digital Rp 1.250.000, dengan tombol Transfer dan Tambah wallet" />
+
+| Bagian | Artinya |
+|---|---|
+| **Uang sekarang** <span class="pin">1</span> | Total saldo semua wallet. Angka yang sama tampil di Beranda. |
+| Baris wallet <span class="pin">2</span> | Nama dan saldo satu wallet. `diisi 1 Des, 3 transaksi sejak itu` berarti saldo terakhir kamu isi tanggal 1 Desember, dan sejak itu ada 3 transaksi yang mengubahnya. Tap untuk edit. |
+| **Transfer** <span class="pin">3</span> | Pindah uang antar wallet. Muncul kalau ada dua wallet atau lebih. Lihat [Pemasukan dan transfer](/sisaldo-app/panduan/uang/pemasukan-dan-transfer/). |
+| **Tambah wallet** <span class="pin">4</span> | Membuat wallet baru |
+
+## Dari mana saldo wallet dihitung
+
+Saldo wallet adalah angka terakhir yang kamu isi, ditambah setiap transaksi yang menyebut wallet itu sejak saat itu. Contoh di gambar:
+
+| Rekening bank | Nominal |
+|---|---|
+| Diisi 1 Des | Rp 6.500.000 |
+| Gaji bulanan (**Pemasukan**) | + Rp 8.500.000 |
+| Isi saldo dompet digital (**Transfer** ke Dompet digital) | − Rp 500.000 |
+| Bayar tagihan Harbour (**Bayar kartu**) | − Rp 3.000.000 |
+| **Saldo sekarang** | **Rp 11.500.000** |
+
+| Dompet digital | Nominal |
+|---|---|
+| Diisi 1 Des | Rp 400.000 |
+| Isi saldo dompet digital (**Transfer** dari Rekening bank) | + Rp 500.000 |
+| Jual barang bekas (**Pemasukan**) | + Rp 350.000 |
+| **Saldo sekarang** | **Rp 1.250.000** |
+
+Uang sekarang = Rp 11.500.000 + Rp 1.250.000 = **Rp 12.750.000**.
+
+Transaksi mengubah wallet yang disebutnya, atau tidak mengubah wallet sama sekali. Mana yang disebut sudah disimpan di transaksinya waktu kamu menyimpan.
+
+| Transaksi | Efek ke wallet |
+|---|---|
+| **Pemasukan**, **Masuk ke** X | X naik |
+| **Transfer** dari X ke Y | X turun, Y naik |
+| **Bayar kartu**, **Bayar dari** X | X turun |
+| **Pengeluaran** atau **Talangin** di akun cash atau debit yang **Ambil dari** X | X turun |
+| **Refund** atau **Cashback / bonus** di akun yang **Ambil dari** X | X naik |
+| Apa pun di kartu kredit | tidak ada wallet yang berubah |
+| Apa pun di akun cash dengan **Tidak ada, catat saja** | tidak ada wallet yang berubah |
+
+<Aside type="note" title="Transaksi pending">
+Transaksi pending belum mengubah saldo wallet sampai kamu isi tanggalnya. Satu-satunya pengecualian adalah **Bayar kartu**: saldo wallet langsung turun, ada tanggal atau tidak. Lihat [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
+</Aside>
+
+## Update saldo supaya cocok dengan bank
+
+Sesekali, cocokkan saldo di Sisaldo dengan aplikasi bank atau e-wallet kamu.
+
+<Steps>
+
+1. Di **Beranda**, tap pensil di baris **Uang sekarang**. Kalau wallet kamu lebih dari satu, daftar wallet terbuka:
+
+   <Shot name="money-sheet" alt="Sheet Uang sekarang berisi dua wallet: Rekening bank Rp 11.500.000 dan Dompet digital Rp 1.250.000" marks={[1, null]} />
+
+   Tap wallet yang mau di-update, misalnya **Rekening bank** <span class="pin">1</span>. Kalau wallet kamu cuma satu, sheet-nya langsung terbuka.
+
+2. Ganti angka di **Saldo** dengan saldo yang benar sekarang.
+
+   <Shot name="money-wallet" alt="Sheet Rekening bank: Saldo 11.500.000, baris Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu, dan catatan bahwa 3 transaksi sejak 1 Des tidak dihitung lagi kalau disimpan" />
+
+3. Baca catatan di bawah kolomnya, lalu tap **Simpan**.
+
+</Steps>
+
+| Bagian | Artinya |
+|---|---|
+| **Saldo** <span class="pin">1</span> <span class="pin">2</span> | Saldo wallet ini yang kamu isi sekarang |
+| Baris penjelasan <span class="pin">3</span> | `Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu`: dari mana saldo sekarang berasal |
+| Catatan di bawahnya | Muncul kalau ada transaksi sejak saldo terakhir diisi. Kalau disimpan, transaksi itu tidak dihitung lagi untuk wallet ini, dan saldonya jadi angka yang kamu isi. |
+
+<Aside type="tip">
+Mengisi ulang saldo cuma memulai ulang wallet itu. Wallet lain tidak berubah, dan transaksinya tetap ada di tab **Transaksi**. **Simpan** tanpa mengubah angka juga berguna: artinya saldo itu sudah kamu cocokkan dengan bank hari ini.
+</Aside>
+
+Pintasan: tekan lama ikon Sisaldo di layar HP untuk langsung membuka sheet ini. Lihat [Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/).
+
+## Menambah wallet
+
+<Steps>
+
+1. Buka **Pengaturan › Wallet**, lalu tap **Tambah wallet**.
+
+2. Isi **Nama** (contoh: BCA) dan **Saldo** wallet itu sekarang.
+
+3. Kalau kamu juga belanja langsung dari wallet ini, nyalakan **Saya juga bayar langsung dari sini**. Bagian **Akun yang akan dibuat** muncul: akun **Cash atau debit** yang **Ambil dari** wallet ini. Namanya bisa kamu ganti. Lihat [Akun cash dan debit](/sisaldo-app/panduan/angka/cash/).
+
+4. Tap **Simpan**.
+
+</Steps>
+
+## Ganti nama, urutan, atau hapus wallet
+
+Di **Pengaturan › Wallet**, tap wallet-nya. Sheet yang terbuka berisi nama, saldo, tombol untuk menggeser urutan, dan **Hapus**. Mengganti nama tanpa mengubah saldo tidak memulai ulang wallet itu.
+
+<Aside type="caution" title="Menghapus wallet">
+Saldonya keluar dari Uang sekarang. Transaksinya tetap ada di tab **Transaksi**, tapi tidak mengubah apa-apa lagi.
+</Aside>
+
+## Kalau wallet kamu cuma satu
+
+Dengan satu wallet, Sisaldo terlihat sederhana. Wallet itu bernama **Utama** sampai kamu menggantinya. Kolom **Bayar dari** dan **Masuk ke** tidak ditampilkan karena jawabannya cuma satu, dan jenis **Transfer** tidak ditawarkan. Begitu wallet kedua dibuat, semuanya muncul.

@@ -1,0 +1,104 @@
+---
+title: Kategori
+description: Kasih label warna ke pengeluaran supaya kelihatan uang sebulan habis ke mana, tanpa mengubah angka apa pun.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Kategori adalah label berwarna di sebuah transaksi, misalnya **Makan & kopi** atau **Transport**. Fitur ini opsional: selama kamu belum membuat satu pun, tidak ada yang berubah di aplikasi. Tidak ada kolom kategori di form, tidak ada bagian kategori di **Beranda**, dan tidak ada filter kategori di **Transaksi**.
+
+Kategori tidak pernah mengubah angka. **Sisa uang**, sisa limit, dan tagihan kartu tetap sama, ada kategori atau tidak.
+
+## Halaman Kategori
+
+Buka **Pengaturan** › **Kategori**. Baris ini selalu ada di Pengaturan, karena di sinilah kategori pertama dibuat.
+
+<Shot name="categories" alt="Halaman Kategori: daftar Makan & kopi (1 teks, 7 transaksi), Belanja dapur, Transport, Kesehatan, Hiburan, Biaya bank, dan tombol Tambah kategori" />
+
+| Bagian | Artinya |
+|---|---|
+| Baris kategori <span class="pin">1</span> | Titik warna dan nama kategori. Ketuk untuk mengedit. |
+| **1 teks, 7 transaksi** <span class="pin">2</span> | Berapa teks yang memilih kategori ini otomatis, dan berapa transaksi yang sekarang memakainya. |
+| **Tambah kategori** <span class="pin">3</span> | Membuat kategori baru. |
+
+Urutan di daftar ini penting: kalau dua kategori cocok dengan satu keterangan, yang paling atas yang dipilih.
+
+## Membuat kategori
+
+<Steps>
+
+1. Di **Pengaturan** › **Kategori**, ketuk **Tambah kategori**.
+
+2. Isi **Nama**, lalu pilih **Warna**. Ada 16 warna; chip di bawahnya menunjukkan tampilan label itu di daftar transaksi.
+
+3. Ketuk **Simpan**. Teks yang memilih kategori ini baru bisa ditambah setelah kategorinya tersimpan.
+
+4. Buka lagi kategori itu kalau kamu mau ia terpilih otomatis. Di **Otomatis dipilih kalau keterangan berisi**, ketik sebuah teks, misalnya `kopi`, lalu ketuk **Tambah**.
+
+   <Shot name="category-editor" alt="Edit kategori Makan & kopi: Nama, pilihan Warna, chip Makan & kopi, dan teks kopi di bawah Otomatis dipilih kalau keterangan berisi" />
+
+5. Ketuk **Simpan**.
+
+</Steps>
+
+| Bagian editor | Gunanya |
+|---|---|
+| **Warna** <span class="pin">1</span> | Warna titik di setiap chip dan di bagian **Pengeluaran per kategori**. |
+| Chip contoh <span class="pin">2</span> | Contoh tampilan label di baris transaksi. |
+| **Otomatis dipilih kalau keterangan berisi** <span class="pin">3</span> | Daftar teks yang memilih kategori ini waktu kamu mengetik keterangan. |
+| Teks `kopi` <span class="pin">4</span> | Teks biasa cocok di mana saja dalam keterangan, jadi `kopi` cocok dengan "Kopi Senja". Tanda bintang mewakili sisa kata: `Makanan:*` hanya cocok dengan keterangan yang diawali kata itu. Tombol tempat sampah di sebelahnya menghapus teks itu. |
+| Panah atas dan bawah | Memindahkan kategori di daftar. Yang lebih atas menang kalau dua kategori cocok. |
+| **Hapus** | Menghapus kategori (lihat di bawah). |
+
+Waktu kamu menambah teks, editor menyebut berapa transaksi lama yang akan cocok. Itu cuma informasi: transaksi lama tidak pernah diubah.
+
+## Memberi kategori ke transaksi
+
+Begitu ada satu kategori, form transaksi punya kolom **Kategori**. Saat kamu mengetik **Keterangan**, kategori yang teksnya cocok langsung terpilih. Yang disimpan adalah pilihan di form waktu kamu ketuk **Simpan**, jadi kamu tetap bisa mengganti atau mengosongkannya.
+
+<Shot name="tx-new-filled" marks={[null, null, 1, 2, null, null]} alt="Form Transaksi baru: keterangan Kopi Senja dan kategori Makan & kopi yang terpilih otomatis" />
+
+Keterangan "Kopi Senja" <span class="pin">1</span> berisi `kopi`, jadi **Makan & kopi** <span class="pin">2</span> terpilih otomatis.
+
+<Aside type="note" title="Mengubah teks tidak mengubah transaksi lama">
+Kategori disimpan di setiap transaksi saat transaksi itu disimpan. Kalau nanti kamu menambah, mengubah, atau menghapus teks sebuah kategori, label transaksi yang sudah ada tetap. Untuk mengganti kategori satu transaksi, edit transaksinya (lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/)).
+</Aside>
+
+## Pengeluaran per kategori di Beranda
+
+Setelah ada kategori, **Beranda** punya bagian **Pengeluaran per kategori**: total pengeluaran bulan ini yang sudah dikurangi refund, dengan satu baris per kategori. Refund dihitung ke kategori pengeluaran yang di-refund-nya. Transaksi tanpa label masuk baris **Tanpa kategori**.
+
+<div class="shots">
+<Shot name="dashboard-categories" alt="Beranda, bagian Pengeluaran per kategori: Rp 10.666.000 pengeluaran Desember 2026, dengan baris Transport, Belanja dapur, Makan & kopi, Kesehatan, Hiburan, Biaya bank, dan Tanpa kategori" />
+<Shot name="ledger-filtered" marks={[3, 4, 5]} alt="Transaksi disaring ke kategori Belanja dapur, bulan Semua bulan, Menampilkan 11 dari 43 transaksi" />
+</div>
+
+| Bagian | Artinya |
+|---|---|
+| **Pengeluaran per kategori** <span class="pin">1</span> | Total bulan ini, garis warna per kategori, lalu satu baris per kategori dari yang terbesar. |
+| Baris kategori <span class="pin">2</span> | Ketuk untuk membuka **Transaksi** yang sudah disaring ke kategori itu. |
+| Chip filter kategori <span class="pin">3</span> | Filter yang aktif, misalnya **Belanja dapur**. Ketuk untuk mengganti atau menghapusnya. |
+| Bulan <span class="pin">4</span> | Bulan yang ditampilkan. **Semua bulan** menampilkan transaksi dari semua bulan. |
+| **Menampilkan 11 dari 43 transaksi** <span class="pin">5</span> | Berapa transaksi yang lolos filter, dari semua transaksi. |
+
+Di daftar transaksi, setiap transaksi berkategori punya chip kecil dengan titik warna. Lihat [Daftar transaksi](/sisaldo-app/panduan/transaksi/daftar-transaksi/) untuk filter lainnya.
+
+## Menghapus kategori
+
+Buka kategorinya, lalu ketuk **Hapus**. Konfirmasinya menyebut apa yang terjadi:
+
+| Keadaan | Hasilnya |
+|---|---|
+| Tidak ada transaksi yang memakainya | Kategori dan teksnya dihapus. Tidak ada angka yang berubah. |
+| Ada transaksi yang memakainya | Transaksinya tetap ada, tapi tampil sebagai **Tanpa kategori**. |
+| Ada budget yang menghitung dari kategori ini | Budget itu tidak lagi menghitung transaksinya. Konfirmasi menyebut berapa budget yang terkena. |
+
+## Kategori di tempat lain
+
+| Di mana | Gunanya |
+|---|---|
+| [Budget](/sisaldo-app/panduan/anggaran/budget/) | Budget bisa menghitung transaksi dari kategorinya. Pilihan **Kategori** di editor budget baru muncul setelah ada kategori. |
+| [Biaya admin](/sisaldo-app/panduan/anggaran/biaya-admin/) | Kategori yang dicentang di sana membuat transaksi barunya otomatis ditandai biaya admin. |

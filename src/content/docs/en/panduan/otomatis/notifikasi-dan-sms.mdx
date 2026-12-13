@@ -1,0 +1,130 @@
+---
+title: Suggestions from notifications and SMS
+description: Let a bank or e-wallet notification, or a bank text message, open a new transaction already filled in, ready for you to save.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+When a bank or e-wallet notifies you of a purchase, or texts you about it, Sisaldo can offer the transaction. It posts a notification of its own with the amount, for example **Rp150.000**, reading **Add to Aurora Visa, from** the app or sender. Tap it and the **New transaction** form opens with the amount and the date already filled in.
+
+A suggestion is only a filled-in form. Nothing is saved until you tap **Save**. The feature is Android only and stays off until you grant it.
+
+```
+Bank notification / bank SMS
+        │
+        ▼
+Is the source on the "may suggest" list?
+        ├── no ──► no suggestion (the source's name appears in Seen recently)
+        └── yes
+              ▼
+Sisaldo posts a suggestion: "Rp150.000, Add to Aurora Visa, from ..."
+        │  you tap it
+        ▼
+New transaction form: amount, date and account (if chosen) filled in,
+cursor in Description
+        │  you tap Save
+        ▼
+Transaction saved
+```
+
+## Suggestions from notifications
+
+Open **Settings** › **Notifications**.
+
+<Shot name="notifications" alt="The Notifications page: Notification access and Show notifications both Granted, a note about battery saving, then Apps that may suggest and Seen recently, both still empty" />
+
+| Part | What it means |
+|---|---|
+| **Notification access** <span class="pin">1</span> | Lets Sisaldo read notifications so it can spot a purchase. It is granted on one of Android's own screens, through **Open notification access**. |
+| **Show notifications** <span class="pin">2</span> | Lets Sisaldo post the suggestion. Without it, Sisaldo can read but never offer anything. Open it with **Open notification settings**. |
+| **Apps that may suggest** <span class="pin">3</span> | The apps whose notifications may make a suggestion. You fill this list yourself from **Seen recently**. |
+| **Seen recently** <span class="pin">4</span> | Apps that posted something looking like an amount. Only the app's name is remembered; no notification text is ever stored. |
+
+<Steps>
+
+1. Under **Notification access**, tap **Open notification access**. On the Android screen that opens, switch Sisaldo on, then come back to Sisaldo.
+
+2. If **Show notifications** still reads **Not granted**, tap **Open notification settings** and allow it.
+
+3. Use the phone as usual until a purchase notification arrives, for example from your bank's app. The app that sent it appears under **Seen recently**.
+
+4. On that app's row, open **Add and suggest on** and choose an account, **Ask me each time**, or **Never suggest** (see the table below). The app moves to **Apps that may suggest**.
+
+</Steps>
+
+To change the choice later, use **Suggest against** on that app's row. **Clear this list** empties **Seen recently**.
+
+## Suggestions from SMS
+
+Some banks text you for every transaction. A text can be read whole even when Android hides the notification for the same transaction (see below). Open **Settings** › **SMS**.
+
+<Shot name="sms" alt="The SMS page: Read incoming SMS Not granted with the Allow SMS access button, then Senders that may suggest and Seen recently, both still empty" />
+
+| Part | What it means |
+|---|---|
+| **Read incoming SMS** <span class="pin">1</span> | Lets Sisaldo read a message as it arrives. Tap **Allow SMS access**, then allow it in Android's dialog. |
+| **Senders that may suggest** <span class="pin">2</span> | The senders whose texts may make a suggestion. You fill it the same way as the apps above: pick from **Seen recently**, which remembers only the sender ID, never the message. |
+
+Almost nobody knows a bank's sender ID by heart, which is what **Seen recently** is for: wait for a text from your bank, then pick its sender there.
+
+<Aside type="note" title="The narrow SMS permission">
+Sisaldo asks only to receive texts as they arrive, not to read your inbox. It sees a message only at the moment it lands, so nothing sent before you granted the permission can ever be read.
+</Aside>
+
+If one purchase arrives both as a text and as a notification, you still get one suggestion.
+
+## Which account a suggestion goes to
+
+Every app or sender has one choice:
+
+| Choice | What happens |
+|---|---|
+| An account, for example **Aurora Visa** | The form opens with that account already chosen. Right for a bank app that is always about one card. |
+| **Ask me each time** | It still suggests, but you pick the account on the form. Right for an e-wallet or a marketplace you can pay from any card. |
+| **Never suggest** | Sisaldo stays quiet for this source and stops offering it under **Seen recently**. |
+| **Remove** (the row's button) | The source is forgotten. The next time it carries an amount, it is back under **Seen recently** to ask again. |
+
+**Never suggest** stops Sisaldo acting on the source and remembering it. Android still hands every notification and text to Sisaldo; nothing in this app can change that.
+
+If the chosen account is later deactivated or deleted, suggestions from that source still arrive and ask for the account, until you pick another one.
+
+## What the form is filled with
+
+| Field | Filled with |
+|---|---|
+| **Amount** | The amount in the message. If the message names a foreign currency, such as `USD 100.00`, the form opens on that currency with the rate field (see [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/)). |
+| **Date** | The date the message states, if any (such as `tgl 09-Aug-26`), so a purchase near midnight is not filed a day late. A date in the future or more than 90 days back is ignored. |
+| **Account** | The account you chose for the source, or empty with **Ask me each time**. |
+| **Description** | Empty, with the cursor in it, ready for you to type. |
+
+One notification from a messaging app can hold several bank messages at once. Each amount in it becomes its own suggestion. A notification that is an advertisement makes no suggestion, and neither does a message about a cancelled transaction.
+
+Once the form is open, carry on as usual: see [Recording a transaction](/sisaldo-app/en/panduan/transaksi/menambah/).
+
+## Hidden by Android
+
+From Android 15, Android replaces the content of any notification it judges sensitive before another app can read it. A bank alert quoting a card number is often caught, so the amount never reaches Sisaldo.
+
+When this happens, the **Notifications** page shows a **Hidden by Android** section naming the apps affected. Nothing in this app can change that, and granting more permissions will not help: the exemption is reserved for Android's own system components.
+
+<Aside type="tip" title="If your bank also texts you">
+Use [suggestions from SMS](#suggestions-from-sms) for that bank. The text is read whole even while the notification is hidden.
+</Aside>
+
+## If suggestions stop arriving
+
+| Cause | What to do |
+|---|---|
+| Sisaldo was force-stopped | Open Sisaldo once. After a force stop, Android does not run the notification and SMS readers again until the app has been opened. |
+| A battery saver stopped Sisaldo | Exempt Sisaldo from battery optimisation in Android's settings. Some phones stop background services to save power. |
+| **Show notifications** is not granted | Sisaldo can read but cannot post a suggestion. Allow it on the **Notifications** page. |
+| The app is listed under **Hidden by Android** | See the section above. |
+
+Other problems are on [Common problems](/sisaldo-app/en/panduan/bantuan/masalah-umum/).
+
+<Aside type="note" title="These lists live on this phone only">
+The lists of apps and senders are kept on this phone only: they do not sync to Google Drive and are not in a backup, because an app's name means nothing on another phone. On a new phone, pick them again from **Seen recently**. What is stored where is on [Privacy and data](/sisaldo-app/en/panduan/bantuan/privasi/).
+</Aside>

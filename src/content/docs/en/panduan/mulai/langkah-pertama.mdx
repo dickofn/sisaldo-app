@@ -1,0 +1,114 @@
+---
+title: First steps
+description: "Follow the three steps on the Dashboard: set your money, add your first card and record your first spend."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Once Sisaldo is [installed](/sisaldo-app/en/panduan/mulai/memasang/), the Dashboard shows a panel of three steps. None of them waits for another: start wherever you like. The first step still to do carries the yellow button, and a finished step shows a tick. The panel goes away by itself once all three are done.
+
+<Shot name="first-run" alt="The three-step panel on the Dashboard: Set your money with a Set button, Add your first card and Record your first spend with Add buttons, then Not now" />
+
+| Step | What it gives you |
+|---|---|
+| **Set your money** <span class="pin">1</span> | Your first wallet and its balance. Left over appears at once. |
+| **Add your first card** <span class="pin">2</span> | A credit card (or a cash or debit account) to record spending on |
+| **Record your first spend** <span class="pin">3</span> | Your first transaction |
+
+Rather not use the panel? Tap **Not now**. It will not come back on this phone, and every step can still be done from Settings and the **+** button.
+
+## 1. Set your money
+
+A wallet is a place your money sits: a bank account, an e-wallet, or cash in a purse. This step makes your first one.
+
+<Steps>
+
+1. Tap **Set** <span class="pin">1</span>. The **New wallet** form opens with the name **Main** filled in.
+
+2. Rename it if you like, for example after your bank.
+
+3. Fill in **Balance** with what is in that wallet now, for example what your banking app shows.
+
+4. If you also spend straight from this wallet (a debit card, or paying by e-wallet), turn on **I also spend from this directly**. Sisaldo then also makes a cash or debit account that takes from this wallet. See [Cash and debit accounts](/sisaldo-app/en/panduan/angka/cash/).
+
+5. Tap **Save**. The blue board at the top now shows **Left over**.
+
+</Steps>
+
+You can update this balance at any time from the pencil on **Current money**. Under the field, Sisaldo shows where the current figure came from:
+
+<Shot name="money-wallet" alt="The Rekening bank sheet: the Balance field holds 11.500.000, with the line Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since under it" />
+
+| Part | What it means |
+|---|---|
+| **Balance** <span class="pin">1</span> <span class="pin">2</span> | This wallet's balance now. Replace it with your bank's figure if they differ. |
+| The line under it <span class="pin">3</span> | The last figure you typed and its date, plus what moved since |
+
+Keep money in more than one place? Add more wallets under **Settings › Wallets**. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/).
+
+## 2. Add your first card
+
+<Steps>
+
+1. Tap **Add** <span class="pin">2</span>. **Settings › Accounts** opens with the **New account** form, its type set to **Credit card**.
+
+2. Fill in the card's **Name** and its **Limit**. A credit card needs a limit greater than zero.
+
+3. If another card you already added shares one limit from the bank with this one, pick it under **Shares a limit with**. See [Shared limits](/sisaldo-app/en/panduan/kartu/limit-gabungan/).
+
+4. Pick a **Colour**, so the card is easy to spot in the transaction list.
+
+5. Tap **Save**.
+
+</Steps>
+
+<Shot name="account-editor" alt="The Edit account form for Aurora Visa: Type Credit card, Limit 25.000.000, Shares a limit with Everyday cards, and the Colour swatches" />
+
+| Field | What goes in it |
+|---|---|
+| **Type** <span class="pin">1</span> | **Credit card**, or **Cash or debit** for an account with no limit and no bill |
+| **Limit** <span class="pin">2</span> | The card's limit from the bank |
+| **Shares a limit with** <span class="pin">3</span> | **No, it has its own limit**, or another card on the same limit |
+| **Colour** <span class="pin">4</span> | The card's dot in the transaction list and on the Dashboard |
+
+No credit card? Choose **Cash or debit**. The details are in [Cards and accounts](/sisaldo-app/en/panduan/kartu/kartu-dan-akun/).
+
+## 3. Record your first spend
+
+<Steps>
+
+1. Tap **Add** <span class="pin">3</span>, or the yellow **+** at the bottom right. **New transaction** opens with the type **Spend**.
+
+2. Type the **Amount** on the keypad.
+
+3. Pick the **Account**. That card's limit left shows under it.
+
+4. Fill in the **Description**, for example the name of the place.
+
+5. If you have categories, pick a **Category**.
+
+6. Pick the **Date**: **Today**, **Yesterday**, **Other date**, or **Pending** for something not yet charged to the card.
+
+7. Tap **Save**.
+
+</Steps>
+
+<Shot name="tx-new-filled" alt="New transaction of type Spend: amount Rp 45.000, account Aurora Visa, description Kopi Senja, category Makan & kopi, date Today" />
+
+| Part | In the picture |
+|---|---|
+| **Amount** <span class="pin">1</span> | Rp 45.000 |
+| **Account** <span class="pin">2</span> | **Aurora Visa**, with **Rp 27.939.000 available** under it |
+| **Description** <span class="pin">3</span> | Kopi Senja |
+| **Category** <span class="pin">4</span> | Makan & kopi |
+| **Date** <span class="pin">5</span> | **Today** |
+| **Save** <span class="pin">6</span> | Saves the transaction |
+
+<Aside type="note">
+If step 2 is not done yet, the form opens on **Income**, because spending is always recorded on an account. Income needs none. See [Income and transfers](/sisaldo-app/en/panduan/uang/pemasukan-dan-transfer/).
+</Aside>
+
+Next: [How Left over is worked out](/sisaldo-app/en/panduan/angka/sisa-uang/) explains the figures on the blue board, and [Transaction types](/sisaldo-app/en/panduan/transaksi/jenis/) explains the seven types of transaction.

@@ -1,0 +1,69 @@
+---
+title: Masalah umum
+description: Penyebab dan cara mengatasi masalah yang paling sering muncul di Sisaldo.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Cari gejalanya di tabel, lalu ikuti kolom terakhir. Hampir semua masalah di bawah bukan kerusakan data: data kamu tetap utuh di HP.
+
+## Saran, widget, dan pintasan
+
+| Gejala | Penyebab | Cara mengatasi |
+|---|---|---|
+| Saran dari notifikasi atau SMS berhenti muncul setelah Sisaldo di-force stop | Setelah force stop, Android tidak menjalankan pembaca notifikasi dan SMS lagi sampai aplikasinya dibuka. | Buka Sisaldo sekali. |
+| Saran berhenti muncul setelah beberapa waktu, tanpa force stop | Penghemat baterai HP mematikan Sisaldo di latar belakang. Sebagian merek HP melakukan ini untuk hemat daya. | Di pengaturan Android, kecualikan Sisaldo dari optimasi baterai. |
+| Aplikasi bank sudah ada di **Aplikasi yang boleh menyarankan**, tapi tidak pernah ada saran | **Tampilkan notifikasi** belum diizinkan, jadi Sisaldo bisa membaca tapi tidak bisa menampilkan saran. | Di **Pengaturan** › **Notifikasi**, ketuk **Buka pengaturan notifikasi** dan izinkan. |
+| Aplikasi bank muncul di **Disembunyikan Android** | Sejak Android 15, Android mengosongkan isi notifikasi yang dianggap sensitif sebelum Sisaldo membacanya. Aplikasi ini tidak bisa mengubahnya. | Kalau bank itu juga kirim SMS, pakai saran dari SMS. Lihat [Saran dari notifikasi dan SMS](/sisaldo-app/panduan/otomatis/notifikasi-dan-sms/#disembunyikan-android). |
+| SMS bank yang lama tidak muncul di **Baru terlihat** | Sisaldo hanya melihat SMS pada saat SMS itu masuk, dan tidak bisa membaca kotak masuk. | Tunggu SMS berikutnya dari bank itu. |
+| Tombol di widget tidak bereaksi | Setelah force stop, Android tidak mau membuka tombol widget sampai Sisaldo dibuka sekali. | Buka Sisaldo sekali dari ikonnya. |
+| Widget hanya menulis **Buka Sisaldo** | Sisaldo belum pernah dibuka sejak widget dipasang, jadi belum ada angka. | Buka Sisaldo sekali. Lihat [Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/). |
+
+Halaman **Notifikasi** sendiri mengingatkan soal baterai dan force stop, tepat di bawah bagian izin:
+
+<Shot name="notifications" marks={false} alt="Halaman Notifikasi: di bawah Akses notifikasi dan Tampilkan notifikasi ada catatan: kalau saran berhenti muncul, cek apakah Sisaldo dikecualikan dari penghemat baterai, dan buka aplikasi sekali setelah force stop" />
+
+## Sync, backup, dan import
+
+| Gejala | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Data ini dibuat Sisaldo versi lebih baru. Update dulu aplikasi di perangkat ini.** saat sync atau import | File di Drive atau file backup dibuat oleh Sisaldo yang lebih baru dari versi di HP ini. Versi lama sengaja menolaknya supaya tidak salah hitung. | Update Sisaldo di HP ini. Lihat [Update aplikasi](/sisaldo-app/panduan/data/update/). |
+| Sudah **Hapus semua data**, lalu mau mengembalikan data dari file backup lama | **Hapus semua data** mencatat penghapusan untuk setiap data. | Import file backupnya seperti biasa. Dialog **Import backup ini?** menyebut berapa data yang dihapus setelah file dibuat dan akan kembali, lalu mengembalikannya. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/). |
+| **Login Google berhasil, tapi akses Drive tidak diberikan** ... | Izin Google Drive tidak dicentang di layar izin Google. | Ketuk **Hubungkan Google Drive** lagi, dan biarkan izin Drive tetap dicentang. |
+| **Login Google di perangkat ini sudah habis, jadi sync berhenti.** | Google mengakhiri login di HP ini. | Ketuk **Hubungkan Google Drive** lagi. Data tidak hilang. |
+| **Tidak ada koneksi** ... di Sync Google Drive | HP sedang offline. | Tidak perlu apa-apa. Sync jalan lagi saat online. |
+
+Penjelasan lengkap ada di [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/).
+
+## Kurs mata uang asing
+
+| Gejala | Penyebab | Cara mengatasi |
+|---|---|---|
+| Kolom **Kurs (rupiah)** kosong dan tidak menawarkan apa pun | Sisaldo belum pernah berhasil mengambil kurs, misalnya karena HP selalu offline sejak install. Kalau pengambilan gagal, form diam saja, tanpa pesan error. | Ketik kursnya sendiri. **Pengaturan** › **Sistem** › **Kurs** menjelaskan keadaannya: **Belum ada kurs tersimpan** berarti memang belum pernah berhasil. Setelah online, kurs diambil sendiri. |
+| Kurs yang ditawarkan tanggalnya beberapa hari lalu | Kurs terakhir yang berhasil diambil dipakai sampai ada yang lebih baru. Tanggalnya selalu ditulis di bawah kolom. | Ketuk **Cek kurs terbaru** di form saat online, atau ketik kurs sendiri. |
+| **Kurs terbaru tidak bisa diambil. Tidak ada yang berubah.** | Sumber kurs tidak bisa dihubungi saat itu. | Kurs yang lama tetap ada di kolom. Ketik kurs sendiri kalau perlu, atau coba lagi nanti. |
+
+Kurs yang ditawarkan adalah kurs tengah, bukan kurs kartu. Nominal di tagihan yang mencatat kurs sebenarnya. Lihat [Mata uang asing](/sisaldo-app/panduan/transaksi/mata-uang-asing/).
+
+## Angka tidak cocok dengan bank
+
+| Gejala | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Tagihan kartu ini** beda dengan tagihan dari bank | Bisa ada transaksi pending yang belum masuk tagihan bank, atau biaya dari bank yang belum kamu catat. | Cek dulu apakah selisihnya pas sebesar transaksi pending (lihat [Transaksi pending](/sisaldo-app/panduan/angka/pending/)), lalu cari biaya admin yang belum dicatat (lihat [Biaya admin](/sisaldo-app/panduan/anggaran/biaya-admin/)). |
+| **Sisa limit** tidak sama dengan limit dikurangi tagihan | Sisa limit dan tagihan menjawab dua pertanyaan berbeda, misalnya cicilan memakai limit sebelum ditagih. | Lihat [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/). |
+
+Setelah cocok, tulis angka dari bank di **Catatan** kartu itu, supaya lain kali kamu tahu kapan terakhir angkanya sama.
+
+## Update
+
+| Gejala | Penyebab | Cara mengatasi |
+|---|---|---|
+| **Layanan update sedang tidak menjawab** ... | Masalahnya di layanan update, bukan di Sisaldo atau data kamu. | Tidak perlu apa-apa. Semua fitur tetap jalan; coba **Cek lagi** nanti. |
+| Update kecil sudah siap, tapi tampilan belum berubah | Update diterapkan saat Sisaldo dibuka berikutnya. | Tutup lalu buka lagi Sisaldo, atau ketuk **Mulai ulang untuk update**. Lihat [Update aplikasi](/sisaldo-app/panduan/data/update/). |
+
+<Aside type="tip" title="Sebelum mencoba hal besar">
+Sebelum uninstall, ganti HP, atau **Hapus semua data**, export backup dulu di **Pengaturan** › **Sistem** › **Export backup**. File itu satu-satunya cara mengembalikan data kalau HP ini kosong dan Sync Google Drive tidak terhubung.
+</Aside>

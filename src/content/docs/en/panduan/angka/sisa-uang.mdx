@@ -1,0 +1,100 @@
+---
+title: How Left over is worked out
+description: Where the Left over figure on the Dashboard comes from, worked through step by step with example figures.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+**Left over** answers one question: if every card bill were paid and everyone who owes you paid you back, how much money would you have? It is worked out from the three or four figures shown right under it, so you can always check it yourself.
+
+```
+Left over = Current money + Owed to you − Owed on cards − Installments not billed yet
+```
+
+The **Installments not billed yet** line appears on the board only when an installment plan has months the bank has not billed yet.
+
+## An example from the Dashboard board
+
+<Shot name="dashboard" alt="The Dashboard board: Left over Rp 6.029.000, Current money Rp 12.750.000, Owed to you + Rp 750.000, Owed on cards − Rp 7.471.000, and a note about 2 pending transactions" marks={[1, 2, 3, 4, null]} />
+
+| | Line on the board | Amount |
+|---|---|---|
+| <span class="pin">2</span> | **Current money** | Rp 12.750.000 |
+| <span class="pin">3</span> | + **Owed to you** | Rp 750.000 |
+| <span class="pin">4</span> | − **Owed on cards** | Rp 7.471.000 |
+| | − **Installments not billed yet** | none, so the line is not shown |
+| <span class="pin">1</span> | = **Left over** | **Rp 6.029.000** |
+
+## Where each figure comes from
+
+### Current money
+
+The total of every wallet's balance. In the example: Rekening bank Rp 11.500.000 + Dompet digital Rp 1.250.000 = **Rp 12.750.000**. Each wallet's balance is the last figure you typed for it, plus the transactions that named it since. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/).
+
+### Owed to you
+
+Payments for someone not yet paid back, made on a credit card or from a wallet.
+
+| Person | Amount | Counted? | Why |
+|---|---|---|---|
+| Rani | Rp 750.000 | yes | Paid on the Harbour Platinum card, so it is already in Owed on cards. Adding it back here keeps Left over where it was. |
+| Bagas | Rp 150.000 | no | Lent in cash from an account that takes from no wallet. The current money you typed already lacks that money. |
+| **Owed to you on the board** | **Rp 750.000** | | |
+
+See [Owed to you](/sisaldo-app/en/panduan/uang/piutang/).
+
+### Owed on cards
+
+What all your credit cards owe: every spend and payment for someone on a card, less refunds, cashback and card payments. **Pending transactions count**, because that is money you have already decided to spend.
+
+| Card | Charged so far | Pending | Owed |
+|---|---|---|---|
+| Aurora Visa | Rp 76.000 | Rp 480.000 (Tiket Bus Antar Kota) | Rp 556.000 |
+| Nimbus Mastercard | Rp 1.985.000 | Rp 650.000 (Servis AC tahunan) | Rp 2.635.000 |
+| Harbour Platinum | Rp 4.280.000 | - | Rp 4.280.000 |
+| **Owed on cards** | | | **Rp 7.471.000** |
+
+Each card's figure matches **Owed on this card** on the **Cards** tab. See [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/) and [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
+
+### Installments not billed yet
+
+Installment months the bank has not billed yet. They are not owed yet, but the money is certain to go, so Left over still subtracts them, on a line of their own. That way **Owed on cards** on the board still matches the **Cards** tab. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
+
+## What moves Left over
+
+| Transaction | Left over |
+|---|---|
+| **Spend** on a credit card (dated or pending) | down |
+| **Spend** on a cash or debit account that **Takes from** a wallet | down, once dated |
+| **Spend** on a cash account set to **Nothing, record only** | unchanged |
+| **Income** | up, once dated |
+| **Refund** or **Cashback or bonus** on a card | up |
+| **Paid for someone** | same |
+| **Card payment** | same: a wallet goes down, and what the card owes goes down by as much |
+| **Transfer** | same: the money only changed wallet |
+| Updating a wallet's balance | up or down by the difference |
+
+Budgets, categories, card bonuses and the bank fee mark never move Left over. Each is only another way of looking at the same transactions.
+
+<Aside type="note" title="When Left over is negative">
+The blue board turns red when Left over drops below zero: your cards owe more than your money and what you are owed. Zero stays blue.
+</Aside>
+
+## Checking the figure yourself
+
+Every line on the board can be tapped to see where its figure comes from.
+
+<Steps>
+
+1. Tap the pencil on **Current money** to see each wallet's balance and its working line.
+
+2. Tap **Owed to you** to scroll to the list of people, then tap a person to see their transactions.
+
+3. Tap **Owed on cards** to open the **Cards** tab with what each card owes. Tap a card's name to see its transactions.
+
+</Steps>
+
+Sisaldo stores no totals anywhere. Every balance, limit left and amount owed is worked out again from your transactions each time it is shown, so the figure on one screen cannot disagree with another. The home-screen widget shows the same Left over. See [Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/).

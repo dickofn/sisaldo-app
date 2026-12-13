@@ -1,0 +1,75 @@
+---
+title: Bank fees
+description: Mark the bank's own charges (notification fees, stamp duty, annual fees) so a card bonus can leave them out.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+Banks charge small fees that are not your shopping: notification fees, stamp duty (bea materai), annual fees. Sisaldo stores a **Bank fee** mark on each such transaction. [Card bonuses](/sisaldo-app/en/panduan/kartu/bonus/) use it, because most banks do not count their own fees as transactions toward a bonus.
+
+The mark does not change **Left over** or what a card owes. A bank fee is still money you pay, so it still counts in all of those figures.
+
+## The mark on the transaction form
+
+On the transaction form, open **More details**. There you will find **Bank fee**, with **Yes** or **No**.
+
+On a new transaction, Sisaldo picks **Yes** for you when the description contains one of the texts on the Bank fees page, or when its category is ticked there. Once you tap a choice yourself, yours is the one used. **More details** opens by itself when the mark is **Yes**, so the mark is never out of sight.
+
+A marked transaction shows **Marked as a bank fee.** in its detail.
+
+## The Bank fees page
+
+Open **Settings** › **Bank fees**. This page holds the lists that suggest the mark.
+
+<Shot name="fees" alt="The Bank fees page: a Text list with notification fee, bea materai and statement fee, an e.g. annual fee field with an Add button, then Categories with Marked as bank fee and the Biaya bank chip ticked" />
+
+| Part | What it means |
+|---|---|
+| **Text** <span class="pin">1</span> | Texts that mark a new transaction as a bank fee. A fresh install already has three: `notification fee`, `bea materai` and `statement fee`. |
+| The text `notification fee` <span class="pin">2</span> | One text on the list. The bin button removes it. Type a new one in the field below and tap **Add**. |
+| **Marked as bank fee** <span class="pin">3</span> | Appears once you have a [category](/sisaldo-app/en/panduan/anggaran/kategori/). Tick a category to mark its new transactions as bank fees. |
+| The **Biaya bank** chip <span class="pin">4</span> | A category that is ticked. Tap it again to untick it. |
+
+<Aside type="note" title="These lists only suggest">
+The texts and categories on this page only pick the mark on a new transaction's form. Adding, changing or removing a text never changes a transaction already saved. What is stored is the mark on each transaction.
+</Aside>
+
+## Marking the earlier transactions in a category
+
+Ticking a category is the only way to change earlier transactions in one go, and Sisaldo always asks first.
+
+<Steps>
+
+1. In **Settings** › **Bank fees**, tap a category under **Marked as bank fee**, for example **Biaya bank**.
+
+2. If that category already holds transactions that are not marked, **Mark earlier transactions?** appears with the count, for example "3 transactions are already in Biaya bank. Mark them as bank fees too?"
+
+3. Choose **Mark** to mark them all, or **Not now** to leave them.
+
+4. After **Mark**, Sisaldo says how many were marked. Transactions that are part of an [installment plan](/sisaldo-app/en/panduan/kartu/cicilan/) are skipped and counted separately.
+
+</Steps>
+
+| What you do | Earlier transactions |
+|---|---|
+| Tick a category, then **Mark** | Every unmarked transaction in that category is marked as a bank fee, except those in an installment plan. |
+| Tick a category, then **Not now** | Unchanged. Only new transactions are marked for you. |
+| Untick a category | Unchanged. |
+| Add or remove a text | Unchanged. |
+
+## When you edit a transaction
+
+Editing a transaction does not work the mark out again from its description. The stored mark stays, with one exception: moving a transaction into a category ticked on the Bank fees page sets it to **Yes**, as it would on a new transaction. This also holds for the quick edit in the transaction's detail, which has no Bank fee field. A transaction you deliberately left on **No** in that category stays **No**.
+
+See [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/).
+
+## Where the mark is used
+
+| Where | Effect |
+|---|---|
+| [Card bonuses](/sisaldo-app/en/panduan/kartu/bonus/) | Every bonus rule has a **Bank fees** choice: **Leave out** or **Count**. With **Leave out**, marked transactions do not count toward the bonus. |
+| [Budgets](/sisaldo-app/en/panduan/anggaran/budget/) | None. A bank fee still counts if it matches a budget. |
+| **Left over**, limit left, what a card owes | None. A fee is still a fee. |

@@ -1,0 +1,89 @@
+---
+title: Piutang dan talangin
+description: Catat uang yang kamu talangin untuk orang lain, lihat siapa yang masih utang, dan tandai kalau sudah dibayar balik.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+**Talangin** dipakai kalau kamu membayar sesuatu untuk orang lain dan uangnya akan diganti. Semua talangin yang belum dibayar balik terkumpul di **Piutang**: di papan Beranda sebagai satu angka, dan di bawahnya per orang.
+
+## Mencatat talangin
+
+<Steps>
+
+1. Tap tombol kuning **+**, lalu tap **Jenis** dan pilih **Talangin**.
+
+2. Ketik **Nominal**, lalu pilih **Akun** yang kamu pakai membayar.
+
+3. Di **Buat siapa**, pilih orangnya, atau tap **Orang baru** dan ketik namanya. Nama itu disimpan, jadi lain kali tinggal pilih dari daftar.
+
+4. Isi **Keterangan**, misalnya `Tiket konser (Rani)`, pilih **Tanggal**, lalu tap **Simpan**.
+
+</Steps>
+
+## Efeknya ke angka
+
+Talangin tidak membuat kamu lebih miskin atau lebih kaya: uangnya keluar, tapi akan kembali. Karena itu Sisa uang biasanya tidak bergerak.
+
+| Talangin dibayar dengan | Wallet | Tagihan kartu | Piutang | Sisa uang |
+|---|---|---|---|---|
+| Kartu kredit | tidak berubah | naik | naik | sama |
+| Akun cash atau debit yang **Ambil dari** wallet X | X turun | tidak berubah | naik | sama |
+| Akun cash dengan **Tidak ada, catat saja** | tidak berubah | tidak berubah | cuma tampil di daftar | tidak berubah |
+
+Baris terakhir sengaja tidak dihitung. Uang sekarang yang kamu isi sendiri sudah tidak termasuk cash yang kamu berikan, jadi menambahkannya lagi sebagai piutang akan menghitung rupiah yang sama dua kali. Talangin dari wallet baru dihitung di Piutang setelah ada tanggalnya. Lihat [Akun cash dan debit](/sisaldo-app/panduan/angka/cash/).
+
+## Melihat siapa yang masih utang
+
+Bagian **Piutang** di Beranda muncul selama ada yang belum dibayar.
+
+<Shot name="dashboard-bonus" alt="Bagian Piutang di Beranda: Rani 1 transaksi Rp 750.000, Bagas 1 transaksi ditalangin cash Rp 150.000, Total Rp 900.000, dan catatan bahwa Rp 750.000 dihitung di Sisa uang" marks={[null, null, 1]} />
+
+| Bagian | Contoh di gambar |
+|---|---|
+| Baris per orang <span class="pin">1</span> | **Rani**, `1 transaksi`, Rp 750.000: tiket konser yang dibayar dengan kartu Harbour Platinum |
+| `ditalangin cash` | **Bagas**, Rp 150.000, dibayar dari akun Cash yang tidak mengambil dari wallet |
+| **Total** | Rp 900.000, semua yang masih utang |
+| Catatan di bawahnya | `Rp 750.000 dari ini dihitung di Sisa uang. Rp 150.000 ditalangin cash, yang sudah diperhitungkan di uang sekarang.` |
+
+Karena itu **Piutang** di papan Beranda tertulis + Rp 750.000, bukan Rp 900.000. Tap baris seseorang untuk membuka tab **Transaksi** yang cuma berisi talangin untuk orang itu.
+
+## Menandai sudah dibayar
+
+<Steps>
+
+1. Buka transaksinya: tap baris orangnya di Beranda, lalu tap transaksinya. Bisa juga cari di tab **Transaksi**.
+
+2. Di detail transaksi, pilih salah satu:
+
+   | Pilihan | Yang terjadi | Sisa uang |
+   |---|---|---|
+   | **Sudah dibayar, tambah ke uang** | Piutang hilang, dan nominalnya ditambahkan ke saldo wallet. Kalau wallet kamu lebih dari satu, Sisaldo tanya dulu **Masuk ke wallet mana?** | sama |
+   | **Sudah dibayar** | Piutang hilang. Saldo wallet tidak diubah. | turun, sampai kamu update saldo wallet sendiri |
+
+3. Detail transaksi sekarang menulis **Sudah dibayar** dengan tanggalnya, dan orang itu hilang dari Piutang kalau tidak ada utang lain.
+
+</Steps>
+
+<Aside type="tip" title="Pilih yang mana?">
+Pakai **Sudah dibayar, tambah ke uang** kalau uangnya masuk ke salah satu wallet dan kamu belum mengupdate saldonya. Pakai **Sudah dibayar** kalau saldo wallet akan kamu update sendiri dari aplikasi bank. Talangin cash yang tidak mengambil dari wallet cuma punya pilihan **Sudah dibayar**, karena uangnya memang tidak pernah keluar dari wallet mana pun.
+</Aside>
+
+Yang tetap sama setelah dibayar: kalau talanginnya pakai kartu kredit, tagihan kartunya tetap ada. Bank tetap menagih kamu, dan kamu bayar seperti biasa lewat [Bayar tagihan kartu](/sisaldo-app/panduan/kartu/bayar-kartu/).
+
+## Daftar orang
+
+**Pengaturan › Orang** berisi semua nama yang pernah kamu talangin, dengan jumlah transaksinya.
+
+<Shot name="people" alt="Halaman Orang: Rani dan Bagas, masing-masing dengan jumlah transaksi yang masih utang" marks={false} />
+
+| Aksi | Hasilnya |
+|---|---|
+| **Tambah orang** | Menambah nama sebelum dipakai. Nama juga bisa ditambah langsung dari form transaksi. |
+| Ganti nama | Nama baru tampil di semua transaksinya |
+| **Hapus** | Transaksinya tetap ada dengan nominal yang sama, tapi tidak tampil dengan nama lagi. Kalau namanya dobel atau salah ketik, ganti namanya saja. |
+
+Talangin tidak dihitung di budget, karena uangnya akan kembali. Lihat [Budget](/sisaldo-app/panduan/anggaran/budget/).

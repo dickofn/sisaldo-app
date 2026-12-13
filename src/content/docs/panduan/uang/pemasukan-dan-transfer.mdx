@@ -1,0 +1,91 @@
+---
+title: Pemasukan dan transfer
+description: Catat uang yang masuk ke wallet, dan pindahkan uang antar wallet tanpa mengubah Sisa uang.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+**Pemasukan** adalah uang yang masuk ke wallet kamu: gaji, hasil jual barang, uang dari orang lain. **Transfer** memindahkan uang dari satu wallet ke wallet lain, misalnya isi saldo e-wallet dari rekening bank. Keduanya tidak memakai akun atau kartu.
+
+| Jenis | Efek ke wallet | Uang sekarang | Sisa uang |
+|---|---|---|---|
+| **Pemasukan**, **Masuk ke** X | X naik | naik | naik |
+| **Transfer** dari X ke Y | X turun, Y naik | sama | sama |
+
+## Memilih jenis transaksi
+
+Jenis dipilih di tombol **Jenis** di kiri atas form **Transaksi baru**. Tap tombolnya untuk membuka daftar semua jenis, masing-masing dengan satu kalimat penjelasan.
+
+<Shot name="tx-kinds" alt="Daftar jenis transaksi: Pengeluaran, Talangin, Bayar kartu, Pemasukan, Transfer, Refund, dan Cashback / bonus, masing-masing dengan satu kalimat penjelasan" marks={false} />
+
+**Transfer** cuma muncul kalau kamu punya dua wallet atau lebih. Penjelasan semua jenis ada di [Jenis transaksi](/sisaldo-app/panduan/transaksi/jenis/).
+
+## Mencatat pemasukan
+
+<Steps>
+
+1. Tap tombol kuning **+**, lalu tap **Jenis** dan pilih **Pemasukan**.
+
+2. Ketik **Nominal**.
+
+3. Pilih wallet di **Masuk ke**. Kolom ini muncul kalau wallet kamu lebih dari satu; dengan satu wallet, uangnya otomatis masuk ke wallet itu.
+
+4. Isi **Keterangan**, misalnya `Gaji bulanan`.
+
+5. Pilih **Tanggal**, lalu tap **Simpan**.
+
+</Steps>
+
+Saldo wallet itu naik, dan Uang sekarang serta Sisa uang naik dengan nominal yang sama.
+
+| Kasus | Yang terjadi |
+|---|---|
+| Belum punya akun atau kartu | Tidak masalah. Pemasukan tidak butuh akun, dan form langsung terbuka di jenis **Pemasukan**. |
+| Pemasukan **Pending** (gaji yang belum masuk) | Saldo wallet belum berubah sampai kamu isi tanggalnya |
+| Pemasukan yang cocok dengan budget | Menambah nominal budget di periode itu, bukan mengurangi pemakaiannya. Lihat [Budget](/sisaldo-app/panduan/anggaran/budget/). |
+| Pemasukan yang dicatat sebelum v1.3.0 | Tetap di akun cash tempat dulu dicatat. Kalau di-edit, **Masuk ke** menawarkan **Tidak ada, catat saja** di samping daftar wallet. |
+
+## Memindahkan uang antar wallet
+
+<Steps>
+
+1. Buka **Pengaturan › Wallet** dan tap **Transfer**. Form **Transaksi baru** terbuka dengan jenis **Transfer**. Bisa juga dari tombol **+**, lalu **Jenis › Transfer**.
+
+2. Ketik **Nominal**.
+
+3. Pilih wallet asal di **Dari** <span class="pin">1</span>. Saldonya sekarang tampil di bawahnya <span class="pin">2</span>.
+
+4. Pilih wallet tujuan di **Ke** <span class="pin">3</span>.
+
+5. Isi **Keterangan**, pilih **Tanggal**, lalu tap **Simpan**.
+
+</Steps>
+
+<Shot name="tx-transfer" alt="Form Transfer: nominal Rp 45.000, Dari Rekening bank dengan Saldo Rekening bank Rp 11.500.000 di bawahnya, Ke Dompet digital, keterangan Isi saldo e-wallet, tanggal Hari ini" />
+
+Di tab **Transaksi**, transfer tampil dengan nama kedua wallet, misalnya `Rekening bank ke Dompet digital`.
+
+| Aturan transfer | Kenapa |
+|---|---|
+| Cuma rupiah | Wallet selalu dalam rupiah |
+| **Dari** dan **Ke** harus wallet yang beda | Memindahkan uang ke wallet yang sama tidak mengubah apa pun |
+| Tidak dihitung di total **Keluar** dan **Masuk** tab Transaksi, di budget, atau di **Pengeluaran per kategori** | Uangnya cuma pindah tempat, bukan dibelanjakan atau diterima |
+| Transfer **Pending** tidak mengubah wallet mana pun | Sampai kamu isi tanggalnya |
+
+## Mana yang dipakai
+
+| Kejadian | Catat sebagai |
+|---|---|
+| Gaji atau uang masuk ke rekening | **Pemasukan** |
+| Isi saldo e-wallet dari rekening | **Transfer** |
+| Tarik tunai di ATM, dan cash di dompet kamu catat sebagai wallet | **Transfer** |
+| Bayar tagihan kartu kredit dari rekening | **Bayar kartu**. Lihat [Bayar tagihan kartu](/sisaldo-app/panduan/kartu/bayar-kartu/). |
+| Teman membayar balik uang yang kamu talangin | Tandai transaksinya **Sudah dibayar**. Lihat [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/). |
+| Refund dari toko atau cashback dari kartu | **Refund** atau **Cashback / bonus** |
+
+<Aside type="caution">
+Jangan catat isi saldo e-wallet sebagai **Pengeluaran**. Uangnya belum dibelanjakan, jadi Sisa uang akan turun padahal uang kamu masih ada.
+</Aside>

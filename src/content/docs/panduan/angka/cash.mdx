@@ -1,0 +1,66 @@
+---
+title: Akun cash dan debit
+description: Kapan transaksi di akun cash atau debit mengubah uang kamu dan kapan cuma dicatat, dan cara mengaturnya lewat Ambil dari.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Akun **Cash atau debit** adalah akun untuk mencatat belanja yang tidak lewat kartu kredit: uang tunai, kartu debit, atau e-wallet. Akun ini tidak punya limit dan tidak punya tagihan. Apakah transaksinya mengubah uang kamu ditentukan oleh satu pengaturan: **Ambil dari**.
+
+<Shot name="accounts" alt="Halaman Akun: Aurora Visa, Nimbus Mastercard, Harbour Platinum, dan Cash dengan jenis Cash atau debit dan Tanpa limit" marks={[null, 1, null, null]} />
+
+Di contoh, akun **Cash** <span class="pin">1</span> tertulis **Tanpa limit**. Akun dan wallet adalah dua hal yang beda: akun adalah cara kamu membayar, wallet adalah tempat uang kamu ada. Lihat [Wallet dan uang sekarang](/sisaldo-app/panduan/uang/wallet/).
+
+## Dua cara kerja
+
+| Transaksi di akun ini | **Ambil dari** wallet X | **Tidak ada, catat saja** |
+|---|---|---|
+| **Pengeluaran** | X turun, Sisa uang turun | cuma dicatat, tidak ada angka yang berubah |
+| **Talangin** | X turun, Piutang naik, Sisa uang sama | tampil di Piutang, tapi tidak dihitung di Sisa uang |
+| **Refund** atau **Cashback / bonus** | X naik, Sisa uang naik | cuma dicatat |
+| Transaksi **Pending** | X belum berubah sampai diberi tanggal | cuma dicatat |
+| Tagihan kartu dan sisa limit | tidak ada | tidak ada |
+
+## Kenapa ada "catat saja"
+
+Banyak orang mengisi uang sekarang dengan melihat langsung isi dompet atau aplikasi bank. Waktu kamu mengetik angka itu, uang cash yang sudah terpakai sudah tidak ada di sana. Kalau transaksi cash ikut mengurangi saldo lagi, rupiah yang sama terpotong dua kali.
+
+Dengan **Tidak ada, catat saja**, transaksi cash dicatat supaya kamu bisa melihat ke mana uangnya pergi (di tab **Transaksi**, budget, dan kategori), tanpa menyentuh saldo. Di contoh, akun Cash memakai cara ini: Parkir dan bensin Rp 85.000 atau Sarapan pasar Rp 25.000 tidak mengubah Uang sekarang, dan talangin Bagas Rp 150.000 tampil di Piutang tanpa dihitung di Sisa uang.
+
+## Mana yang dipilih
+
+| Kamu memakai akun ini untuk | Pilih di **Ambil dari** |
+|---|---|
+| Cash di dompet, dan saldonya kamu update sendiri dengan menghitung isi dompet | **Tidak ada, catat saja** |
+| Kartu debit dari rekening yang kamu catat sebagai wallet | wallet rekening itu, misalnya **Rekening bank** |
+| Bayar pakai e-wallet yang kamu catat sebagai wallet | wallet e-wallet itu, misalnya **Dompet digital** |
+| Cash di dompet yang kamu catat sebagai wallet sendiri | wallet dompet itu |
+
+Kalau kamu memilih sebuah wallet, saldonya ikut turun setiap kali belanja, jadi kamu tidak perlu sering mengupdate saldo.
+
+## Mengatur Ambil dari
+
+<Steps>
+
+1. Buka **Pengaturan › Akun**, lalu tap akun cash atau debit-nya.
+
+2. Di **Ambil dari**, pilih wallet-nya, atau **Tidak ada, catat saja**. Kolom ini cuma muncul kalau sudah ada wallet.
+
+3. Tap **Simpan**.
+
+</Steps>
+
+Cara cepat: waktu membuat wallet baru, nyalakan **Saya juga bayar langsung dari sini**. Sisaldo membuat akun **Cash atau debit** yang langsung **Ambil dari** wallet itu.
+
+Di form transaksi, akun yang mengambil dari wallet menulis `Ambil dari Rekening bank` (dengan nama wallet-nya) di bawah pilihan akun, jadi kamu tahu wallet mana yang akan berubah.
+
+<Aside type="caution" title="Transaksi lama tidak ikut berubah">
+Wallet yang dipakai disimpan di setiap transaksi saat transaksi itu disimpan. Mengganti **Ambil dari** nanti cuma berlaku untuk transaksi baru. Transaksi cash dari sebelum v1.3.0 tetap cuma dicatat, jadi angka lama kamu tidak bergeser setelah update. Kalau akun sebuah transaksi di-edit, wallet-nya ikut akun yang baru.
+</Aside>
+
+## Di tab Kartu
+
+Akun cash atau debit juga tampil di tab **Kartu**, dengan tulisan `Tanpa limit, tanpa tagihan.` dan kolom **Catatan**. Catatan itu tempat menulis bebas, misalnya berapa cash yang kamu pegang sekarang. Catatan tidak mengubah angka apa pun.
