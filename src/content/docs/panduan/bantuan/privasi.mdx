@@ -16,7 +16,8 @@ Sisaldo tidak punya server dan tidak punya akun. Semua yang kamu catat ada di HP
 |---|---|---|
 | Transaksi, wallet, akun, limit, bonus, budget, kategori, orang | Satu database di penyimpanan pribadi aplikasi di HP ini | Ya |
 | Daftar aplikasi dan pengirim yang boleh menyarankan, dan **Baru terlihat** | HP ini saja. Yang diingat cuma nama aplikasi atau ID pengirim. | Tidak |
-| Isi notifikasi dan SMS | Tidak disimpan sama sekali. Pesan dicocokkan di HP, lalu dilupakan. Yang tersimpan cuma transaksi yang kamu pilih untuk disimpan. | - |
+| Isi notifikasi dan SMS | Tidak disimpan. Pesan dicocokkan di HP, lalu dilupakan. | - |
+| Nominal dari saran yang baru muncul | HP ini saja, supaya satu pembelian tidak disarankan dua kali | Tidak |
 | Kurs yang sudah diambil | HP ini saja. Ini salinan file kurs publik, bukan data kamu. | Tidak |
 | Tema dan bahasa | HP ini saja | Tidak |
 | Apakah Pro sudah dibeli | HP ini saja. Ini jawaban terakhir dari Google Play, supaya Pro tetap aktif saat offline. | Tidak |
@@ -42,7 +43,7 @@ Sisaldo menghubungi internet cuma untuk hal-hal ini. Kalau HP offline, semuanya 
 
 Sync Google Drive cuma meminta satu izin dari Google: akses ke folder tersembunyi khusus aplikasi ini. Sisaldo tidak bisa melihat, membuka, atau mengubah file lain di Drive kamu, dan aplikasi lain tidak bisa melihat folder itu. Lihat [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/).
 
-Satu hal lagi diurus Android sendiri, bukan Sisaldo. Kalau backup perangkat menyala di pengaturan HP kamu, Android bisa menyimpan file pengaturan kecil Sisaldo di akun Google kamu. Isinya yang tampil di widget (Sisa uang dan transaksi terakhir) serta daftar aplikasi dan pengirim yang boleh menyarankan. Database catatan kamu dan token Google Drive tidak ikut. Pembuat Sisaldo tidak bisa melihatnya, dan kamu bisa mematikannya di pengaturan backup Android.
+Satu hal lagi diurus Android sendiri, bukan Sisaldo. Kalau backup perangkat menyala di pengaturan HP kamu, Android bisa menyimpan file pengaturan kecil Sisaldo di akun Google kamu. Isinya yang tampil di widget (Sisa uang dan transaksi terakhir) serta pengaturan saran: nama aplikasi dan pengirimnya, nama akun yang kamu pilih untuk mereka, dan nominal dari saran yang baru muncul. Database catatan kamu dan token Google Drive tidak ikut. Pembuat Sisaldo tidak bisa melihatnya, dan kamu bisa mematikannya di pengaturan backup Android.
 
 Kalau kamu beli Pro, Google Play mencatat pembeliannya di akun Google kamu, dan pembuat Sisaldo melihat pesanannya di Google Play seperti penjual aplikasi lain. Catatan keuangan kamu tidak ikut di sana.
 
@@ -62,7 +63,7 @@ Semua izin di bawah opsional dan mati sampai kamu memberikannya. Semuanya bisa d
 
 | Di mana | Caranya |
 |---|---|
-| HP ini | Uninstall Sisaldo, atau **Pengaturan** › **Sistem** › **Hapus semua data**. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/#hapus-semua-data). |
+| HP ini | Uninstall Sisaldo: semuanya ikut terhapus. **Pengaturan** › **Sistem** › **Hapus semua data** mengosongkan Sisaldo tanpa uninstall, tapi log perubahannya masih menyimpan catatan lama sampai di-uninstall. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/#hapus-semua-data). |
 | Google Drive | Buka halaman izin akun Google kamu (myaccount.google.com/permissions), lalu hapus akses Sisaldo. Folder tersembunyinya ikut terhapus. |
 | File backup | File yang kamu export ada di tempat kamu menyimpannya. Hapus sendiri dari sana. |
 

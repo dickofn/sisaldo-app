@@ -93,7 +93,9 @@ li + li { margin-top: 0.35em; }
   </p>
   <p>
     The sign-in happens between your device and Google directly. The resulting tokens
-    are kept in the device's secure store and are never sent to the developer. You can
+    are kept in the device's secure store and are never sent to the developer. The app also
+    asks Google for the name and email address of the connected account, only to show you
+    which account is connected. You can
     disconnect at any time from the app's Settings, which deletes the tokens on the
     device, and you can remove the app's Drive access and its hidden folder from your
     Google account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
@@ -104,9 +106,11 @@ li + li { margin-top: 0.35em; }
     Suggestions are part of Sisaldo Pro. On request, the app can read notifications and
     incoming SMS on the device in order to suggest a transaction when a bank or wallet
     reports a purchase. The matching runs entirely on the device. The message text is not
-    stored, not synced and not sent anywhere. What is kept is the name of the app or the
-    sender ID that sent something looking like an amount, so you can choose which ones may
-    suggest, and the transaction you choose to save, in the local database above. Both
+    stored, not synced and not sent anywhere. What is kept, on the device only, is the name
+    of the app or the sender ID that sent something looking like an amount, the account you
+    chose for it, which apps' notifications Android hides, and the amount of a recent
+    suggestion, so one purchase is not offered twice. A transaction is recorded only when
+    you save it, in the local database above. Both
     features are off until you grant them in Android's own settings, and you can revoke
     them there. The app cannot read messages that were already in your inbox.
   </p>
@@ -131,8 +135,9 @@ li + li { margin-top: 0.35em; }
     If device backup is switched on in your phone's settings, Android itself can include
     the app's small preference files in the backup it keeps in your own Google account.
     Those files hold what the home-screen widget shows (the Left over figure and the most
-    recent transactions) and the lists of apps and senders allowed to suggest. The database
-    with your records and the Google Drive tokens are not part of it. The developer cannot
+    recent transactions) and the suggestion settings described above: app and sender names,
+    the names of the accounts chosen for them, and the amount of a recent suggestion. The
+    database with your records and the Google Drive tokens are not part of it. The developer cannot
     see this backup, and you can turn it off in Android's backup settings.
   </p>
 
@@ -172,10 +177,16 @@ li + li { margin-top: 0.35em; }
 
   <h2 id="delete">Deleting your data</h2>
   <p>
-    On the device: uninstall the app, or use Settings inside the app to clear its
-    data. In Google Drive: remove Sisaldo at the account permissions page linked above,
-    which also deletes the hidden folder.
-    Either way every record is deleted: accounts, transactions, budgets and settings. Nothing is kept and there is no retention period, because the developer never holds a copy.
+    On the device: uninstall the app. That deletes every record it stored: accounts,
+    transactions, budgets and settings. In Google Drive: remove Sisaldo at the account
+    permissions page linked above, which also deletes the hidden folder. There is no
+    retention period, because the developer never holds a copy.
+  </p>
+  <p>
+    "Clear all data" in the app's Settings empties the app without uninstalling it. Every
+    record is marked as deleted, on this device and on any other device that syncs with the
+    same Google Drive. The change log on the device, and in your Drive if you use sync,
+    still holds the earlier entries until you uninstall the app or remove its Drive access.
   </p>
   <p>
     A purchase of Sisaldo Pro stays in the order history of your Google account, which

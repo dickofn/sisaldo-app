@@ -92,7 +92,7 @@ const T = {
       ["Backup ke satu file, dan sync lewat Google Drive kamu sendiri", true],
     ] as [string, boolean][],
     proTitle: "Gratis, atau sekali bayar",
-    proIntro: "Semua hitungan ada di versi gratis. Pro menghapus batas jumlahnya, dan menambah saran otomatis, backup, dan sync. Bukan langganan.",
+    proIntro: "Semua hitungan ada di versi gratis. Pro menghapus batas jumlahnya, dan menambah saran transaksi, backup, dan sync. Bukan langganan.",
     proHead: ["", "Gratis", "Sisaldo Pro"],
     proRows: [
       ["Harga", "Rp\u00a00", `${PRO_PRICE}, sekali bayar`],
@@ -432,7 +432,7 @@ const [lead, second, third, fourth, fifth, last] = T.features;
 
       <section class="install night" id="pasang">
         <h2>{T.installTitle}</h2>
-        <p class="intro">{PLAY.store ? null : JOIN[lang].why}</p>
+        {!PLAY.store && <p class="intro">{JOIN[lang].why}</p>}
         <GetApp lang={lang} />
       </section>
 

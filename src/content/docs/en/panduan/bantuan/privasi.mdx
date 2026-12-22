@@ -16,7 +16,8 @@ Sisaldo has no server and no account. Everything you record is on your own phone
 |---|---|---|
 | Transactions, wallets, accounts, limits, bonuses, budgets, categories, people | One database in the app's private storage on this phone | Yes |
 | The apps and senders that may suggest, and **Seen recently** | This phone only. Only the app's name or the sender ID is remembered. | No |
-| The text of notifications and SMS | Not stored at all. A message is matched on the phone, then forgotten. Only the transaction you choose to save is kept. | - |
+| The text of notifications and SMS | Not stored. A message is matched on the phone, then forgotten. | - |
+| The amount of a recent suggestion | This phone only, so one purchase is not suggested twice | No |
 | Fetched exchange rates | This phone only. A copy of a public rate file, not your data. | No |
 | Theme and language | This phone only | No |
 | Whether Pro has been bought | This phone only. It is Google Play's last answer, kept so Pro stays on while offline. | No |
@@ -42,7 +43,7 @@ Sisaldo goes online only for these. When the phone is offline, each one simply f
 
 Google Drive sync asks Google for one permission only: access to a hidden folder for this app alone. Sisaldo cannot see, open or change any other file in your Drive, and no other app can see that folder. See [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/).
 
-One more thing is handled by Android itself, not by Sisaldo. If device backup is on in your phone's settings, Android may keep Sisaldo's small settings files in your Google account. They hold what the widget shows (Left over and recent transactions) and the lists of apps and senders that may suggest. The database with your records and the Google Drive token are not included. Sisaldo's developer cannot see them, and you can turn this off in Android's backup settings.
+One more thing is handled by Android itself, not by Sisaldo. If device backup is on in your phone's settings, Android may keep Sisaldo's small settings files in your Google account. They hold what the widget shows (Left over and recent transactions) and the settings for suggestions: the names of the apps and senders, the names of the accounts you chose for them, and the amount of a recent suggestion. The database with your records and the Google Drive token are not included. Sisaldo's developer cannot see them, and you can turn this off in Android's backup settings.
 
 If you buy Pro, Google Play records the purchase in your Google account, and Sisaldo's developer sees the order in Google Play the way any app's seller does. Your financial records are not part of it.
 
@@ -62,7 +63,7 @@ Every permission below is optional and off until you grant it. Each can be revok
 
 | Where | How |
 |---|---|
-| This phone | Uninstall Sisaldo, or use **Settings** › **System** › **Clear all data**. See [Backup and import](/sisaldo-app/en/panduan/data/backup/#clear-all-data). |
+| This phone | Uninstall Sisaldo: everything goes with it. **Settings** › **System** › **Clear all data** empties Sisaldo without uninstalling, but its change log still holds the old records until you uninstall. See [Backup and import](/sisaldo-app/en/panduan/data/backup/#clear-all-data). |
 | Google Drive | Open your Google account's permissions page (myaccount.google.com/permissions) and remove Sisaldo's access. Its hidden folder is deleted with it. |
 | Backup files | A file you exported is wherever you saved it. Delete it there yourself. |
 

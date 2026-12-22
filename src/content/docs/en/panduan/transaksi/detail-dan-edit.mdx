@@ -71,19 +71,19 @@ Changing the account of a cash or debit transaction changes its wallet too, to w
 
    Choices that fall on the same day appear once.
 
-3. The copy is saved at once, and the sheet names its date, such as **Duplicated, dated today.**
+3. The copy is saved at once, then opens in the full form so you can change it.
 
 </Steps>
 
 ## Other actions
 
-Beside **Duplicate** and **Edit all**, more buttons can appear, depending on the state of the transaction. Each one saves a single change at once, and the sheet stays open.
+Beside **Duplicate** and **Edit all**, more buttons can appear, depending on the state of the transaction. Each button in this table saves a single change at once, and the sheet stays open.
 
 | Button | Appears on | What happens |
 |---|---|---|
 | **Set to today** | A pending transaction | Gives it today's date. Sisaldo first explains what changes (for instance that the card's limit left goes down too), then you confirm. |
 | **Expect a refund** | A spend with no refund yet | Makes a pending refund linked to this spend, described "Refund: ..." for the same amount. The sheet then says **A refund is expected for this spend but has not arrived yet.** |
-| **Refund received** | A pending refund linked to a spend | Gives it today's date. The refund now reduces what you owe and raises **Left over**. |
+| **Refund received** | A pending refund linked to a spend | Gives it today's date. On a card, the limit left now rises too; the bill and **Left over** already changed when the refund was expected. On an account that takes from a wallet, the wallet's balance rises only now. |
 | **Paid back** | A **Paid for someone** not yet repaid | Marks it as paid back, so it leaves **Owed to you**. |
 | **Paid back, add to my money** | A **Paid for someone** on a card, or on an account that takes from a wallet | Like **Paid back**, and adds the money to a wallet's balance too. With several wallets, Sisaldo asks **Which wallet did it go into?** |
 | **Convert to installments** | A dated spend on a credit card | Opens the installments sheet. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/). |

@@ -1,17 +1,13 @@
 ---
 // Marks what is Pro in the guide, in the page's language.
 //
-//   <Pro />                 a small "Pro" tag, for a heading or a table row
 //   <Pro feature />         a line at the top of a page whose feature is Pro only
 //   <Pro limit="wallet" />  a line that says how many the free version holds
 import { FREE_LIMIT, PRO_PRICE } from "../data/release";
 
-type Kind = "card" | "cash" | "accounts" | "wallet" | "rule" | "budget" | "category";
-interface Props {
-  feature?: boolean;
-  limit?: Kind;
-}
-const { feature = false, limit } = Astro.props;
+type Kind = "accounts" | "wallet" | "rule" | "budget" | "category";
+type Props = { feature: true; limit?: never } | { feature?: never; limit: Kind };
+const { feature, limit } = Astro.props;
 const lang = Astro.locals.starlightRoute?.lang === "en" ? "en" : "id";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const page = `${base}${lang === "en" ? "en/" : ""}panduan/mulai/gratis-dan-pro/`;
@@ -19,8 +15,6 @@ const n = FREE_LIMIT;
 
 const THINGS: Record<"id" | "en", Record<Kind, string>> = {
   id: {
-    card: `${n} kartu kredit`,
-    cash: `${n} akun cash atau debit`,
     accounts: `${n} kartu kredit dan ${n} akun cash atau debit`,
     wallet: `${n} wallet`,
     rule: `${n} bonus kartu`,
@@ -28,8 +22,6 @@ const THINGS: Record<"id" | "en", Record<Kind, string>> = {
     category: `${n} kategori`,
   },
   en: {
-    card: `${n} credit cards`,
-    cash: `${n} cash or debit accounts`,
     accounts: `${n} credit cards and ${n} cash or debit accounts`,
     wallet: `${n} wallets`,
     rule: `${n} card bonuses`,
@@ -37,34 +29,23 @@ const THINGS: Record<"id" | "en", Record<Kind, string>> = {
     category: `${n} categories`,
   },
 };
-const price = PRO_PRICE;
 ---
 
-{
-  feature || limit ? (
-    <p class="pro-line not-content">
-      <span class="pro-tag">Pro</span>
-      <span>
-        {lang === "id" ? (
-          feature ? (
-            <>Fitur ini ada di Sisaldo Pro: {price}, sekali bayar.</>
-          ) : (
-            <>Versi gratis muat {THINGS.id[limit!]}. Di Pro tanpa batas.</>
-          )
-        ) : feature ? (
-          <>This feature comes with Sisaldo Pro: {price}, one payment.</>
-        ) : (
-          <>The free version holds {THINGS.en[limit!]}. Pro has no limit.</>
-        )}{" "}
-        <a href={page}>{lang === "id" ? "Lihat Gratis dan Pro" : "See Free and Pro"}</a>
-      </span>
-    </p>
-  ) : (
-    <a class="pro-tag not-content" href={page} aria-label={lang === "id" ? "Ada di Sisaldo Pro" : "Comes with Sisaldo Pro"}>
-      Pro
-    </a>
-  )
-}
+<p class="pro-line not-content">
+  <span class="pro-tag">Pro</span>
+  <span>
+    {
+      lang === "id"
+        ? feature
+          ? `Fitur ini ada di Sisaldo Pro: ${PRO_PRICE}, sekali bayar.`
+          : `Versi gratis muat ${THINGS.id[limit!]}. Di Pro tanpa batas.`
+        : feature
+          ? `This feature comes with Sisaldo Pro: ${PRO_PRICE}, one payment.`
+          : `The free version holds ${THINGS.en[limit!]}. Pro has no limit.`
+    }
+    <a href={page}>{lang === "id" ? "Lihat Gratis dan Pro" : "See Free and Pro"}</a>
+  </span>
+</p>
 
 <style>
   .pro-tag {
@@ -76,11 +57,6 @@ const price = PRO_PRICE;
     font-size: 0.8rem;
     font-weight: 800;
     line-height: 1.5;
-    text-decoration: none;
-    vertical-align: 0.12em;
-  }
-  a.pro-tag:hover {
-    background: var(--action-hover);
   }
   .pro-line {
     display: flex;
