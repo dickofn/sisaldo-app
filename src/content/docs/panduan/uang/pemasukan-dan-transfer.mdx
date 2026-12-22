@@ -17,7 +17,7 @@ import Shot from "../../../../components/Shot.astro";
 
 ## Memilih jenis transaksi
 
-Jenis dipilih di tombol **Jenis** di kiri atas form **Transaksi baru**. Tap tombolnya untuk membuka daftar semua jenis, masing-masing dengan satu kalimat penjelasan.
+Jenis dipilih dari judul form di kiri atas, yang awalnya tertulis **Pengeluaran**. Tap judulnya untuk membuka daftar semua jenis, masing-masing dengan satu kalimat penjelasan.
 
 <Shot name="tx-kinds" alt="Daftar jenis transaksi: Pengeluaran, Talangin, Bayar kartu, Pemasukan, Transfer, Refund, dan Cashback / bonus, masing-masing dengan satu kalimat penjelasan" marks={false} />
 
@@ -27,7 +27,7 @@ Jenis dipilih di tombol **Jenis** di kiri atas form **Transaksi baru**. Tap tomb
 
 <Steps>
 
-1. Tap tombol kuning **+**, lalu tap **Jenis** dan pilih **Pemasukan**.
+1. Tap tombol **+**, lalu tap **Pengeluaran** di kiri atas dan pilih **Pemasukan**.
 
 2. Ketik **Nominal**.
 
@@ -43,16 +43,16 @@ Saldo wallet itu naik, dan Uang sekarang serta Sisa uang naik dengan nominal yan
 
 | Kasus | Yang terjadi |
 |---|---|
-| Belum punya akun atau kartu | Tidak masalah. Pemasukan tidak butuh akun, dan form langsung terbuka di jenis **Pemasukan**. |
+| Belum punya akun atau kartu | Tidak masalah. Pemasukan tidak butuh akun. |
 | Pemasukan **Pending** (gaji yang belum masuk) | Saldo wallet belum berubah sampai kamu isi tanggalnya |
 | Pemasukan yang cocok dengan budget | Menambah nominal budget di periode itu, bukan mengurangi pemakaiannya. Lihat [Budget](/sisaldo-app/panduan/anggaran/budget/). |
-| Pemasukan yang dicatat sebelum v1.3.0 | Tetap di akun cash tempat dulu dicatat. Kalau di-edit, **Masuk ke** menawarkan **Tidak ada, catat saja** di samping daftar wallet. |
+| Pemasukan yang dicatat sebelum ada wallet (sebelum v1.2.0) | Tetap di akun cash tempat dulu dicatat. Kalau di-edit, **Masuk ke** menawarkan **Tidak ada, catat saja** di samping daftar wallet. |
 
 ## Memindahkan uang antar wallet
 
 <Steps>
 
-1. Buka **Pengaturan › Wallet** dan tap **Transfer**. Form **Transaksi baru** terbuka dengan jenis **Transfer**. Bisa juga dari tombol **+**, lalu **Jenis › Transfer**.
+1. Buka **Pengaturan › Wallet** dan tap **Transfer**. Form terbuka dengan jenis **Transfer**. Bisa juga dari tombol **+**, lalu pilih **Transfer** dari judulnya.
 
 2. Ketik **Nominal**.
 
@@ -64,7 +64,7 @@ Saldo wallet itu naik, dan Uang sekarang serta Sisa uang naik dengan nominal yan
 
 </Steps>
 
-<Shot name="tx-transfer" alt="Form Transfer: nominal Rp 45.000, Dari Rekening bank dengan Saldo Rekening bank Rp 11.500.000 di bawahnya, Ke Dompet digital, keterangan Isi saldo e-wallet, tanggal Hari ini" />
+<Shot name="tx-transfer" alt="Form Transfer: nominal Rp 200.000, Dari Rekening bank dengan Saldo Rekening bank Rp 11.500.000 di bawahnya, Ke Dompet digital, keterangan Top up e-wallet, tanggal Hari ini" />
 
 Di tab **Transaksi**, transfer tampil dengan nama kedua wallet, misalnya `Rekening bank ke Dompet digital`.
 
@@ -72,7 +72,7 @@ Di tab **Transaksi**, transfer tampil dengan nama kedua wallet, misalnya `Rekeni
 |---|---|
 | Cuma rupiah | Wallet selalu dalam rupiah |
 | **Dari** dan **Ke** harus wallet yang beda | Memindahkan uang ke wallet yang sama tidak mengubah apa pun |
-| Tidak dihitung di total **Keluar** dan **Masuk** tab Transaksi, di budget, atau di **Pengeluaran per kategori** | Uangnya cuma pindah tempat, bukan dibelanjakan atau diterima |
+| Tidak dihitung di total **Keluar** dan **Masuk** tab Transaksi, di budget, atau di **Pengeluaran bulan ini** | Uangnya cuma pindah tempat, bukan dibelanjakan atau diterima |
 | Transfer **Pending** tidak mengubah wallet mana pun | Sampai kamu isi tanggalnya |
 
 ## Mana yang dipakai

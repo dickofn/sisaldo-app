@@ -8,34 +8,45 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-Ketuk satu transaksi di tab **Transaksi**, dan lembar detailnya terbuka dari bawah. Lembar ini menjawab dulu, baru mengedit: paling atas apa isi transaksinya, di tengah apa yang bisa dilakukan, dan di bawah kolom yang paling sering diperbaiki.
+Tap satu transaksi di tab **Transaksi**, dan lembar detailnya terbuka dari bawah. Paling atas isi transaksinya, di tengah apa yang bisa dilakukan, lalu kolom yang paling sering diperbaiki. **Hapus**, **Tutup**, dan **Simpan** selalu kelihatan di bawah.
 
-<Shot name="tx-detail" alt="Lembar detail Refund Toko Amara: + Rp 445.000 berwarna hijau, Aurora Visa, tag Refund, kategori Belanja dapur, Jum 11 Des, baris Refund untuk Toko Amara, tombol Hapus, Duplikat, dan Edit, lalu edit cepat dengan Jenis Refund, Nominal 445.000, Akun, Keterangan, dan Kategori" />
+<Shot name="tx-detail" alt="Lembar detail Refund Toko Amara: + Rp 445.000 berwarna hijau, Aurora Visa, refund, Belanja dapur, Jum 11 Des, baris Refund untuk Toko Amara, tombol Duplikat dan Edit lengkap, lalu edit cepat dengan jenis Refund, nominal 445.000, akun, dan keterangan, dan tombol Hapus, Tutup, Simpan di bawah" />
 
 | Bagian | Artinya |
 |---|---|
-| Nominal <span class="pin">1</span> | Uang keluar ditulis biasa. Uang masuk (refund, cashback, pemasukan, bayar kartu) ditulis **+ Rp** dengan warna hijau. Transaksi pending ditulis abu-abu. |
+| Nominal <span class="pin">1</span> | Uang keluar dan pembayaran kartu ditulis biasa. Uang masuk (refund, cashback, pemasukan) ditulis **+ Rp** dengan warna hijau. |
 | Fakta tambahan <span class="pin">2</span> | Baris yang tidak punya kolom di edit cepat. Di sini **Refund untuk** menyebut pengeluaran yang di-refund, Toko Amara. Baris lain yang bisa muncul: **Buat siapa**, **Refund terkait**, **Mata uang**, **Perkiraan**, dan **Biaya admin**. |
-| **Edit** <span class="pin">3</span> | Membuka form lengkap, sama seperti form **Transaksi baru**, termasuk **Detail lain**. |
-| Edit cepat <span class="pin">4</span> | Kolom yang paling sering diperbaiki, langsung di lembar ini. Dimulai dari tombol **Jenis**. |
+| **Edit lengkap** <span class="pin">3</span> | Membuka form lengkapnya, termasuk **Detail**. |
+| Edit cepat <span class="pin">4</span> | Kolom yang paling sering diperbaiki, langsung di lembar ini. Dimulai dari jenis dan nominalnya. |
+| **Hapus** <span class="pin">5</span> | Menghapus transaksi, setelah kamu konfirmasi. |
 
-Di bawah nominal ada akun, tag jenis (kecuali **Pengeluaran**), kategori, lalu tanggalnya dalam kata, misalnya **Jum 11 Des**, atau tag **Pending** kalau belum ada tanggal.
+Di bawah nominal ada akun, jenis (kecuali **Pengeluaran**), kategori, lalu tanggalnya dalam kata, misalnya **Jum 11 Des**, atau tanda **Pending** kalau belum ada tanggal.
 
 ## Edit cepat
 
-Edit cepat memuat kolom yang sama dengan form, dalam urutan yang sama: **Jenis**, **Nominal**, akun atau wallet, **Keterangan**, **Kategori**, dan **Tanggal**.
+Edit cepat memuat kolom yang sama dengan form, dengan pilihan yang sama: **Jenis dan nominal**, akun atau wallet, **Keterangan**, **Kategori**, dan **Tanggal**.
 
 <Steps>
 
 1. Ubah kolom yang salah, misalnya nominal atau kategorinya.
 
-2. Ketuk **Simpan** di bawah lembar. **Tutup** menutup tanpa menyimpan.
+2. Tap **Simpan** di bawah lembar. Tombolnya baru aktif setelah ada yang berubah. **Tutup** menutup tanpa menyimpan.
 
 </Steps>
 
-Di bawah **Nominal** ada satu kalimat tentang efeknya di kartu, misalnya **Mengurangi tagihan kamu.** untuk refund atau **Menambah tagihan kamu.** untuk pengeluaran. Kalau transaksi mata uang asing sudah punya **Nominal di tagihan**, kolom nominal disembunyikan; ubah angkanya lewat **Edit**.
+Di bawah nominal ada satu kalimat tentang apa yang bergerak:
 
-Kalau kamu menutup lembar (dengan **Tutup**, tombol kembali, atau mengetuk di luar lembar) sementara ada perubahan yang belum disimpan, Sisaldo bertanya **Buang perubahan?** Pilih **Lanjut edit** untuk kembali, atau **Buang**.
+| Kalimat | Artinya |
+|---|---|
+| **Menambah tagihan kamu.** | Pengeluaran atau talangin di kartu |
+| **Mengurangi tagihan kamu.** | Refund, cashback, atau pembayaran di kartu |
+| **Mengurangi saldo Rekening bank.** | Uangnya keluar dari wallet itu |
+| **Menambah saldo Rekening bank.** | Uangnya masuk ke wallet itu |
+| **Cuma dicatat, saldo tidak berubah.** | Akun cash yang tidak mengambil dari wallet |
+
+Kalau transaksi mata uang asing sudah punya **Nominal di tagihan**, kolom nominalnya disembunyikan; ubah angkanya lewat **Edit lengkap**.
+
+Kalau kamu menutup lembar (dengan **Tutup**, tombol kembali, atau men-tap di luar lembar) sementara ada perubahan yang belum disimpan, Sisaldo bertanya **Buang perubahan?** Pilih **Lanjut edit** untuk kembali, atau **Buang**.
 
 <Aside type="note">
 Mengganti akun di transaksi cash atau debit ikut mengganti wallet-nya, mengikuti **Ambil dari** akun yang baru. Kalau akunnya tidak diganti, wallet yang tersimpan tetap, walaupun pengaturan **Ambil dari** di akun itu sudah berubah sejak transaksi dibuat.
@@ -47,7 +58,7 @@ Mengganti akun di transaksi cash atau debit ikut mengganti wallet-nya, mengikuti
 
 <Steps>
 
-1. Ketuk **Duplikat**. Baris tombol berganti jadi pertanyaan **Tanggal salinan**.
+1. Tap **Duplikat**. Baris tombol berganti jadi pertanyaan **Tanggal salinan**.
 
 2. Pilih tanggal salinannya.
 
@@ -58,7 +69,7 @@ Mengganti akun di transaksi cash atau debit ikut mengganti wallet-nya, mengikuti
    | Tanggal yang sama bulan ini | Misalnya tanggal 5 bulan ini untuk langganan yang ditagih tiap tanggal 5. |
    | **Hari ini** | Salinan bertanggal hari ini. |
 
-   Pilihan yang jatuh di hari yang sama hanya muncul sekali.
+   Pilihan yang jatuh di hari yang sama cuma muncul sekali.
 
 3. Salinannya langsung tersimpan, dan lembar menyebut tanggalnya, misalnya **Sudah diduplikat, tanggalnya hari ini.**
 
@@ -66,7 +77,7 @@ Mengganti akun di transaksi cash atau debit ikut mengganti wallet-nya, mengikuti
 
 ## Aksi lain
 
-Di bawah **Hapus**, **Duplikat**, dan **Edit** bisa muncul tombol lain, tergantung keadaan transaksinya. Setiap tombol langsung menyimpan satu perubahan, dan lembar tetap terbuka.
+Di sebelah **Duplikat** dan **Edit lengkap** bisa muncul tombol lain, tergantung keadaan transaksinya. Setiap tombol langsung menyimpan satu perubahan, dan lembar tetap terbuka.
 
 | Tombol | Muncul di | Yang terjadi |
 |---|---|---|
@@ -79,17 +90,19 @@ Di bawah **Hapus**, **Duplikat**, dan **Edit** bisa muncul tombol lain, tergantu
 | **Ditagih hari ini** | Bulan cicilan yang belum ditagih | Memberi bulan itu tanggal hari ini, jadi masuk tagihan. |
 | **Batalkan sisa cicilan** | Transaksi yang bagian dari cicilan, selama masih ada bulan yang belum ditagih | Menghapus bulan yang belum ditagih. Bulan yang sudah ditagih tetap ada. |
 
+Di versi gratis, kalau akunnya [Terkunci](/sisaldo-app/panduan/mulai/gratis-dan-pro/#terkunci), **Duplikat**, **Tunggu refund**, dan **Ubah jadi cicilan** bergambar gembok dan membuka lembar Sisaldo Pro, karena ketiganya membuat transaksi baru di akun itu.
+
 Tentang talangin dan dua tombol **Sudah dibayar**, baca [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/). Tentang tanggal dan pending, baca [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
 
 ## Menghapus
 
 <Steps>
 
-1. Ketuk **Hapus** di lembar detail. Di daftar transaksi, kamu juga bisa menggeser baris ke kiri.
+1. Tap **Hapus** di lembar detail. Di daftar transaksi, kamu juga bisa menggeser baris ke kiri.
 
 2. Sisaldo bertanya **Hapus transaksi ini?** dan menyebut transaksinya, misalnya "Toko Amara (Rp 445.000) di Aurora Visa. Tidak bisa dikembalikan."
 
-3. Ketuk **Hapus** lagi untuk menghapus.
+3. Tap **Hapus** lagi untuk menghapus.
 
 </Steps>
 
@@ -110,4 +123,4 @@ Transaksi yang sudah dihapus tidak bisa dikembalikan dari aplikasi. Kalau kamu r
 
 ## Di layar lebar
 
-Di HP lipat yang terbuka mendatar atau di tablet, tab **Transaksi** menampilkan daftar di kiri dan transaksi yang dipilih di kanan. Panel kanan langsung berisi form lengkap dan tombol aksinya, jadi tidak ada lembar yang terbuka dari bawah, dan baris tidak bisa digeser untuk dihapus. Hapus lewat tombol **Hapus** di panel kanan.
+Di HP lipat yang terbuka mendatar atau di tablet, daftarnya memakai seluruh layar sampai kamu tap satu transaksi. Transaksi itu lalu terbuka di kanan, langsung dengan form lengkap dan tombol aksinya, dan barisnya di kiri berlatar hijau limau. Di layar seperti ini baris tidak bisa digeser untuk dihapus; pakai tombol **Hapus** di panel kanan.

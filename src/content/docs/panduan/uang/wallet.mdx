@@ -6,7 +6,10 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../components/Pro.astro";
 import Shot from "../../../../components/Shot.astro";
+
+<Pro limit="wallet" />
 
 Wallet adalah tempat uang kamu sendiri ada: rekening bank, e-wallet, atau cash di dompet. Setiap wallet punya **Saldo**, dan **Uang sekarang** di Beranda adalah total saldo semua wallet. Wallet selalu dalam rupiah. Kartu kredit bukan wallet: kartu dicatat di [Akun](/sisaldo-app/panduan/kartu/kartu-dan-akun/).
 
@@ -66,15 +69,15 @@ Sesekali, cocokkan saldo di Sisaldo dengan aplikasi bank atau e-wallet kamu.
 
 <Steps>
 
-1. Di **Beranda**, tap pensil di baris **Uang sekarang**. Kalau wallet kamu lebih dari satu, daftar wallet terbuka:
+1. Di **Beranda**, tap **Uang sekarang** (yang ada ikon pensilnya). Kalau wallet kamu lebih dari satu, daftar wallet terbuka:
 
    <Shot name="money-sheet" alt="Sheet Uang sekarang berisi dua wallet: Rekening bank Rp 11.500.000 dan Dompet digital Rp 1.250.000" marks={[1, null]} />
 
    Tap wallet yang mau di-update, misalnya **Rekening bank** <span class="pin">1</span>. Kalau wallet kamu cuma satu, sheet-nya langsung terbuka.
 
-2. Ganti angka di **Saldo** dengan saldo yang benar sekarang.
+2. Ketik saldo yang benar sekarang. Angka lama sudah terpilih, jadi angka pertama yang kamu ketik langsung menggantinya.
 
-   <Shot name="money-wallet" alt="Sheet Rekening bank: Saldo 11.500.000, baris Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu, dan catatan bahwa 3 transaksi sejak 1 Des tidak dihitung lagi kalau disimpan" />
+   <Shot name="money-wallet" alt="Sheet Rekening bank: Saldo Rp 11.500.000 yang sedang terpilih, tombol plus minus, baris Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu, catatan bahwa 3 transaksi sejak 1 Des tidak dihitung lagi kalau disimpan, dan tombol angka dengan Simpan" />
 
 3. Baca catatan di bawah kolomnya, lalu tap **Simpan**.
 
@@ -82,9 +85,10 @@ Sesekali, cocokkan saldo di Sisaldo dengan aplikasi bank atau e-wallet kamu.
 
 | Bagian | Artinya |
 |---|---|
-| **Saldo** <span class="pin">1</span> <span class="pin">2</span> | Saldo wallet ini yang kamu isi sekarang |
-| Baris penjelasan <span class="pin">3</span> | `Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu`: dari mana saldo sekarang berasal |
-| Catatan di bawahnya | Muncul kalau ada transaksi sejak saldo terakhir diisi. Kalau disimpan, transaksi itu tidak dihitung lagi untuk wallet ini, dan saldonya jadi angka yang kamu isi. |
+| **Saldo** <span class="pin">1</span> | Saldo wallet ini yang kamu isi sekarang, dengan tombol angka yang sama seperti di [form transaksi](/sisaldo-app/panduan/transaksi/menambah/#tombol-angka) |
+| Baris penjelasan <span class="pin">2</span> | `Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu`: dari mana saldo sekarang berasal |
+| Tombol plus minus <span class="pin">4</span> | Mengubah saldo jadi minus atau plus, untuk rekening yang sedang overdraft |
+| Catatan di bawahnya <span class="pin">3</span> | Muncul kalau ada transaksi sejak saldo terakhir diisi. Kalau disimpan, transaksi itu tidak dihitung lagi untuk wallet ini, dan saldonya jadi angka yang kamu isi. |
 
 <Aside type="tip">
 Mengisi ulang saldo cuma memulai ulang wallet itu. Wallet lain tidak berubah, dan transaksinya tetap ada di tab **Transaksi**. **Simpan** tanpa mengubah angka juga berguna: artinya saldo itu sudah kamu cocokkan dengan bank hari ini.
@@ -116,4 +120,4 @@ Saldonya keluar dari Uang sekarang. Transaksinya tetap ada di tab **Transaksi**,
 
 ## Kalau wallet kamu cuma satu
 
-Dengan satu wallet, Sisaldo terlihat sederhana. Wallet itu bernama **Utama** sampai kamu menggantinya. Kolom **Bayar dari** dan **Masuk ke** tidak ditampilkan karena jawabannya cuma satu, dan jenis **Transfer** tidak ditawarkan. Begitu wallet kedua dibuat, semuanya muncul.
+Dengan satu wallet, tampilan Sisaldo lebih sederhana. Wallet itu bernama **Utama** sampai kamu menggantinya. Kolom **Bayar dari** dan **Masuk ke** tidak ditampilkan karena jawabannya cuma satu, dan jenis **Transfer** tidak ditawarkan. Begitu wallet kedua dibuat, semuanya muncul.

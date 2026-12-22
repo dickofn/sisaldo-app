@@ -3,12 +3,16 @@ title: Backup dan import
 description: Simpan semua data Sisaldo ke satu file, lalu baca lagi di HP yang sama atau HP lain.
 sidebar:
   order: 1
+  badge: Pro
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../components/Pro.astro";
 import Shot from "../../../../components/Shot.astro";
 
-Sisaldo tidak punya server, jadi data kamu cuma ada di HP ini. Kalau HP hilang, rusak, atau aplikasinya di-uninstall tanpa backup, catatannya ikut hilang. Ada dua cara menjaganya: file backup yang kamu pegang sendiri (halaman ini), dan [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) yang berjalan otomatis.
+<Pro feature />
+
+Sisaldo tidak punya server, jadi data kamu cuma ada di HP ini. Kalau HP hilang, rusak, atau aplikasinya di-uninstall tanpa backup, catatannya ikut hilang. Ada dua cara menjaganya: file backup yang kamu pegang sendiri (halaman ini), dan [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) yang berjalan otomatis. Di versi gratis, data kamu cuma ada di HP ini: Export dan Import membuka lembar **Sisaldo Pro**.
 
 Keduanya ada di **Pengaturan** › **Sistem**.
 
@@ -25,7 +29,7 @@ Keduanya ada di **Pengaturan** › **Sistem**.
 
 1. Buka **Pengaturan** › **Sistem**, lalu scroll ke **Backup**.
 
-2. Ketuk **Export backup**. Sisaldo membuat file bernama seperti `sisaldo-2026-12-13.json` (tanggal hari ini).
+2. Tap **Export backup**. Sisaldo membuat file bernama seperti `sisaldo-2026-12-13.json` (tanggal hari ini).
 
 3. Menu bagikan Android terbuka. Pilih tempat menyimpannya: Google Drive, email ke diri sendiri, aplikasi chat, atau folder di HP.
 
@@ -36,22 +40,22 @@ Keduanya ada di **Pengaturan** › **Sistem**.
 File backup berisi setiap perubahan yang pernah kamu catat, jadi jumlah perubahannya bisa lebih banyak dari jumlah transaksi kamu.
 
 <Aside type="caution" title="File backup tidak dikunci">
-File backup berisi semua catatan keuangan kamu dalam bentuk teks biasa, tanpa password. Simpan hanya di tempat yang cuma bisa kamu buka.
+File backup berisi semua catatan keuangan kamu dalam bentuk teks biasa, tanpa password. Simpan cuma di tempat yang cuma bisa kamu buka.
 </Aside>
 
 ## Import backup
 
 <Steps>
 
-1. Buka **Pengaturan** › **Sistem**, lalu ketuk **Import backup**.
+1. Buka **Pengaturan** › **Sistem**, lalu tap **Import backup**.
 
 2. Pilih file backup Sisaldo (file `.json`).
 
 3. Sisaldo membaca file itu dan menampilkan **Import backup ini?** dengan rinciannya, sebelum mengubah apa pun.
 
-   <Shot name="import-confirm" alt="Dialog Import backup ini?: File ini berisi 68 perubahan, 68 di antaranya baru untuk perangkat ini, menyentuh 68 data, dengan tombol BATAL dan IMPORT" />
+   <Shot name="import-confirm" alt="Dialog Import backup ini?: File ini berisi 68 perubahan, 68 di antaranya baru untuk perangkat ini, menyentuh 68 data, dengan tombol Batal dan Import" />
 
-4. Ketuk **Import** <span class="pin">1</span> untuk menggabungkan, atau **Batal** kalau ini bukan file yang kamu maksud.
+4. Tap **Import** <span class="pin">1</span> untuk menggabungkan, atau **Batal** kalau ini bukan file yang kamu maksud.
 
 5. Sisaldo menyebut hasilnya, misalnya **Import selesai. 68 perubahan baru diterapkan.**
 
@@ -60,9 +64,9 @@ File backup berisi semua catatan keuangan kamu dalam bentuk teks biasa, tanpa pa
 | Kalimat di dialog | Artinya |
 |---|---|
 | **File ini berisi 68 perubahan.** | Semua perubahan yang tercatat di file itu. |
-| **68 di antaranya baru untuk perangkat ini** | Yang belum ada di HP ini. Hanya bagian ini yang diterapkan. |
+| **68 di antaranya baru untuk perangkat ini** | Yang belum ada di HP ini. Cuma bagian ini yang diterapkan. |
 | **menyentuh 68 data** | Berapa data (transaksi, akun, budget, dan lainnya) yang ikut berubah. |
-| **... data yang dihapus di perangkat ini setelah file dibuat akan kembali.** | Hanya muncul kalau ada data di file yang sudah kamu hapus di HP ini setelah file itu dibuat. Data itu dikembalikan sebagai bagian dari import. |
+| **... data yang dihapus di perangkat ini setelah file dibuat akan kembali.** | Cuma muncul kalau ada data di file yang sudah kamu hapus di HP ini setelah file itu dibuat. Data itu dikembalikan sebagai bagian dari import. |
 
 ### Import menggabungkan, tidak menimpa
 
@@ -89,17 +93,17 @@ Beberapa hal sengaja disimpan di HP ini saja, karena tidak berarti apa-apa di HP
 
 ## Hapus semua data
 
-Di bagian paling bawah **Pengaturan** › **Sistem**, **Zona bahaya** punya **Hapus semua data**. Ini menghapus semua data di HP ini secara permanen.
+Di bagian paling bawah **Pengaturan** › **Sistem**, **Zona bahaya** punya **Hapus semua data**. Ini menghapus semua data di HP ini secara permanen. Tombol ini ada di versi gratis juga; cuma **Export backup dulu** yang butuh Pro.
 
 <Steps>
 
-1. Ketuk **Hapus semua data**. Sisaldo menyebut semua yang akan dihapus.
+1. Tap **Hapus semua data**. Sisaldo menyebut semua yang akan dihapus.
 
-2. Ketuk **Export backup dulu** kalau ada kemungkinan kamu masih butuh datanya, lalu simpan file-nya di tempat aman.
+2. Tap **Export backup dulu** kalau ada kemungkinan kamu masih butuh datanya, lalu simpan file-nya di tempat aman.
 
 3. Ketik `HAPUS SEMUA DATA` di kolom konfirmasi.
 
-4. Ketuk **Hapus semuanya**.
+4. Tap **Hapus semuanya**.
 
 </Steps>
 

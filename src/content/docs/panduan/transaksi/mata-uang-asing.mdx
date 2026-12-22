@@ -19,30 +19,30 @@ Jadi ada dua angka rupiah untuk satu transaksi:
 
 ## Mencatat transaksi mata uang asing
 
-Pilihan mata uang ada di sebelah kanan **Nominal** <span class="pin">1</span>, bertuliskan **IDR** selama transaksinya rupiah.
+Pilihan mata uang ada di sebelah kanan nominal <span class="pin">1</span>, bertuliskan **IDR** selama transaksinya rupiah.
 
-<Shot name="tx-new" alt="Form Transaksi baru dengan Nominal Rp 0 dan pilihan mata uang IDR di sebelah kanannya" marks={[null, 1]} />
+<Shot name="tx-foreign" alt="Form Pengeluaran dalam dolar: USD 10,99, Kurs (rupiah) 18.405,1 dengan keterangan Kurs tengah, 13 Des, Perkiraan Rp 202.272,05, akun Aurora Visa, dan keterangan Langganan aplikasi" />
 
 <Steps>
 
-1. Di form **Transaksi baru**, ketuk **IDR** di sebelah **Nominal**, lalu pilih mata uangnya. Pilihannya: IDR, VND, USD, SGD, MYR, THB, PHP, JPY, KRW, CNY, HKD, AUD, EUR, dan GBP, masing-masing dengan namanya, misalnya **Dolar AS**.
+1. Di form transaksi, tap **IDR** di sebelah nominal, lalu pilih mata uangnya. Pilihannya: IDR, VND, USD, SGD, MYR, THB, PHP, JPY, KRW, CNY, HKD, AUD, EUR, dan GBP, masing-masing dengan namanya, misalnya **Dolar AS**.
 
 2. Ketik nominal dalam mata uang itu. Tulisan **Rp** di depan nominal berganti jadi kode mata uangnya. Pakai tombol **,** untuk desimal: USD 10,99 diketik **1**, **0**, **,**, **9**, **9**.
 
-3. Cek **Kurs (rupiah)** yang muncul di bawah nominal. Kalau Sisaldo punya data kurs untuk mata uang itu, kolom ini sudah terisi, dengan keterangan di bawahnya, misalnya **Kurs tengah, 12 Des. Kurs yang dipakai kartu bisa beda.** Ganti angkanya kalau kamu tahu kurs yang lebih tepat.
+3. Cek **Kurs (rupiah)** <span class="pin">2</span> yang muncul di bawah nominal. Kalau Sisaldo punya data kurs untuk mata uang itu, kolom ini sudah terisi, dengan keterangan di bawahnya, misalnya **Kurs tengah, 13 Des. Kurs yang dipakai kartu bisa beda.** Ganti angkanya kalau kamu tahu kurs yang lebih tepat.
 
-4. Baca **Perkiraan:** di bawahnya, misalnya **Perkiraan: Rp 162.500** untuk USD 10 dengan kurs 16.250. Itu nominal yang akan dipakai di **Sisa uang**, sisa limit, dan tagihan kartu.
+4. Baca **Perkiraan:** <span class="pin">3</span> di bawahnya. Di contoh, USD 10,99 dengan kurs 18.405,1 jadi **Rp 202.272,05**. Itu nominal yang akan dipakai di **Sisa uang**, sisa limit, dan tagihan kartu.
 
-5. Isi akun, keterangan, dan tanggal seperti biasa, lalu ketuk **Simpan**.
+5. Isi akun, keterangan, dan tanggal seperti biasa, lalu tap **Simpan**.
 
 </Steps>
 
 | Di bawah nominal | Artinya |
 |---|---|
-| **Kurs (rupiah)** | Berapa rupiah untuk 1 unit mata uang itu. Titik memisahkan ribuan dan koma untuk desimal, sama seperti nominal: `16.250,5`. |
-| **Kurs tengah, 12 Des.** | Kurs diisi otomatis dari data kurs tengah yang terbit tanggal itu. Kalau datanya sudah dua hari atau lebih, umurnya ikut ditulis, misalnya **10 Des (3 hari lalu)**. |
+| **Kurs (rupiah)** | Berapa rupiah untuk 1 unit mata uang itu. Titik memisahkan ribuan dan koma untuk desimal, sama seperti nominal: `18.405,1`. |
+| **Kurs tengah, 13 Des.** | Kurs diisi otomatis dari data kurs tengah yang terbit tanggal itu. Kalau datanya sudah dua hari atau lebih, umurnya ikut ditulis, misalnya **10 Des (3 hari lalu)**. |
 | **Nilai 1 USD dalam rupiah.** | Sisaldo belum punya kurs untuk mata uang ini, jadi kamu yang mengisi. |
-| **Cek kurs terbaru** | Muncul kalau kurs yang tersimpan bukan dari hari ini. Ketuk untuk mengambil yang lebih baru. |
+| **Cek kurs terbaru** | Muncul kalau kurs yang tersimpan bukan dari hari ini. Tap untuk mengambil yang lebih baru. |
 | **Perkiraan: Rp ...** | Nominal dikali kurs, dalam rupiah. Selama nominal atau kurs masih kosong, tulisannya **Isi nominal dan kurs untuk lihat perkiraan dalam rupiah.** |
 
 Kurs yang dipakai bank hampir selalu sedikit beda dari kurs tengah, karena bank menambah selisih dan biayanya sendiri. Karena itu angkanya disebut perkiraan.
@@ -53,15 +53,15 @@ Begitu bank menagih, isi angka rupiah yang sebenarnya.
 
 <Steps>
 
-1. Buka transaksinya di tab **Transaksi**, lalu ketuk **Edit**.
+1. Buka transaksinya di tab **Transaksi**, lalu tap **Edit lengkap**.
 
-2. Buka **Detail lain**, lalu isi **Nominal di tagihan** dengan angka rupiah dari tagihan atau aplikasi bank.
+2. Di bagian **Detail**, isi **Nominal di tagihan** dengan angka rupiah dari tagihan atau aplikasi bank.
 
-3. Ketuk **Simpan**.
+3. Tap **Simpan**.
 
 </Steps>
 
-Mulai saat itu, semua angka memakai nominal di tagihan, bukan perkiraan. Di lembar detail, nominalnya jadi angka tagihan itu, dengan baris **Nominal di tagihan** di bawahnya; sebelum itu, lembar detail menulis **Mata uang** (misalnya "USD, kurs 16250") dan **Perkiraan**. Selama kolom ini kosong, placeholder-nya mengingatkan: **Kosongkan sampai tagihan keluar**.
+Mulai saat itu, semua angka memakai nominal di tagihan, bukan perkiraan. Di lembar detail, nominalnya jadi angka tagihan itu, dengan baris **Nominal di tagihan** di bawahnya; sebelum itu, lembar detail menulis **Mata uang** (misalnya "USD, kurs 18405.1") dan **Perkiraan**. Selama kolom ini kosong, placeholder-nya mengingatkan: **Kosongkan sampai tagihan keluar**.
 
 ## Dari mana kursnya
 
@@ -72,16 +72,16 @@ Kurs diambil dari data kurs tengah harian yang terbit gratis untuk umum. Tidak a
 | Seberapa sering | Dicek sekali sehari, waktu aplikasi dibuka. Setelah data hari ini didapat, tidak dicek lagi sampai besok. |
 | Tanpa internet | Kurs terakhir yang tersimpan tetap dipakai, dengan tanggalnya. Tidak ada pesan error. |
 | Tanggal yang ditulis | Tanggal data itu diterbitkan, bukan tanggal diunduh. |
-| Data kamu | Kurs bukan bagian dari data kamu: hanya di perangkat ini, tidak ikut backup, dan tidak di-sync. |
+| Data kamu | Kurs bukan bagian dari data kamu: cuma di perangkat ini, tidak ikut backup, dan tidak di-sync. |
 
 Kalau kolom kurs tidak pernah terisi otomatis, buka **Pengaturan** › **Sistem** › **Kurs**. Di sana tertulis tanggal kurs yang tersimpan (atau bahwa belum ada kurs sama sekali), dan tombol **Cek sekarang** untuk mencoba lagi tanpa menunggu besok. Kalau data tidak bisa diambil, tulisannya **Kurs terbaru tidak bisa diambil. Tidak ada yang berubah.**
 
-## Yang hanya rupiah
+## Yang cuma rupiah
 
 | Fitur | Kenapa |
 |---|---|
 | **Transfer** | Wallet selalu dalam rupiah. Kalau mata uangnya bukan IDR, form minta kamu ganti ke IDR dulu. |
-| **Cicilan** saat checkout | Pilihan **Dibayar** hanya muncul untuk pengeluaran rupiah. |
+| **Cicilan** saat checkout | Pilihan **Dibayar** cuma muncul untuk pengeluaran rupiah. |
 | **Ubah jadi cicilan** | Transaksi mata uang asing baru bisa diubah setelah **Nominal di tagihan** diisi, karena bank mengubah angka yang ia tagih, bukan perkiraannya. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/). |
 
 <Aside type="tip">

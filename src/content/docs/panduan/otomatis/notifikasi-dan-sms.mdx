@@ -3,14 +3,18 @@ title: Saran dari notifikasi dan SMS
 description: Biarkan notifikasi bank, e-wallet, atau SMS bank membuka transaksi baru yang sudah terisi, siap kamu simpan.
 sidebar:
   order: 1
+  badge: Pro
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../components/Pro.astro";
 import Shot from "../../../../components/Shot.astro";
 
-Begitu ada notifikasi atau SMS pembelian dari bank atau e-wallet, Sisaldo bisa menawarkan transaksinya. Sisaldo menampilkan notifikasi sendiri berisi nominalnya, misalnya **Rp150.000** dengan tulisan **Tambah ke Aurora Visa, dari** nama aplikasi atau pengirimnya. Ketuk notifikasi itu, dan form **Transaksi baru** terbuka dengan nominal dan tanggal yang sudah terisi.
+<Pro feature />
 
-Saran hanya form yang sudah diisi. Tidak ada transaksi yang tersimpan sampai kamu ketuk **Simpan**. Fitur ini cuma ada di Android dan mati sampai kamu memberi izinnya.
+Begitu ada notifikasi atau SMS pembelian dari bank atau e-wallet, Sisaldo bisa menawarkan transaksinya. Sisaldo menampilkan notifikasi sendiri berisi nominalnya, misalnya **Rp150.000** dengan tulisan **Tambah ke Aurora Visa, dari** nama aplikasi atau pengirimnya. Tap notifikasi itu, dan form transaksi terbuka dengan nominal dan tanggal yang sudah terisi.
+
+Saran cuma form yang sudah diisi. Tidak ada transaksi yang tersimpan sampai kamu tap **Simpan**. Fitur ini cuma ada di Android dan mati sampai kamu memberi izinnya.
 
 ```
 Notifikasi bank / SMS bank
@@ -21,11 +25,11 @@ Sumbernya ada di daftar "boleh menyarankan"?
         └── ya
               ▼
 Sisaldo menampilkan saran: "Rp150.000, Tambah ke Aurora Visa, dari ..."
-        │  kamu ketuk
+        │  kamu tap
         ▼
-Form Transaksi baru: nominal, tanggal, akun (kalau dipilih) sudah terisi,
+Form transaksi: nominal, tanggal, akun (kalau dipilih) sudah terisi,
 kursor di Keterangan
-        │  kamu ketuk Simpan
+        │  kamu tap Simpan
         ▼
 Transaksi tersimpan
 ```
@@ -34,7 +38,10 @@ Transaksi tersimpan
 
 Buka **Pengaturan** › **Notifikasi**.
 
-<Shot name="notifications" alt="Halaman Notifikasi: Akses notifikasi dan Tampilkan notifikasi sama-sama Diizinkan, catatan soal penghemat baterai, lalu Aplikasi yang boleh menyarankan dan Baru terlihat yang masih kosong" />
+<div class="shots">
+<Shot name="notifications" alt="Halaman Notifikasi, bagian atas: Akses notifikasi dan Tampilkan notifikasi sama-sama Diizinkan, catatan soal penghemat baterai, lalu Disembunyikan Android dengan aplikasi Messages" marks={[1, 2, null]} />
+<Shot name="notifications-2" alt="Halaman Notifikasi, bagian bawah: Aplikasi yang boleh menyarankan dan Baru terlihat, keduanya masih kosong" marks={[3, 4]} />
+</div>
 
 | Bagian | Artinya |
 |---|---|
@@ -45,9 +52,9 @@ Buka **Pengaturan** › **Notifikasi**.
 
 <Steps>
 
-1. Di **Akses notifikasi**, ketuk **Buka akses notifikasi**. Di layar Android yang terbuka, nyalakan Sisaldo, lalu kembali ke Sisaldo.
+1. Di **Akses notifikasi**, tap **Buka akses notifikasi**. Di layar Android yang terbuka, nyalakan Sisaldo, lalu kembali ke Sisaldo.
 
-2. Kalau **Tampilkan notifikasi** masih **Belum diizinkan**, ketuk **Buka pengaturan notifikasi** dan izinkan.
+2. Kalau **Tampilkan notifikasi** masih **Belum diizinkan**, tap **Buka pengaturan notifikasi** dan izinkan.
 
 3. Pakai HP seperti biasa sampai ada notifikasi pembelian, misalnya dari aplikasi bank. Aplikasi pengirimnya muncul di **Baru terlihat**.
 
@@ -61,17 +68,22 @@ Untuk mengubah pilihan nanti, pakai **Disarankan untuk akun** di baris aplikasi 
 
 Sebagian bank mengirim SMS untuk setiap transaksi. SMS bisa dibaca utuh walau notifikasi untuk transaksi yang sama disembunyikan Android (lihat di bawah). Buka **Pengaturan** › **SMS**.
 
-<Shot name="sms" alt="Halaman SMS: Baca SMS masuk Belum diizinkan dengan tombol Izinkan akses SMS, lalu Pengirim yang boleh menyarankan dan Baru terlihat yang masih kosong" />
+<div class="shots">
+<Shot name="sms" alt="Halaman SMS, bagian atas: Baca SMS masuk sudah Diizinkan, lalu Pengirim yang boleh menyarankan yang masih kosong" />
+<Shot name="sms-2" alt="Halaman SMS, bagian bawah: Baru terlihat berisi pengirim BankMelati dengan pilihan Tambah, sarankan ke akun" marks={[3, 4, 5]} />
+</div>
 
 | Bagian | Artinya |
 |---|---|
-| **Baca SMS masuk** <span class="pin">1</span> | Biar Sisaldo bisa membaca pesan saat pesan itu masuk. Ketuk **Izinkan akses SMS**, lalu izinkan di dialog Android. |
-| **Pengirim yang boleh menyarankan** <span class="pin">2</span> | Pengirim yang SMS-nya boleh memberi saran. Cara mengisinya sama dengan aplikasi di atas: pilih dari **Baru terlihat**, yang hanya mengingat ID pengirimnya, bukan isi pesannya. |
+| **Baca SMS masuk** <span class="pin">1</span> | Biar Sisaldo bisa membaca pesan saat pesan itu masuk. Tap **Izinkan akses SMS**, lalu izinkan di dialog Android. |
+| **Pengirim yang boleh menyarankan** <span class="pin">2</span> | Pengirim yang SMS-nya boleh memberi saran. Cara mengisinya sama dengan aplikasi di atas: pilih dari **Baru terlihat**. |
+| **Baru terlihat** <span class="pin">3</span> | Pengirim yang baru mengirim sesuatu yang kelihatan seperti nominal. Yang diingat cuma ID pengirimnya, bukan isi pesannya. |
+| **BankMelati** <span class="pin">4</span> | Contoh satu pengirim. Di bawahnya, **Tambah, sarankan ke akun** <span class="pin">5</span> memilih akunnya dan memindahkannya ke daftar di atas. |
 
 Hampir tidak ada yang hafal ID pengirim SMS bank, karena itu daftar **Baru terlihat** ada: tunggu SMS dari bank, lalu pilih pengirimnya di sana.
 
 <Aside type="note" title="Izin SMS yang sempit">
-Sisaldo hanya meminta izin menerima SMS saat masuk, bukan izin membaca kotak masuk. Sisaldo melihat sebuah pesan hanya pada saat pesan itu tiba, jadi pesan yang masuk sebelum izin diberikan tidak akan pernah terbaca.
+Sisaldo cuma meminta izin menerima SMS saat masuk, bukan izin membaca kotak masuk. Sisaldo melihat sebuah pesan cuma pada saat pesan itu tiba, jadi pesan yang masuk sebelum izin diberikan tidak akan pernah terbaca.
 </Aside>
 
 Kalau satu pembelian datang lewat SMS dan notifikasi sekaligus, kamu tetap cuma dapat satu saran.
@@ -110,6 +122,10 @@ Sejak Android 15, Android mengganti isi notifikasi yang dianggap berisi data sen
 
 Kalau ini terjadi, halaman **Notifikasi** menampilkan bagian **Disembunyikan Android** dengan nama aplikasi yang terkena. Aplikasi ini tidak bisa mengubahnya, dan menambah izin tidak membantu: pengecualiannya cuma untuk komponen sistem Android sendiri.
 
+<Shot name="notifications" alt="Halaman Notifikasi dengan bagian Disembunyikan Android: penjelasan bahwa Android mengganti isi sebagian notifikasi, dan nama aplikasi yang terkena, Messages" marks={[null, null, 1]} />
+
+Bagian itu <span class="pin">1</span> cuma muncul kalau memang ada aplikasi yang terkena.
+
 <Aside type="tip" title="Kalau bank kamu juga kirim SMS">
 Pakai [saran dari SMS](#saran-dari-sms) untuk bank itu. SMS-nya terbaca utuh walau notifikasinya disembunyikan.
 </Aside>
@@ -125,6 +141,6 @@ Pakai [saran dari SMS](#saran-dari-sms) untuk bank itu. SMS-nya terbaca utuh wal
 
 Masalah lain ada di [Masalah umum](/sisaldo-app/panduan/bantuan/masalah-umum/).
 
-<Aside type="note" title="Daftar ini hanya ada di HP ini">
+<Aside type="note" title="Daftar ini cuma ada di HP ini">
 Daftar aplikasi dan pengirim disimpan di HP ini saja: tidak ikut sync Google Drive dan tidak ikut backup, karena nama aplikasi tidak berarti apa-apa di HP lain. Di HP baru, pilih lagi dari **Baru terlihat**. Apa saja yang disimpan ada di [Privasi dan data](/sisaldo-app/panduan/bantuan/privasi/).
 </Aside>

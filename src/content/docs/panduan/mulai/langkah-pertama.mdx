@@ -1,6 +1,6 @@
 ---
 title: Langkah pertama
-description: "Ikuti tiga langkah di Beranda: isi uang kamu, tambah kartu pertama, dan catat pengeluaran pertama."
+description: "Ikuti tiga langkah di Beranda: isi uang kamu, tambah akun pertama, dan catat pengeluaran pertama."
 sidebar:
   order: 3
 ---
@@ -8,17 +8,17 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-Setelah [dipasang](/sisaldo-app/panduan/mulai/memasang/), Beranda menampilkan panel tiga langkah. Ketiganya tidak saling menunggu: kamu bisa mulai dari mana saja. Langkah yang belum dikerjakan paling atas punya tombol kuning, dan langkah yang selesai diberi tanda centang. Panelnya hilang sendiri setelah ketiganya selesai.
+Setelah [dipasang](/sisaldo-app/panduan/mulai/memasang/), Beranda menampilkan panel tiga langkah. Ketiganya tidak saling menunggu: kamu bisa mulai dari mana saja. Langkah berikutnya punya tombol hitam, dan langkah yang selesai diberi tanda centang. Panelnya hilang sendiri setelah ketiganya selesai.
 
-<Shot name="first-run" alt="Panel tiga langkah di Beranda: Isi uang kamu dengan tombol Isi, Tambah kartu pertama dan Catat pengeluaran pertama dengan tombol Tambah, lalu Nanti dulu" />
+<Shot name="first-run" alt="Panel tiga langkah di Beranda: Isi uang kamu dengan tombol Isi, Tambah akun pertama dan Catat pengeluaran pertama dengan tombol Tambah, lalu Nanti dulu. Di bawahnya blok Sisa uang yang masih menunggu" />
 
 | Langkah | Hasilnya |
 |---|---|
 | **Isi uang kamu** <span class="pin">1</span> | Wallet pertama dengan saldonya. Sisa uang langsung muncul. |
-| **Tambah kartu pertama** <span class="pin">2</span> | Kartu kredit (atau akun cash atau debit) untuk mencatat pengeluaran |
+| **Tambah akun pertama** <span class="pin">2</span> | Kartu kredit (atau akun cash atau debit) untuk mencatat pengeluaran |
 | **Catat pengeluaran pertama** <span class="pin">3</span> | Transaksi pertama kamu |
 
-Tidak mau pakai panel ini? Tap **Nanti dulu**. Panelnya tidak muncul lagi di HP ini, dan semua langkahnya tetap bisa dikerjakan dari Pengaturan dan tombol **+**.
+Tidak mau pakai panel ini? Tap **Nanti dulu** <span class="pin">4</span>. Panelnya tidak muncul lagi di HP ini, dan semua langkahnya tetap bisa dikerjakan dari Pengaturan dan tombol **+**.
 
 ## 1. Isi uang kamu
 
@@ -34,26 +34,30 @@ Wallet adalah tempat uang kamu ada: rekening bank, e-wallet, atau cash di dompet
 
 4. Kalau kamu juga belanja langsung dari wallet ini (kartu debit, atau bayar pakai e-wallet), nyalakan **Saya juga bayar langsung dari sini**. Sisaldo ikut membuat akun cash atau debit yang mengambil dari wallet ini. Lihat [Akun cash dan debit](/sisaldo-app/panduan/angka/cash/).
 
-5. Tap **Simpan**. Papan biru di atas sekarang menampilkan **Sisa uang**.
+5. Tap **Simpan**. Blok hijau limau di Beranda sekarang menampilkan **Sisa uang**.
 
 </Steps>
 
-Saldo ini bisa kamu update kapan saja dari pensil di **Uang sekarang**. Di bawah kolomnya, Sisaldo menunjukkan dari mana angka sekarang berasal:
+Saldo ini bisa kamu update kapan saja dari pensil di **Uang sekarang**. Angkanya diketik dengan tombol angka Sisaldo sendiri, dan di bawahnya tertulis dari mana angka sekarang berasal:
 
-<Shot name="money-wallet" alt="Sheet Rekening bank: kolom Saldo berisi 11.500.000, di bawahnya Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu" />
+<Shot name="money-wallet" alt="Sheet Rekening bank: Saldo Rp 11.500.000 yang siap diganti, di bawahnya Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu, lalu tombol angka dengan Simpan" />
 
 | Bagian | Artinya |
 |---|---|
-| **Saldo** <span class="pin">1</span> <span class="pin">2</span> | Saldo wallet ini sekarang. Ganti dengan angka dari aplikasi bank kalau beda. |
-| Baris di bawahnya <span class="pin">3</span> | Angka terakhir yang kamu isi dan tanggalnya, ditambah transaksi sejak itu |
+| **Saldo** <span class="pin">1</span> | Saldo wallet ini sekarang. Langsung ketik angka dari aplikasi bank kalau beda; angka lamanya terganti. |
+| Baris di bawahnya <span class="pin">2</span> | Angka terakhir yang kamu isi dan tanggalnya, ditambah transaksi sejak itu |
+| Catatan <span class="pin">3</span> | Apa yang terjadi pada transaksi sejak itu kalau kamu simpan |
+| Tombol plus minus <span class="pin">4</span> | Untuk saldo yang minus, misalnya rekening yang overdraft |
 
 Uang kamu ada di beberapa tempat? Tambah wallet lain di **Pengaturan › Wallet**. Lihat [Wallet dan uang sekarang](/sisaldo-app/panduan/uang/wallet/).
 
-## 2. Tambah kartu pertama
+## 2. Tambah akun pertama
+
+Akun adalah kartu atau cara bayar yang kamu pakai belanja.
 
 <Steps>
 
-1. Tap **Tambah** <span class="pin">2</span>. Halaman **Pengaturan › Akun** terbuka dengan form **Akun baru**, jenisnya **Kartu kredit**.
+1. Tap **Tambah** <span class="pin">2</span>. Halaman **Pengaturan › Akun** terbuka dengan form **Akun baru**. Pilih **Kartu kredit** di **Jenis**.
 
 2. Isi **Nama** kartunya dan **Limit**-nya. Kartu kredit harus punya limit lebih dari nol.
 
@@ -65,14 +69,14 @@ Uang kamu ada di beberapa tempat? Tambah wallet lain di **Pengaturan › Wallet*
 
 </Steps>
 
-<Shot name="account-editor" alt="Form Edit akun untuk Aurora Visa: Jenis Kartu kredit, Limit 25.000.000, Limit gabung dengan Everyday cards, dan pilihan Warna" />
+<Shot name="account-editor" alt="Form Edit akun untuk Aurora Visa: Jenis dengan Kartu kredit terpilih, Limit 25.000.000, Limit gabung dengan Everyday cards, dan pilihan Warna" />
 
 | Kolom | Isinya |
 |---|---|
 | **Jenis** <span class="pin">1</span> | **Kartu kredit**, atau **Cash atau debit** untuk akun tanpa limit dan tanpa tagihan |
 | **Limit** <span class="pin">2</span> | Limit kartu dari bank |
 | **Limit gabung dengan** <span class="pin">3</span> | **Tidak, pakai limit sendiri**, atau kartu lain yang memakai limit yang sama |
-| **Warna** <span class="pin">4</span> | Titik warna kartu di daftar transaksi dan di Beranda |
+| **Warna** <span class="pin">4</span> | Warna kartu ini di semua layar: garis di atas bloknya, dan titik di daftar transaksi |
 
 Tidak punya kartu kredit? Pilih **Cash atau debit**. Lengkapnya ada di [Kartu dan akun](/sisaldo-app/panduan/kartu/kartu-dan-akun/).
 
@@ -80,35 +84,37 @@ Tidak punya kartu kredit? Pilih **Cash atau debit**. Lengkapnya ada di [Kartu da
 
 <Steps>
 
-1. Tap **Tambah** <span class="pin">3</span>, atau tombol kuning **+** di kanan bawah. **Transaksi baru** terbuka dengan jenis **Pengeluaran**.
+1. Tap **Tambah** <span class="pin">3</span>, atau tombol **+** di kanan bawah. Form terbuka dengan jenis **Pengeluaran**.
 
-2. Ketik **Nominal** di keypad.
+2. Ketik nominalnya.
 
-3. Pilih **Akun**. Sisa limit kartu itu tampil di bawahnya.
+3. Tap akun yang dipakai. Sisa limit tiap kartu tertulis di bawah namanya.
 
-4. Isi **Keterangan**, misalnya nama tempatnya.
+4. Isi **Buat apa?**, misalnya nama tempatnya.
 
-5. Kalau sudah ada kategori, pilih **Kategori**.
+5. Kalau sudah ada kategori, pilih kategorinya.
 
-6. Pilih **Tanggal**: **Hari ini**, **Kemarin**, **Tanggal lain**, atau **Pending** untuk yang belum ditagih ke kartu.
+6. Pilih tanggalnya: **Hari ini**, **Kemarin**, **Tanggal**, atau **Pending** untuk yang belum ditagih ke kartu.
 
 7. Tap **Simpan**.
 
 </Steps>
 
-<Shot name="tx-new-filled" alt="Transaksi baru jenis Pengeluaran: nominal Rp 45.000, akun Aurora Visa, keterangan Kopi Senja, kategori Makan & kopi, tanggal Hari ini" />
+<Shot name="tx-new-filled" alt="Form Pengeluaran yang sudah diisi: Rp 45.000, akun Aurora Visa, keterangan Kopi Senja, kategori Makan & kopi, Hari ini, dan tombol angka dengan Simpan" />
 
 | Bagian | Contoh di gambar |
 |---|---|
-| **Nominal** <span class="pin">1</span> | Rp 45.000 |
-| **Akun** <span class="pin">2</span> | **Aurora Visa**, dengan **Sisa limit Rp 27.939.000** di bawahnya |
-| **Keterangan** <span class="pin">3</span> | Kopi Senja |
-| **Kategori** <span class="pin">4</span> | Makan & kopi |
-| **Tanggal** <span class="pin">5</span> | **Hari ini** |
+| Nominal <span class="pin">1</span> | Rp 45.000 |
+| Akun <span class="pin">2</span> | **Aurora Visa**, dengan sisa limitnya, 27.939.000, di bawah namanya |
+| Keterangan <span class="pin">3</span> | Kopi Senja |
+| Kategori <span class="pin">4</span> | Makan & kopi |
+| Tanggal <span class="pin">5</span> | **Hari ini** |
 | **Simpan** <span class="pin">6</span> | Menyimpan transaksi |
 
-<Aside type="note">
-Kalau langkah 2 belum dikerjakan, form terbuka di jenis **Pemasukan**, karena pengeluaran selalu dicatat di akun. Pemasukan tidak butuh akun. Lihat [Pemasukan dan transfer](/sisaldo-app/panduan/uang/pemasukan-dan-transfer/).
-</Aside>
+### Belum punya akun?
 
-Selanjutnya: [Cara Sisa uang dihitung](/sisaldo-app/panduan/angka/sisa-uang/) menjelaskan angka di papan biru, dan [Jenis transaksi](/sisaldo-app/panduan/transaksi/jenis/) menjelaskan tujuh jenis transaksi.
+Langkah 3 tetap bisa dikerjakan duluan. Form bertanya **Bayar pakai apa?** dengan dua tombol, **Kartu kredit** <span class="pin">1</span> dan **Cash atau debit** <span class="pin">2</span>. Pilihanmu membuka form akun baru di atasnya. Setelah akunnya disimpan, akun itu langsung terpilih dan nominal yang sudah kamu ketik tetap ada.
+
+<Shot name="tx-pay-with" alt="Form Pengeluaran saat belum ada akun: pertanyaan Bayar pakai apa? dengan tombol Kartu kredit dan Cash atau debit" />
+
+Selanjutnya: [Cara Sisa uang dihitung](/sisaldo-app/panduan/angka/sisa-uang/) menjelaskan angka di blok paling atas, dan [Jenis transaksi](/sisaldo-app/panduan/transaksi/jenis/) menjelaskan tujuh jenis transaksi.

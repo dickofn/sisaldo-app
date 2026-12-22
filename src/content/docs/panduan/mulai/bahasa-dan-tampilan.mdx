@@ -2,7 +2,7 @@
 title: Bahasa dan tampilan
 description: Ganti bahasa Sisaldo antara Indonesia dan English, dan pilih tema terang, gelap, atau ikut sistem.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
@@ -57,11 +57,19 @@ Nominal tampil sama di kedua bahasa. Nama dan keterangan yang kamu ketik tidak d
 
 ## Tema gelap
 
-Isi layarnya sama persis di kedua tema; cuma warnanya yang berubah. Biru tetap untuk papan Sisa uang, merah untuk angka minus dan lewat limit, hijau untuk uang masuk.
+Isi layarnya sama persis di kedua tema; cuma warnanya yang berubah: tulisan hitam di kertas putih saat terang, tulisan terang di latar gelap saat gelap. Warna yang punya arti tetap sama.
+
+| Warna | Artinya, di kedua tema |
+|---|---|
+| Hijau limau | **Sisa uang**, dan apa pun yang sedang dipilih: tab, akun, tanggal, filter |
+| Merah | **Kurang**, lewat limit, lewat budget, dan tombol hapus |
+| Hijau | Uang masuk dan bonus yang sudah didapat |
+
+Arti itu selalu ditulis juga dengan kata, jadi kamu tidak perlu mengandalkan warnanya.
 
 <div class="shots">
-  <Shot name="dashboard-dark" alt="Beranda dalam tema gelap, dengan papan Sisa uang tetap biru" marks={false} />
-  <Shot name="ledger-dark" alt="Tab Transaksi dalam tema gelap" marks={false} />
+  <Shot name="dashboard-dark" alt="Beranda dalam tema gelap: latarnya hampir hitam, blok Sisa uang tetap hijau limau" marks={false} />
+  <Shot name="ledger-dark" alt="Tab Transaksi dalam tema gelap, dengan dua transaksi pending di atas dan daftar per hari di bawahnya" marks={false} />
 </div>
 
-Widget di layar HP tetap memakai papan biru terang di tema gelap, karena widget menempel di wallpaper, bukan di dalam aplikasi. Lihat [Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/).
+Widget di layar HP juga tetap hijau limau di tema gelap. Cuma panel daftar transaksinya yang ikut tema HP. Lihat [Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/).

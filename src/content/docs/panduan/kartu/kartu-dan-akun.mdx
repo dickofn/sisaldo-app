@@ -6,7 +6,10 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../components/Pro.astro";
 import Shot from "../../../../components/Shot.astro";
+
+<Pro limit="accounts" />
 
 Akun adalah tempat kamu mencatat pengeluaran: sebuah kartu kredit, atau akun cash atau debit. Akun bukan tempat uang disimpan. Uang kamu sendiri ada di wallet, yang dibahas di [Wallet dan uang sekarang](/sisaldo-app/panduan/uang/wallet/).
 
@@ -15,7 +18,7 @@ Ada dua jenis akun, dan bedanya besar:
 | Jenis | Punya | Pengeluaran di sini |
 |---|---|---|
 | **Kartu kredit** | Limit, tagihan, bonus kartu, cicilan | Menambah **Tagihan kartu** dan mengurangi **Sisa uang**. Tidak menyentuh wallet. |
-| **Cash atau debit** | Tidak punya limit atau tagihan | Kalau **Ambil dari** sebuah wallet, mengurangi saldo wallet itu. Kalau **Tidak ada, catat saja**, hanya dicatat dan tidak mengubah angka apa pun. |
+| **Cash atau debit** | Tidak punya limit atau tagihan | Kalau **Ambil dari** sebuah wallet, mengurangi saldo wallet itu. Kalau **Tidak ada, catat saja**, cuma dicatat dan tidak mengubah angka apa pun. |
 
 Kenapa akun cash bisa tidak mengubah angka apa pun dijelaskan di [Akun cash dan debit](/sisaldo-app/panduan/angka/cash/).
 
@@ -23,13 +26,13 @@ Kenapa akun cash bisa tidak mengubah angka apa pun dijelaskan di [Akun cash dan 
 
 <Steps>
 
-1. Buka **Pengaturan**, lalu ketuk **Akun** <span class="pin">1</span>.
+1. Buka **Pengaturan**, lalu tap **Akun** <span class="pin">1</span>.
 
    <Shot name="settings" alt="Halaman Pengaturan: bagian Uang kamu berisi Wallet, Akun (4 akun, 1 limit gabungan), Bonus kartu, Biaya admin, Budget, Kategori, dan Orang" marks={[null, 1]} />
 
-2. Ketuk **Tambah akun** di bawah daftar.
+2. Tap **Tambah akun** di bawah daftar.
 
-3. Isi editor **Akun baru**, lalu ketuk **Simpan**.
+3. Isi editor **Akun baru**, lalu tap **Simpan**.
 
    <Shot name="account-editor" alt="Editor Edit akun untuk Aurora Visa: Nama, Jenis dengan Kartu kredit terpilih, Limit 25.000.000, Limit gabung dengan Everyday cards, dan 16 pilihan Warna" />
 
@@ -41,8 +44,8 @@ Kenapa akun cash bisa tidak mengubah angka apa pun dijelaskan di [Akun cash dan 
 | **Jenis** <span class="pin">1</span> | **Kartu kredit** atau **Cash atau debit**. |
 | **Limit** <span class="pin">2</span> | Limit kartu dari bank. Wajib untuk kartu kredit, dan harus lebih dari nol. Tidak ada untuk cash. |
 | **Limit gabung dengan** <span class="pin">3</span> | Untuk kartu yang berbagi satu limit dengan kartu lain. Lihat [Limit gabungan](/sisaldo-app/panduan/kartu/limit-gabungan/). |
-| **Warna** <span class="pin">4</span> | Warna titik akun di setiap layar. Pilih warna yang beda untuk tiap kartu supaya gampang dibedakan. |
-| **Ambil dari** | Hanya untuk cash atau debit, dan hanya kalau kamu sudah punya wallet. Pilih wallet yang berkurang saat kamu bayar dari akun ini, atau **Tidak ada, catat saja**. |
+| **Warna** <span class="pin">4</span> | Warna akun ini di setiap layar. Pilih yang beda untuk tiap kartu supaya gampang dibedakan. |
+| **Ambil dari** | Cuma untuk cash atau debit, dan cuma kalau kamu sudah punya wallet. Pilih wallet yang berkurang saat kamu bayar dari akun ini, atau **Tidak ada, catat saja**. |
 
 <Aside type="note">
 Mengubah **Ambil dari** tidak mengubah transaksi yang sudah tersimpan. Setiap transaksi menyimpan wallet-nya sendiri waktu disimpan, jadi riwayat lama tetap seperti apa adanya.
@@ -56,9 +59,9 @@ Akun cash atau debit juga bisa dibuat langsung dari wallet: waktu menambah walle
 
 | Bagian | Artinya |
 |---|---|
-| Baris kartu <span class="pin">1</span> | Nama, jenis, nama limit gabungannya kalau ada, dan limit kartu itu sendiri. Ketuk untuk mengedit. |
+| Baris kartu <span class="pin">1</span> | Nama, jenis, nama limit gabungannya kalau ada, dan limit kartu itu sendiri. Tap untuk mengedit. |
 | Baris cash <span class="pin">2</span> | Akun cash atau debit, tertulis **Tanpa limit**. |
-| **Limit gabungan** <span class="pin">3</span> | Hanya muncul setelah ada limit gabungan. Ketuk untuk mengganti nama, limit, atau menghapusnya. |
+| **Limit gabungan** <span class="pin">3</span> | Cuma muncul setelah ada limit gabungan. Tap untuk mengganti nama, limit, atau menghapusnya. |
 | **Tambah akun** <span class="pin">4</span> | Membuat akun baru. |
 
 ## Mengurutkan, menonaktifkan, dan menghapus
@@ -67,8 +70,8 @@ Tombol-tombol ini ada di bawah editor akun yang sudah tersimpan.
 
 | Tombol | Yang terjadi |
 |---|---|
-| **Geser ke atas** / **Geser ke bawah** | Mengubah urutan akun. Urutan ini dipakai di semua layar, termasuk chip **Akun** di form. Akun aktif paling atas yang terpilih otomatis di **Transaksi baru**, jadi taruh kartu yang paling sering dipakai di atas. |
-| **Nonaktifkan** | Untuk kartu yang sudah ditutup. Akunnya tidak ditawarkan lagi di form transaksi baru, tapi transaksinya tetap ada dan angkanya tetap dihitung. Di daftar tertulis **Tidak aktif**. **Aktifkan** mengembalikannya. |
+| **Geser ke atas** / **Geser ke bawah** | Mengubah urutan akun. Urutan ini dipakai di semua layar, termasuk pilihan akun di form. Akun aktif paling atas yang terpilih otomatis waktu mencatat, jadi taruh kartu yang paling sering dipakai di atas. |
+| **Nonaktifkan** | Untuk kartu yang sudah ditutup. Di versi gratis, ini juga mengosongkan satu slot. Akunnya tidak ditawarkan lagi di form transaksi baru, tapi transaksinya tetap ada dan angkanya tetap dihitung. Di daftar tertulis **Tidak aktif**. **Aktifkan** mengembalikannya. |
 | **Hapus** | Menghapus akun. Kalau akun itu punya transaksi, Sisaldo bilang transaksinya tetap ada di **Transaksi**, tapi nama akunnya tidak muncul lagi di bagian lain aplikasi. |
 
 <Aside type="tip">
@@ -77,20 +80,21 @@ Kartu yang ditutup lebih baik dinonaktifkan daripada dihapus: riwayatnya tetap u
 
 ## Tab Kartu
 
-Tab **Kartu** menampilkan setiap akun dengan angkanya. Kartu yang berbagi limit ada dalam satu kotak di bawah nama limit gabungannya.
+Tab **Kartu** punya satu blok per kartu, dengan warna kartunya di atas. Tagihannya paling besar, karena itu yang paling sering ditanya.
 
-<Shot name="cards" alt="Tab Kartu: kotak Everyday cards dengan sisa Rp 27.939.000, terpakai Rp 2.061.000 dari Rp 30.000.000, lalu Aurora Visa dengan Tagihan kartu ini Rp 556.000 dan tombol Bayar, Progres bonus 4 dari 10, Catatan, dan Nimbus Mastercard dengan Tagihan kartu ini Rp 2.635.000" />
+<Shot name="cards" alt="Tab Kartu: blok Aurora Visa dengan tagihan Rp 556.000 termasuk 1 pending, tombol Bayar, sisa 27.939.000 dari limit 30.000.000 berdua Nimbus Mastercard, dan Bonus 4 dari 10, lalu blok Nimbus Mastercard Rp 2.635.000 dan Harbour Platinum Rp 4.280.000" />
 
 | Bagian | Artinya |
 |---|---|
-| Limit dan sisanya <span class="pin">1</span> | Sisa limit dalam angka besar, lalu berapa yang terpakai dari limitnya. Garis di bawahnya terisi sesuai pemakaian, dengan warna tiap kartu. |
-| **Tagihan kartu ini** <span class="pin">2</span> | Semua yang perlu dibayar ke kartu ini, termasuk transaksi pending. Kalimat di bawahnya menyebut berapa transaksi pending di dalamnya. |
+| Nama kartu <span class="pin">1</span> | Tap untuk melihat semua transaksi kartu ini. |
+| Tagihan <span class="pin">2</span> | **Tagihan kartu ini**: semua yang perlu dibayar ke bank, dan berapa transaksi pending di dalamnya. |
 | **Bayar** <span class="pin">3</span> | Mencatat pembayaran tagihan. Lihat [Bayar tagihan kartu](/sisaldo-app/panduan/kartu/bayar-kartu/). |
-| **Progres bonus** <span class="pin">4</span> | Seberapa dekat kartu ini ke bonusnya, kalau kamu mengaturnya. Lihat [Bonus kartu](/sisaldo-app/panduan/kartu/bonus/). |
-| **Catatan** <span class="pin">5</span> | Catatan bebas, misalnya angka yang tertulis di aplikasi bank sekarang, untuk dicocokkan dengan angka Sisaldo. Catatan tidak mengubah angka apa pun. |
+| Limit <span class="pin">4</span> | Berapa sisa limitnya, dan dari limit berapa. Bagian bar yang berwarna adalah pemakaian kartu ini; yang abu-abu gelap pemakaian kartu lain di limit yang sama. |
+| **Bonus** <span class="pin">5</span> | Seberapa dekat kartu ini ke bonusnya, kalau kamu mengaturnya. Lihat [Bonus kartu](/sisaldo-app/panduan/kartu/bonus/). |
+| Ikon pensil <span class="pin">6</span> | Menulis **Catatan**, misalnya angka yang tertulis di aplikasi bank sekarang. Setelah diisi, catatannya tampil di blok kartu dengan tanggalnya. Catatan tidak mengubah angka apa pun. |
 
-Kenapa sisa limit dan tagihan bisa beda (di contoh, terpakai Rp 2.061.000 tapi tagihannya lebih besar) dijelaskan di [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/): transaksi pending masuk tagihan, tapi belum memakai limit.
+Kalau limitnya dipakai bersama, kalimatnya menyebut dengan siapa, misalnya **berdua Nimbus Mastercard**. Tap baris itu untuk melihat transaksi semua kartu di limit itu. Lihat [Limit gabungan](/sisaldo-app/panduan/kartu/limit-gabungan/).
 
-Setiap angka di tab ini bisa diketuk. Nama kartu membuka tab **Transaksi** dengan filter kartu itu, nama limit gabungan membuka semua transaksi kartu di limit itu, dan **Progres bonus** membuka transaksi yang dihitung untuk bonusnya.
+Kenapa sisa limit dan tagihan bisa beda dijelaskan di [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/): transaksi pending masuk tagihan, tapi belum memakai limit.
 
-Akun cash atau debit juga muncul di tab ini, dengan kalimat **Tanpa limit, tanpa tagihan. Kalau "Ambil dari" kosong, transaksi di sini cuma dicatat dan tidak mengubah angka apa pun.**
+Akun cash atau debit ada di bawah kartu, masing-masing satu baris. Tulisan di kanannya **Cuma dicatat**, atau **Ambil dari** nama wallet-nya kalau akun itu mengambil dari wallet.

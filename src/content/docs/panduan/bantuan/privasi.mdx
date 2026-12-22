@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-Sisaldo tidak punya server dan tidak punya akun. Semua yang kamu catat ada di HP kamu sendiri, dan pembuat Sisaldo tidak menerima data apa pun dari aplikasi ini. Semua fitur jalan offline.
+Sisaldo tidak punya server dan tidak punya akun. Semua yang kamu catat ada di HP kamu sendiri, dan pembuat Sisaldo tidak bisa melihatnya. Mencatat dan melihat semua angka jalan offline.
 
 ## Yang tersimpan di HP
 
@@ -16,30 +16,35 @@ Sisaldo tidak punya server dan tidak punya akun. Semua yang kamu catat ada di HP
 |---|---|---|
 | Transaksi, wallet, akun, limit, bonus, budget, kategori, orang | Satu database di penyimpanan pribadi aplikasi di HP ini | Ya |
 | Daftar aplikasi dan pengirim yang boleh menyarankan, dan **Baru terlihat** | HP ini saja. Yang diingat cuma nama aplikasi atau ID pengirim. | Tidak |
-| Isi notifikasi dan SMS | Tidak disimpan sama sekali. Pesan dicocokkan di HP, lalu dilupakan. Yang tersimpan hanya transaksi yang kamu pilih untuk disimpan. | - |
+| Isi notifikasi dan SMS | Tidak disimpan sama sekali. Pesan dicocokkan di HP, lalu dilupakan. Yang tersimpan cuma transaksi yang kamu pilih untuk disimpan. | - |
 | Kurs yang sudah diambil | HP ini saja. Ini salinan file kurs publik, bukan data kamu. | Tidak |
 | Tema dan bahasa | HP ini saja | Tidak |
+| Apakah Pro sudah dibeli | HP ini saja. Ini jawaban terakhir dari Google Play, supaya Pro tetap aktif saat offline. | Tidak |
 | Token login Google Drive (kalau terhubung) | Keychain yang aman di HP ini | Tidak |
 
 <div class="shots">
-<Shot name="notifications" marks={[null, null, null, 1]} alt="Halaman Notifikasi, bagian Baru terlihat: yang diingat di sini cuma nama aplikasinya, teks notifikasi tidak pernah disimpan" />
-<Shot name="system-backup" marks={[2, null, null, null]} alt="Halaman Sistem, bagian Sync Google Drive: sync ke folder tersembunyi yang cuma bisa dilihat aplikasi ini, token login disimpan di keychain yang aman" />
+<Shot name="notifications-2" marks={[null, 1]} alt="Halaman Notifikasi, bagian Baru terlihat: yang diingat di sini cuma nama aplikasinya, teks notifikasi tidak pernah disimpan" />
+<Shot name="system-backup" marks={[2, null, null, null]} alt="Halaman Sistem, bagian Sync Google Drive: Sync ke folder tersembunyi di Google Drive kamu, dengan tombol Cara kerjanya" />
 </div>
 
-**Baru terlihat** <span class="pin">1</span> menulis sendiri bahwa yang diingat cuma nama aplikasinya. **Sync Google Drive** <span class="pin">2</span> menjelaskan folder tersembunyi yang dipakainya.
+**Baru terlihat** <span class="pin">1</span> menulis sendiri bahwa yang diingat cuma nama aplikasinya. Di **Sync Google Drive** <span class="pin">2</span>, **Cara kerjanya** menjelaskan folder tersembunyi yang dipakainya.
 
 ## Yang lewat internet
 
-Sisaldo menghubungi internet hanya untuk hal-hal ini. Kalau HP offline, semuanya cukup gagal diam-diam dan aplikasi tetap jalan.
+Sisaldo menghubungi internet cuma untuk hal-hal ini. Kalau HP offline, semuanya cukup gagal diam-diam dan aplikasi tetap jalan.
 
 | Untuk apa | Ke mana | Yang dikirim |
 |---|---|---|
 | Kurs mata uang asing | File kurs publik di CDN (currency-api di jsDelivr, dengan mirror di Cloudflare Pages), dicek sekali sehari | Tidak ada data tentang kamu. Cuma mengambil file publik bertanggal. |
 | Update aplikasi | Layanan update Expo (EAS Update) | Versi aplikasi, platform, dan ID install acak yang dipakai Expo untuk menghitung install. Tidak ada yang kamu catat. |
-| Cek versi lengkap terbaru | GitHub, saat kamu membuka **Pengaturan** › **Sistem** | Tidak ada data tentang kamu. Cuma menanyakan nomor versi terbaru yang dirilis. Hanya di APK lama; versi dari Google Play tidak melakukannya. |
-| Sync Google Drive, hanya kalau kamu hubungkan | Google Drive milik kamu sendiri | Data kamu, ke folder tersembunyi khusus Sisaldo. Login terjadi langsung antara HP dan Google. |
+| Sisaldo Pro: harga, pembelian, dan apakah sudah dibeli | Google Play di HP kamu | Pertanyaan tentang satu produk, Sisaldo Pro. Pembayarannya diurus Google Play; Sisaldo tidak pernah melihat kartu atau data pembayaran kamu. |
+| Sync Google Drive, cuma kalau kamu hubungkan | Google Drive milik kamu sendiri | Data kamu, ke folder tersembunyi khusus Sisaldo. Login terjadi langsung antara HP dan Google. |
 
-Sync Google Drive hanya meminta satu izin dari Google: akses ke folder tersembunyi khusus aplikasi ini. Sisaldo tidak bisa melihat, membuka, atau mengubah file lain di Drive kamu, dan aplikasi lain tidak bisa melihat folder itu. Lihat [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/).
+Sync Google Drive cuma meminta satu izin dari Google: akses ke folder tersembunyi khusus aplikasi ini. Sisaldo tidak bisa melihat, membuka, atau mengubah file lain di Drive kamu, dan aplikasi lain tidak bisa melihat folder itu. Lihat [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/).
+
+Satu hal lagi diurus Android sendiri, bukan Sisaldo. Kalau backup perangkat menyala di pengaturan HP kamu, Android bisa menyimpan file pengaturan kecil Sisaldo di akun Google kamu. Isinya yang tampil di widget (Sisa uang dan transaksi terakhir) serta daftar aplikasi dan pengirim yang boleh menyarankan. Database catatan kamu dan token Google Drive tidak ikut. Pembuat Sisaldo tidak bisa melihatnya, dan kamu bisa mematikannya di pengaturan backup Android.
+
+Kalau kamu beli Pro, Google Play mencatat pembeliannya di akun Google kamu, dan pembuat Sisaldo melihat pesanannya di Google Play seperti penjual aplikasi lain. Catatan keuangan kamu tidak ikut di sana.
 
 Sisaldo tidak memakai analitik, laporan crash, iklan, atau pelacakan apa pun.
 
@@ -61,7 +66,7 @@ Semua izin di bawah opsional dan mati sampai kamu memberikannya. Semuanya bisa d
 | Google Drive | Buka halaman izin akun Google kamu (myaccount.google.com/permissions), lalu hapus akses Sisaldo. Folder tersembunyinya ikut terhapus. |
 | File backup | File yang kamu export ada di tempat kamu menyimpannya. Hapus sendiri dari sana. |
 
-Karena tidak ada server, juga tidak ada pemulihan. Kalau HP hilang dan kamu tidak punya backup atau sync, catatannya ikut hilang.
+Karena tidak ada server, juga tidak ada pemulihan. Kalau HP hilang dan kamu tidak punya backup atau sync, catatannya ikut hilang. Keduanya ada di [Sisaldo Pro](/sisaldo-app/panduan/mulai/gratis-dan-pro/).
 
 ## Kebijakan privasi
 

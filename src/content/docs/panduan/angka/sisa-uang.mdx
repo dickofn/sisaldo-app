@@ -8,25 +8,27 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-**Sisa uang** menjawab satu pertanyaan: kalau semua tagihan kartu dibayar dan semua piutang kembali, berapa uang kamu? Angkanya dihitung dari tiga atau empat angka yang tampil tepat di bawahnya, jadi kamu selalu bisa memeriksanya sendiri.
+**Sisa uang** menjawab satu pertanyaan: kalau semua tagihan kartu dibayar dan semua piutang kembali, berapa uang kamu? Angkanya dihitung dari tiga atau empat angka yang semuanya tampil di Beranda, jadi kamu selalu bisa memeriksanya sendiri.
 
 ```
 Sisa uang = Uang sekarang + Piutang − Tagihan kartu − Cicilan belum ditagih
 ```
 
-Baris **Cicilan belum ditagih** cuma muncul di papan kalau ada cicilan yang bulannya belum ditagih bank.
+Baris **Cicilan belum ditagih** cuma muncul, di bawah daftar kartu, kalau ada cicilan yang bulannya belum ditagih bank.
 
-## Contoh dari papan Beranda
+## Contoh dari Beranda
 
-<Shot name="dashboard" alt="Papan Beranda: Sisa uang Rp 6.029.000, Uang sekarang Rp 12.750.000, Piutang + Rp 750.000, Tagihan kartu − Rp 7.471.000, dan catatan 2 transaksi pending" marks={[1, 2, 3, 4, null]} />
+<Shot name="dashboard" alt="Beranda: Sisa uang Rp 6.029.000, bar dengan 7.471.000 buat tagihan & cicilan dan sisa 6.029.000, Uang sekarang Rp 12.750.000, Piutang + Rp 750.000, dan Tagihan kartu Rp 7.471.000 termasuk 2 pending" marks={[1, 2, 3, 4, 5, null]} />
 
-| | Baris di papan | Nominal |
+| | Di layar | Nominal |
 |---|---|---|
-| <span class="pin">2</span> | **Uang sekarang** | Rp 12.750.000 |
-| <span class="pin">3</span> | + **Piutang** | Rp 750.000 |
-| <span class="pin">4</span> | − **Tagihan kartu** | Rp 7.471.000 |
+| <span class="pin">3</span> | **Uang sekarang** | Rp 12.750.000 |
+| <span class="pin">4</span> | + **Piutang** | Rp 750.000 |
+| <span class="pin">5</span> | − **Tagihan kartu** | Rp 7.471.000 |
 | | − **Cicilan belum ditagih** | tidak ada, jadi barisnya tidak tampil |
 | <span class="pin">1</span> | = **Sisa uang** | **Rp 6.029.000** |
+
+Bar <span class="pin">2</span> menunjukkan hal yang sama sekilas. Seluruh bar adalah uang kamu ditambah piutang, Rp 13.500.000. Bagian hitamnya **buat tagihan & cicilan**, bagian putihnya yang benar-benar **sisa**.
 
 ## Dari mana tiap angka berasal
 
@@ -42,7 +44,7 @@ Talangin yang belum dibayar balik, yang dibayar dengan kartu kredit atau dari wa
 |---|---|---|---|
 | Rani | Rp 750.000 | ya | Dibayar dengan kartu Harbour Platinum, jadi sudah masuk Tagihan kartu. Menambahkannya lagi di sini membuat Sisa uang tetap sama. |
 | Bagas | Rp 150.000 | tidak | Ditalangin cash dari akun yang tidak mengambil dari wallet. Uang sekarang yang kamu isi sudah tidak termasuk uang itu. |
-| **Piutang di papan** | **Rp 750.000** | | |
+| **Piutang di blok Sisa uang** | **Rp 750.000** | | |
 
 Lihat [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/).
 
@@ -57,11 +59,11 @@ Total tagihan semua kartu kredit: setiap pengeluaran dan talangin di kartu, diku
 | Harbour Platinum | Rp 4.280.000 | - | Rp 4.280.000 |
 | **Tagihan kartu** | | | **Rp 7.471.000** |
 
-Angka per kartu sama dengan **Tagihan kartu ini** di tab **Kartu**. Lihat [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/) dan [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
+Angka per kartu sama dengan tagihannya di tab **Kartu**. Lihat [Sisa limit dan tagihan](/sisaldo-app/panduan/angka/sisa-limit-dan-tagihan/) dan [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
 
 ### Cicilan belum ditagih
 
-Bulan cicilan yang belum ditagih bank. Belum jadi tagihan kamu, tapi uangnya sudah pasti keluar, jadi Sisa uang tetap menguranginya di baris sendiri. Dengan begitu **Tagihan kartu** di papan tetap sama dengan tab **Kartu**. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
+Bulan cicilan yang belum ditagih bank. Belum jadi tagihan kamu, tapi uangnya sudah pasti keluar, jadi Sisa uang tetap menguranginya di baris sendiri. Dengan begitu **Tagihan kartu** di Beranda tetap sama dengan tab **Kartu**. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
 
 ## Yang mengubah Sisa uang
 
@@ -79,17 +81,26 @@ Bulan cicilan yang belum ditagih bank. Belum jadi tagihan kamu, tapi uangnya sud
 
 Budget, kategori, bonus kartu, dan tanda biaya admin tidak pernah mengubah Sisa uang. Semuanya cuma cara lain melihat transaksi yang sama.
 
-<Aside type="note" title="Kalau Sisa uang minus">
-Papan biru berubah jadi merah kalau Sisa uang di bawah nol: tagihan kartu kamu lebih besar dari uang dan piutang yang ada. Nol tetap biru.
-</Aside>
+## Kalau uangnya kurang
+
+Kalau tagihan kartu dan cicilan lebih besar dari uang dan piutang kamu, bloknya jadi merah dan judulnya berganti dari **Sisa uang** jadi **Kurang**. Angkanya adalah berapa kurangnya, jadi tidak ada tanda minus.
+
+<Shot name="dashboard-short" alt="Beranda dengan blok merah: Kurang Rp 3.471.000, bar dengan uang kamu 4.000.000 dan belum tertutup 3.471.000, Uang sekarang Rp 3.250.000, Piutang + Rp 750.000" />
+
+| Bagian | Artinya |
+|---|---|
+| **Kurang** <span class="pin">1</span> | Berapa lagi uang yang dibutuhkan supaya semua tagihan tertutup. |
+| Bar <span class="pin">2</span> | Seluruh bar sekarang adalah tagihan kamu. Bagian hitam tertutup **uang kamu**, bagian bergaris **belum tertutup**. |
+
+Kalau pas nol, bloknya tetap hijau limau.
 
 ## Memeriksa angkanya sendiri
 
-Setiap baris di papan bisa di-tap untuk melihat dari mana angkanya datang.
+Setiap angka di atas bisa di-tap untuk melihat dari mana datangnya.
 
 <Steps>
 
-1. Tap pensil di **Uang sekarang** untuk melihat saldo tiap wallet dan baris penjelasannya.
+1. Tap **Uang sekarang** untuk melihat saldo tiap wallet dan baris penjelasannya.
 
 2. Tap **Piutang** untuk scroll ke daftar per orang, lalu tap orangnya untuk melihat transaksinya.
 

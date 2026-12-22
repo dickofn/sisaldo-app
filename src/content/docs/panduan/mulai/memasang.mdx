@@ -1,40 +1,48 @@
 ---
 title: Memasang Sisaldo
-description: Sisaldo segera hadir di Google Play. Halaman ini menjelaskan apa yang terjadi saat aplikasinya pertama kali dibuka.
+description: Cara mendapatkan Sisaldo dari Google Play, dan apa yang terjadi saat aplikasinya pertama kali dibuka.
 sidebar:
   order: 2
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import GetApp from "../../../../components/GetApp.astro";
 import Shot from "../../../../components/Shot.astro";
+import { JOIN, PLAY } from "../../../../data/play";
 
-Sisaldo segera hadir di **Google Play**, untuk HP Android 7.0 atau lebih baru. Belum ada link download sampai halamannya di Play Store dibuka; halaman ini akan diperbarui saat itu. Setelah terpasang, Sisaldo tidak butuh internet untuk dipakai.
+Sisaldo dipasang dan di-update lewat **Google Play**. Setelah terpasang, Sisaldo tidak butuh internet untuk dipakai.
 
-<Aside type="note" title="Tidak ada lagi file APK">
-Sisaldo dulu dibagikan sebagai file APK. Sekarang tidak lagi: Sisaldo hanya dipasang dan di-update lewat Google Play. Lihat [Update aplikasi](/sisaldo-app/panduan/data/update/).
-</Aside>
+## Dapatkan dari Google Play
+
+{PLAY.store ? null : JOIN.id.why}
+
+<GetApp />
 
 ## Pertama kali dibuka
 
 Sisaldo terbuka di **Beranda** dalam keadaan kosong: tidak ada akun, kartu, atau data contoh. Bahasanya ikut bahasa HP (Indonesia kalau HP kamu berbahasa Indonesia, selain itu English), dan bisa diganti kapan saja di [Bahasa dan tampilan](/sisaldo-app/panduan/mulai/bahasa-dan-tampilan/).
 
-<Shot name="first-run" alt="Beranda yang masih kosong: tulisan Sisa uang muncul di sini setelah kamu isi uang sekarang, lalu tiga langkah Isi uang kamu, Tambah kartu pertama, dan Catat pengeluaran pertama" marks={false} />
+<Shot name="first-run" alt="Beranda yang masih kosong: tiga langkah Isi uang kamu, Tambah akun pertama, dan Catat pengeluaran pertama, lalu blok Sisa uang dengan tulisan Sisa uang muncul di sini setelah kamu isi uang sekarang" marks={false} />
 
 | Yang terlihat | Artinya |
 |---|---|
-| **Sisa uang muncul di sini setelah kamu isi uang sekarang.** | Belum ada wallet atau akun, jadi belum ada angka yang bisa dihitung. |
 | Tiga langkah bernomor | Panduan awal di Beranda. Ikuti [Langkah pertama](/sisaldo-app/panduan/mulai/langkah-pertama/). |
 | **Nanti dulu** | Menutup panel tiga langkah untuk seterusnya di HP ini. |
+| **Sisa uang muncul di sini setelah kamu isi uang sekarang.** | Belum ada wallet atau akun, jadi belum ada angka yang bisa dihitung. |
 
-Tidak ada yang perlu didaftarkan. Sisaldo tidak punya akun atau login: semua data tersimpan di HP ini.
+Tidak ada yang perlu didaftarkan. Sisaldo tidak punya akun atau login: semua data tersimpan di HP ini. Versi gratisnya langsung bisa dipakai; apa saja yang ada di Pro dijelaskan di [Gratis dan Pro](/sisaldo-app/panduan/mulai/gratis-dan-pro/).
 
-## Pindah dari HP atau versi lain
+## Pindah dari HP lain
 
-Data Sisaldo ada di HP, jadi pindahkan sendiri sebelum menghapus versi yang lama:
+Data Sisaldo ada di HP, jadi pindahkan sendiri sebelum menghapus yang lama. Kedua cara ini ada di Sisaldo Pro:
 
 | Cara | Langkahnya |
 |---|---|
-| File backup | Di versi lama, buat backup ke file dan simpan di luar HP, lalu import di versi baru. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/). |
+| File backup | Di HP lama, export backup dan simpan file-nya di luar HP, lalu import di HP baru. Lihat [Backup dan import](/sisaldo-app/panduan/data/backup/). |
 | Google Drive | Hubungkan [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) di keduanya dengan akun Google yang sama. |
 
-Uninstall menghapus semua data di HP itu, jadi pastikan backup-nya sudah ada di tempat lain dulu. Setelah pindah, izinkan lagi notifikasi dan SMS kalau dulu kamu pakai, dan pasang ulang widget di layar HP.
+<Aside type="caution" title="Uninstall menghapus semua data">
+Uninstall menghapus semua data di HP itu, jadi pastikan backup-nya sudah ada di tempat lain dulu.
+</Aside>
+
+Setelah pindah, izinkan lagi notifikasi dan SMS kalau dulu kamu pakai, dan pasang ulang widget di layar HP.

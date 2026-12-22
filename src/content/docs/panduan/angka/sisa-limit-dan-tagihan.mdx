@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-Setiap kartu kredit punya dua angka. **Sisa limit** menjawab "berapa lagi yang bisa saya belanjakan dengan kartu ini?". **Tagihan kartu ini** menjawab "berapa yang harus saya bayar ke bank?". Keduanya dihitung dari transaksi yang sama, tapi tidak dari baris yang sama.
+Setiap kartu kredit punya dua angka. **Sisa limit** menjawab "berapa lagi yang bisa saya belanjakan dengan kartu ini?". **Tagihan** menjawab "berapa yang harus saya bayar ke bank?". Keduanya dihitung dari transaksi yang sama, tapi tidak dari baris yang sama.
 
 ```
 Sisa limit         = Limit − (transaksi ber-tanggal + cicilan belum ditagih)
@@ -19,18 +19,18 @@ Tagihan kartu ini  = semua transaksi di kartu, ber-tanggal dan pending, kecuali 
 
 ## Di mana angkanya tampil
 
-<Shot name="cards" alt="Tab Kartu: limit gabungan Everyday cards dengan sisa Rp 27.939.000 dari Rp 30.000.000, lalu Aurora Visa dengan Tagihan kartu ini Rp 556.000 termasuk 1 transaksi pending" marks={[1, 2, null, null, null]} />
+<Shot name="cards" alt="Tab Kartu: Aurora Visa dengan tagihan Rp 556.000 termasuk 1 pending, dan sisa 27.939.000 dari limit 30.000.000 berdua Nimbus Mastercard" marks={[null, 1, null, 2, null, null]} />
 
 | Bagian | Artinya |
 |---|---|
-| Blok limit <span class="pin">1</span> | **Sisa limit** kartu atau limit gabungan. `sisa, terpakai Rp 2.061.000 dari Rp 30.000.000` menunjukkan pemakaian dan limitnya. |
-| **Tagihan kartu ini** <span class="pin">2</span> | Yang harus dibayar ke bank, termasuk pending. Catatan di bawahnya menyebut berapa transaksi pending yang ikut. |
+| Tagihan <span class="pin">1</span> | Yang harus dibayar ke bank. `Tagihan kartu ini, termasuk 1 pending` menyebut berapa transaksi pending yang ikut. |
+| Limit <span class="pin">2</span> | `sisa 27.939.000 dari limit 30.000.000`: sisa limitnya, dan limitnya. Kalau limitnya dipakai bersama, tertulis juga dengan siapa. |
 
-Sisa limit juga tampil di **Beranda** (bagian **Sisa limit**) dan di form transaksi, di bawah kartu yang dipilih (`Sisa limit Rp 27.939.000`).
+Sisa limit juga tampil di **Beranda**, di bawah nama tiap kartu, dan di form transaksi, di dalam pilihan akunnya.
 
 ## Contoh dengan angka
 
-| Kartu | Limit | Ber-tanggal | Pending | Sisa limit | Tagihan kartu ini |
+| Kartu | Limit | Ber-tanggal | Pending | Sisa limit | Tagihan |
 |---|---|---|---|---|---|
 | Aurora Visa | gabungan | Rp 76.000 | Rp 480.000 | lihat Everyday cards | Rp 556.000 |
 | Nimbus Mastercard | gabungan | Rp 1.985.000 | Rp 650.000 | lihat Everyday cards | Rp 2.635.000 |
@@ -63,7 +63,7 @@ Bank menahan seluruh sisa pokok cicilan di limit sejak hari konversi, tapi menag
 | Bulan cicilan belum ditagih | ya | tidak | ya, di baris **Cicilan belum ditagih** |
 | Transaksi ber-tanggal, bulan cicilan yang sudah ditagih | ya | ya | ya |
 
-Di tab **Kartu**, kartu dengan cicilan menulis berapa bulan cicilan yang belum ditagih tapi sudah memakai limit. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
+Di tab **Kartu**, kartu dengan cicilan menulisnya sendiri, misalnya **3 bulan cicilan belum ditagih, tapi sudah memakai limit.** Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
 
 ## Yang mengubah kedua angka
 
@@ -79,7 +79,7 @@ Di tab **Kartu**, kartu dengan cicilan menulis berapa bulan cicilan yang belum d
 Untuk transaksi dalam mata uang asing, yang dihitung adalah **Nominal di tagihan** begitu kamu mengisinya, dan perkiraan dari kurs sebelum itu. Lihat [Mata uang asing](/sisaldo-app/panduan/transaksi/mata-uang-asing/).
 
 <Aside type="caution" title="Lewat limit">
-Kalau pemakaian melebihi limit, blok limitnya menulis **Lewat** sekian **dari limit** kartunya dengan warna merah, dan form transaksi menulis **Lewat limit** dengan nominalnya di bawah kartu itu.
+Kalau pemakaian melebihi limit, tulisannya berganti jadi **lewat** sekian **dari limit** kartunya, dengan warna merah. Di form transaksi, pilihan kartunya juga menulis **lewat** dan nominalnya.
 </Aside>
 
 Akun cash atau debit tidak punya limit dan tagihan, jadi kedua angka ini tidak ada untuknya. Lihat [Akun cash dan debit](/sisaldo-app/panduan/angka/cash/).

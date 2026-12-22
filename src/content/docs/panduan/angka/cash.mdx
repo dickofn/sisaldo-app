@@ -58,9 +58,16 @@ Cara cepat: waktu membuat wallet baru, nyalakan **Saya juga bayar langsung dari 
 Di form transaksi, akun yang mengambil dari wallet menulis `Ambil dari Rekening bank` (dengan nama wallet-nya) di bawah pilihan akun, jadi kamu tahu wallet mana yang akan berubah.
 
 <Aside type="caution" title="Transaksi lama tidak ikut berubah">
-Wallet yang dipakai disimpan di setiap transaksi saat transaksi itu disimpan. Mengganti **Ambil dari** nanti cuma berlaku untuk transaksi baru. Transaksi cash dari sebelum v1.3.0 tetap cuma dicatat, jadi angka lama kamu tidak bergeser setelah update. Kalau akun sebuah transaksi di-edit, wallet-nya ikut akun yang baru.
+Wallet yang dipakai disimpan di setiap transaksi saat transaksi itu disimpan. Mengganti **Ambil dari** nanti cuma berlaku untuk transaksi baru. Transaksi cash dari sebelum ada wallet (sebelum v1.2.0) tetap cuma dicatat, jadi angka lama kamu tidak bergeser setelah update. Kalau akun sebuah transaksi di-edit, wallet-nya ikut akun yang baru.
 </Aside>
 
 ## Di tab Kartu
 
-Akun cash atau debit juga tampil di tab **Kartu**, dengan tulisan `Tanpa limit, tanpa tagihan.` dan kolom **Catatan**. Catatan itu tempat menulis bebas, misalnya berapa cash yang kamu pegang sekarang. Catatan tidak mengubah angka apa pun.
+Akun cash atau debit juga tampil di tab **Kartu**, di bawah semua kartu kredit, masing-masing satu baris:
+
+| Tulisan di kanan | Artinya |
+|---|---|
+| **Cuma dicatat** | Akun ini tidak mengambil dari wallet mana pun |
+| **Ambil dari Rekening bank** | Belanja di akun ini mengurangi saldo wallet itu |
+
+Tap barisnya untuk melihat transaksinya.

@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-Transaksi **Pending** adalah transaksi tanpa tanggal: uangnya sudah kamu putuskan untuk dibelanjakan, tapi belum ditagih ke kartu. Contohnya tiket yang sudah dipesan tapi belum dipotong, atau tagihan servis yang pasti datang bulan ini. Kamu memilihnya di **Tanggal › Pending** waktu mencatat transaksi.
+Transaksi **Pending** adalah transaksi tanpa tanggal: uangnya sudah kamu putuskan untuk dibelanjakan, tapi belum ditagih ke kartu. Contohnya tiket yang sudah dipesan tapi belum dipotong, atau tagihan servis yang pasti datang bulan ini. Kamu memilih **Pending** di bar tanggal waktu mencatat transaksi.
 
 Satu aturan menentukan semuanya: **angka tentang uang kamu menghitung transaksi pending, angka tentang kartu tidak.**
 
@@ -18,9 +18,10 @@ Satu aturan menentukan semuanya: **angka tentang uang kamu menghitung transaksi 
 |---|---|---|
 | **Tagihan kartu** dan **Tagihan kartu ini** | dihitung | dihitung |
 | **Sisa uang** | dihitung | dihitung |
-| **Sisa limit** | tidak | dihitung |
+| Sisa limit | tidak | dihitung |
 | **Progres bonus** | tidak | dihitung |
-| **Budget**, **Pengeluaran per kategori**, **Hari ini** | tidak | dihitung |
+| **Sisa budget**, **Pengeluaran bulan ini**, pengeluaran hari ini | tidak | dihitung |
+| **Keluar** dan **Masuk** di tab Transaksi | tidak, ditulis sendiri sebagai **Pending** | dihitung |
 | Saldo wallet | tidak, kecuali **Bayar kartu** | dihitung |
 
 Kenapa beda? Sisa limit adalah fakta tentang kartu: bank baru mengurangi limit setelah transaksinya benar-benar masuk. Tagihan adalah fakta tentang uang kamu: pengeluaran yang sudah kamu putuskan tetap harus dibayar, sudah masuk atau belum. Kedua angka itu benar, dan memang tidak harus sama.
@@ -46,13 +47,13 @@ Waktu membayar kartu, kedua angka ditawarkan sebagai tombol:
 
 ## Di mana transaksi pending terlihat
 
-<Shot name="ledger" alt="Tab Transaksi bulan Desember 2026: grup Pending di paling atas berisi Tiket Bus Antar Kota Rp 480.000 dan Servis AC tahunan Rp 650.000, total Rp 1.130.000" marks={[null, null, null, 1]} />
+<Shot name="ledger" alt="Tab Transaksi bulan Desember 2026: dua tiket pending di atas daftar, Tiket Bus Antar Kota Rp 480.000 dan Servis AC tahunan Rp 650.000, total Rp 1.130.000" marks={[null, null, null, 1]} />
 
 | Tempat | Yang tampil |
 |---|---|
-| Papan Beranda | `Termasuk 2 transaksi pending yang belum masuk tagihan kartu mana pun.` |
-| Tab **Kartu** | `Termasuk 1 transaksi pending yang belum masuk ke kartu.` di bawah tagihan tiap kartu |
-| Tab **Transaksi** | Grup **Pending** <span class="pin">1</span> di paling atas, dengan totalnya (di contoh Rp 1.130.000) |
+| Beranda | `termasuk 2 pending` di bawah **Tagihan kartu** |
+| Tab **Kartu** | `Tagihan kartu ini, termasuk 1 pending` di bawah tagihannya |
+| Tab **Transaksi** | Satu baris tiket <span class="pin">1</span> di atas daftar, dengan jumlah dan totalnya (di contoh **2 pending**, Rp 1.130.000). Geser ke samping untuk melihat yang lain, tap untuk membukanya. |
 | Filter **Status** di tab Transaksi | **Pending** atau **Ada tanggal** |
 
 ## Memberi tanggal
@@ -65,11 +66,11 @@ Begitu bank menagih, beri tanggal supaya transaksinya ikut mengurangi sisa limit
 
 2. Tap **Jadikan hari ini**. Sisaldo menjelaskan dulu apa yang berubah: transaksi ini sudah dihitung di uang kamu, dan setelah diberi tanggal, sisa limit kartunya ikut berkurang.
 
-3. Konfirmasi. Transaksinya pindah dari grup **Pending** ke tanggal hari ini.
+3. Konfirmasi. Transaksinya pindah dari tiket pending ke tanggal hari ini.
 
 </Steps>
 
-Kalau tanggal tagihnya bukan hari ini, tap **Edit** dan pilih **Tanggal lain**. Lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/).
+Kalau tanggal tagihnya bukan hari ini, pilih **Tanggal** di lembar detailnya, lalu **Simpan**. Lihat [Detail, edit, dan hapus](/sisaldo-app/panduan/transaksi/detail-dan-edit/).
 
 ## Pending di jenis lain
 

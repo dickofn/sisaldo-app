@@ -6,7 +6,10 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../components/Pro.astro";
 import Shot from "../../../../components/Shot.astro";
+
+<Pro limit="rule" />
 
 Banyak kartu kredit memberi bonus kalau kamu bertransaksi cukup sering atau cukup banyak dalam satu periode: misalnya 10 transaksi minimal Rp 100.000 per bulan, atau cashback setelah belanja Rp 5.000.000. Sisaldo menghitung progresnya dari transaksi kamu, jadi kamu tahu masih kurang berapa sebelum periodenya habis.
 
@@ -16,31 +19,34 @@ Banyak kartu kredit memberi bonus kalau kamu bertransaksi cukup sering atau cuku
 
 1. Buka **Pengaturan** › **Bonus kartu**.
 
-2. Di **Tambah bonus untuk** <span class="pin">2</span>, ketuk kartunya.
+2. Di **Tambah bonus untuk** <span class="pin">2</span>, tap kartunya.
 
-   <Shot name="bonus" alt="Halaman Bonus kartu: bonus Aurora Visa (10 transaksi, minimal Rp 100.000 per transaksi, reset setelah tanggal 1) dengan progres 4 dari 10, lalu Tambah bonus untuk Nimbus Mastercard dan Harbour Platinum" />
+   <Shot name="bonus" alt="Halaman Bonus kartu: bonus Aurora Visa (10 transaksi, minimal Rp 100.000 per transaksi, reset setelah tanggal 1) dengan empat dari sepuluh kotak terisi, lalu Tambah bonus untuk Nimbus Mastercard dan Harbour Platinum" />
 
-3. Isi editornya (lihat tabel di bawah), lalu ketuk **Simpan**.
+3. Isi editornya (lihat tabel di bawah), lalu tap **Simpan**.
 
 </Steps>
 
-Satu kartu punya satu bonus. Kartu yang sudah punya bonus hilang dari **Tambah bonus untuk**, dan bonusnya muncul di **Bonus kamu** <span class="pin">1</span>; ketuk untuk mengedit atau menghapusnya dengan **Hapus bonus**. Bonus hanya untuk kartu kredit, jadi akun cash tidak muncul di sini.
+Satu kartu punya satu bonus. Kartu yang sudah punya bonus hilang dari **Tambah bonus untuk**, dan bonusnya muncul di daftar di atasnya <span class="pin">1</span>; tap untuk mengedit atau menghapusnya dengan **Hapus bonus**. Bonus cuma untuk kartu kredit, jadi akun cash tidak muncul di sini.
 
 ## Isi editor bonus
 
-<Shot name="bonus-editor" alt="Editor bonus Aurora Visa: Didapat dari Jumlah transaksi, Target (transaksi) 10, Minimal per transaksi 100.000, Reset setiap tanggal 1, Biaya admin Tidak dihitung, Transaksi yang di-refund Tidak dihitung, dan Cicilan" />
+<div class="shots">
+<Shot name="bonus-editor" alt="Editor bonus Aurora Visa, bagian atas: Didapat dari Jumlah transaksi, Target (transaksi) 10, Minimal per transaksi 100.000, dan Reset setiap tanggal dengan Tanggal tertentu berisi 1" />
+<Shot name="bonus-editor-2" alt="Editor bonus Aurora Visa, bagian bawah: Biaya admin Tidak dihitung, Transaksi yang di-refund Tidak dihitung, Cicilan Hitung transaksi awal, dan tombol Hapus bonus" marks={[5, 6, 7]} />
+</div>
 
 | Kolom | Isinya |
 |---|---|
 | **Didapat dari** <span class="pin">1</span> | **Jumlah transaksi** kalau bonusnya untuk sejumlah transaksi, atau **Total pengeluaran** kalau untuk total belanja. |
 | **Target** <span class="pin">2</span> | **Target (transaksi)**, misalnya 10, atau **Target (rupiah)**, misalnya 5.000.000. |
 | **Minimal per transaksi** <span class="pin">3</span> | Transaksi di bawah nominal ini tidak dihitung. Isi 0 kalau semua transaksi dihitung. |
-| **Reset setiap tanggal** <span class="pin">4</span> | Tanggal terakhir periode, 1 sampai 31, atau ketik `last` untuk akhir bulan. Hitungan mulai lagi hari berikutnya. |
+| **Reset setiap tanggal** <span class="pin">4</span> | Hari terakhir periodenya: **Akhir bulan**, atau **Tanggal tertentu** lalu isi 1 sampai 31. Hitungan mulai lagi hari berikutnya. |
 | **Biaya admin** <span class="pin">5</span> | **Tidak dihitung** atau **Dihitung**. Bank biasanya tidak menghitung biaya admin dan iuran tahunan. |
-| **Transaksi yang di-refund** | **Tidak dihitung** atau **Dihitung**. Pengeluaran yang refund-nya sudah masuk biasanya dibatalkan bank dari hitungan. |
-| **Cicilan** | **Hitung tiap tagihan**: tiap bulan cicilan yang sudah ditagih dihitung di bulannya. **Hitung transaksi awal**: transaksi aslinya dihitung di tanggal belanjanya, dan bulan cicilannya tidak, termasuk cicilan yang dipilih waktu checkout. |
+| **Transaksi yang di-refund** <span class="pin">6</span> | **Tidak dihitung** atau **Dihitung**. Pengeluaran yang refund-nya sudah masuk biasanya dibatalkan bank dari hitungan. |
+| **Cicilan** <span class="pin">7</span> | **Hitung tiap tagihan**: tiap bulan cicilan yang sudah ditagih dihitung di bulannya. **Hitung transaksi awal**: transaksi aslinya dihitung di tanggal belanjanya, dan bulan cicilannya tidak, termasuk cicilan yang dipilih waktu checkout. |
 
-Contoh periode: dengan **Reset setiap tanggal** 1, periodenya 2 Des sampai 1 Jan, lalu 2 Jan sampai 1 Feb, dan seterusnya. Dengan `last`, periodenya satu bulan kalender penuh.
+Contoh periode: dengan **Reset setiap tanggal** 1, periodenya 2 Des sampai 1 Jan, lalu 2 Jan sampai 1 Feb, dan seterusnya. Dengan **Akhir bulan**, periodenya satu bulan kalender penuh.
 
 ## Transaksi yang dihitung
 
@@ -59,19 +65,20 @@ Untuk transaksi mata uang asing, yang dibandingkan dengan minimal adalah nominal
 
 ## Melihat progres
 
-Progres bonus muncul di dua tempat: di **Beranda** dan di kotak kartunya di tab **Kartu**.
+Progres bonus muncul di dua tempat: di **Beranda** dan di blok kartunya di tab **Kartu**. Untuk bonus yang menghitung transaksi, setiap kotak adalah satu transaksi.
 
 <div class="shots">
 <Shot name="dashboard-bonus" alt="Bagian Beranda dengan Progres bonus Aurora Visa, 4 dari 10" marks={[null, 1]} />
-<Shot name="cards" alt="Tab Kartu dengan Progres bonus Aurora Visa 4 dari 10, transaksi yang masuk hitungan sampai sekarang, 2 Des sampai 1 Jan" marks={[null, null, null, 2]} />
+<Shot name="cards" alt="Tab Kartu dengan baris Bonus 4 dari 10 di blok Aurora Visa" marks={[null, null, null, null, 2]} />
 </div>
 
 | Bagian | Artinya |
 |---|---|
-| Progres di **Beranda** <span class="pin">1</span> | Semua bonus kartu kamu sekaligus. |
-| Progres di tab **Kartu** <span class="pin">2</span> | **4 dari 10** dan kalimat **transaksi yang masuk hitungan sampai sekarang, 2 Des sampai 1 Jan**. Setelah target tercapai, kalimatnya berganti jadi **bonus didapat**. |
+| **Progres bonus** di **Beranda** <span class="pin">1</span> | Semua bonus kartu kamu sekaligus. **4 dari 10**, lalu **transaksi, sampai 1 Jan**: hari terakhir periodenya. |
+| **Bonus** di tab **Kartu** <span class="pin">2</span> | Progres yang sama, dalam satu baris. |
+| **Didapat** | Targetnya sudah tercapai. Warnanya jadi hijau. |
 
-Ketuk progresnya untuk membuka tab **Transaksi** dengan chip **Bonus: Aurora Visa, 2 Des sampai 1 Jan**. Isinya persis transaksi yang dihitung, tidak lebih dan tidak kurang, jadi kamu bisa mencocokkannya satu per satu dengan aturan bank.
+Tap progresnya untuk membuka tab **Transaksi** dengan filter **Bonus: Aurora Visa, 2 Des sampai 1 Jan**. Isinya persis transaksi yang dihitung, tidak lebih dan tidak kurang, jadi kamu bisa mencocokkannya satu per satu dengan aturan bank.
 
 <Aside type="note">
 Angka Sisaldo bisa beda dari hitungan bank kalau aturan bank berbeda dengan yang kamu isi, atau kalau ada transaksi yang belum diberi tanggal. Buka daftar transaksi yang dihitung untuk menemukan bedanya, lalu sesuaikan editornya.

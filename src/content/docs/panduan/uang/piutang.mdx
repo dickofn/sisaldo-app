@@ -8,13 +8,13 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 
-**Talangin** dipakai kalau kamu membayar sesuatu untuk orang lain dan uangnya akan diganti. Semua talangin yang belum dibayar balik terkumpul di **Piutang**: di papan Beranda sebagai satu angka, dan di bawahnya per orang.
+**Talangin** dipakai kalau kamu membayar sesuatu untuk orang lain dan uangnya akan diganti. Semua talangin yang belum dibayar balik terkumpul di **Piutang**: di blok Sisa uang sebagai satu angka, dan lebih ke bawah di Beranda per orang.
 
 ## Mencatat talangin
 
 <Steps>
 
-1. Tap tombol kuning **+**, lalu tap **Jenis** dan pilih **Talangin**.
+1. Tap tombol **+**, lalu tap **Pengeluaran** di kiri atas dan pilih **Talangin**.
 
 2. Ketik **Nominal**, lalu pilih **Akun** yang kamu pakai membayar.
 
@@ -40,16 +40,16 @@ Baris terakhir sengaja tidak dihitung. Uang sekarang yang kamu isi sendiri sudah
 
 Bagian **Piutang** di Beranda muncul selama ada yang belum dibayar.
 
-<Shot name="dashboard-bonus" alt="Bagian Piutang di Beranda: Rani 1 transaksi Rp 750.000, Bagas 1 transaksi ditalangin cash Rp 150.000, Total Rp 900.000, dan catatan bahwa Rp 750.000 dihitung di Sisa uang" marks={[null, null, 1]} />
+<Shot name="dashboard-bonus" alt="Bagian Piutang di Beranda, total Rp 900.000: Rani 1 transaksi 750.000, Bagas 1 transaksi ditalangin cash 150.000, dan catatan bahwa Rp 750.000 dihitung di Sisa uang" marks={[null, null, 1]} />
 
 | Bagian | Contoh di gambar |
 |---|---|
 | Baris per orang <span class="pin">1</span> | **Rani**, `1 transaksi`, Rp 750.000: tiket konser yang dibayar dengan kartu Harbour Platinum |
 | `ditalangin cash` | **Bagas**, Rp 150.000, dibayar dari akun Cash yang tidak mengambil dari wallet |
-| **Total** | Rp 900.000, semua yang masih utang |
+| Angka di kanan judul | Rp 900.000, semua yang masih utang |
 | Catatan di bawahnya | `Rp 750.000 dari ini dihitung di Sisa uang. Rp 150.000 ditalangin cash, yang sudah diperhitungkan di uang sekarang.` |
 
-Karena itu **Piutang** di papan Beranda tertulis + Rp 750.000, bukan Rp 900.000. Tap baris seseorang untuk membuka tab **Transaksi** yang cuma berisi talangin untuk orang itu.
+Karena itu **Piutang** di blok Sisa uang tertulis + Rp 750.000, bukan Rp 900.000. Tap baris seseorang untuk membuka tab **Transaksi** yang cuma berisi talangin untuk orang itu.
 
 ## Menandai sudah dibayar
 
@@ -78,7 +78,7 @@ Yang tetap sama setelah dibayar: kalau talanginnya pakai kartu kredit, tagihan k
 
 **Pengaturan › Orang** berisi semua nama yang pernah kamu talangin, dengan jumlah transaksinya.
 
-<Shot name="people" alt="Halaman Orang: Rani dan Bagas, masing-masing dengan jumlah transaksi yang masih utang" marks={false} />
+<Shot name="people" alt="Halaman Orang: Rani Rp 750.000 dan Bagas Rp 150.000, masing-masing 1 transaksi, masih utang ke kamu, dan tombol Tambah orang" marks={false} />
 
 | Aksi | Hasilnya |
 |---|---|

@@ -1,0 +1,109 @@
+---
+title: Gratis dan Pro
+description: Apa saja isi versi gratis, apa yang ditambah Sisaldo Pro, arti Terkunci, dan cara memakai kupon.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import { PRO_PRICE } from "../../../../data/release";
+
+Sisaldo bisa dipakai gratis. Semua cara menghitungnya ada di versi gratis; yang dibatasi cuma jumlahnya. **Sisaldo Pro** menghapus batas itu, dan menambah saran otomatis, backup, dan sync. Harganya **{PRO_PRICE}, sekali bayar**. Bukan langganan, jadi tidak ada tagihan bulanan.
+
+## Bedanya
+
+| | Versi gratis | Sisaldo Pro |
+|---|---|---|
+| Kartu kredit | 3 | tanpa batas |
+| Akun cash atau debit | 3 | tanpa batas |
+| Wallet | 3 | tanpa batas |
+| Bonus kartu | 3 | tanpa batas |
+| Budget | 3 | tanpa batas |
+| Kategori | 3 | tanpa batas |
+| [Saran dari notifikasi dan SMS](/sisaldo-app/panduan/otomatis/notifikasi-dan-sms/) | tidak ada | ada |
+| [Backup, Export, dan Import](/sisaldo-app/panduan/data/backup/) | tidak ada | ada |
+| [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/) | tidak ada | ada |
+| Yang lain: Sisa uang, tagihan, limit gabungan, cicilan, talangin, mata uang asing, biaya admin, widget, tema gelap | ada | ada |
+| Jumlah transaksi | tanpa batas | tanpa batas |
+
+Yang tidak memakan jatah: akun yang dinonaktifkan, dan budget **Sekali** yang sudah berakhir.
+
+<Aside type="caution" title="Di versi gratis, datanya cuma ada di satu HP">
+Tanpa Pro tidak ada backup dan tidak ada sync. Kalau HP hilang, rusak, atau Sisaldo di-uninstall, catatannya ikut hilang. Halaman **Sistem** juga mengingatkan ini.
+</Aside>
+
+## Terkunci
+
+Kalau satu jenis berisi lebih dari 3, tiga yang **pertama dibuat** tetap terbuka dan sisanya **Terkunci**. Ini bisa terjadi kalau kamu sudah punya banyak sebelum versi gratis ada batasnya, atau kalau Pro kamu di-refund.
+
+<Shot name="pro-locked" alt="Halaman Kategori di versi gratis: tulisan 3 kategori terkunci. Upgrade, atau hapus satu supaya ada slot, tombol Upgrade ke Pro, lalu enam kategori dengan Kesehatan, Hiburan, dan Biaya bank bertanda Terkunci" />
+
+| Bagian | Artinya |
+|---|---|
+| Kalimat di atas <span class="pin">1</span> | Berapa yang terkunci, dan cara membukanya tanpa upgrade. |
+| **Upgrade ke Pro** <span class="pin">2</span> | Membuka lembar Sisaldo Pro. |
+| Baris bertanda **Terkunci** <span class="pin">3</span> | Tap untuk melihat pilihannya: upgrade, atau hapus (untuk akun: nonaktifkan) yang ini. |
+
+**Terkunci tidak berarti hilang.** Semua yang terkunci tetap dihitung di setiap angka:
+
+| Yang terkunci | Tetap jalan | Tidak bisa |
+|---|---|---|
+| Kartu atau akun | Tagihannya, sisa limitnya, dan semua transaksinya tetap ada dan ikut dihitung di **Sisa uang** | Diedit, atau dipilih untuk transaksi baru |
+| Wallet | Saldonya tetap masuk **Uang sekarang** | Diedit, atau dipilih untuk transaksi baru |
+| Kategori | Labelnya tetap ada di transaksi lama dan di **Pengeluaran bulan ini** | Diedit, atau dipilih untuk transaksi baru |
+| Budget dan bonus kartu | Progresnya tetap dihitung | Diedit |
+
+Ada dua cara membukanya: upgrade ke Pro, atau hapus satu yang masih terbuka supaya slotnya pindah ke yang berikutnya. Untuk akun, menonaktifkan sudah cukup. Wallet utama selalu terbuka.
+
+Transaksi lama di kartu yang terkunci tetap bisa diedit, dan kartunya tidak berubah.
+
+## Upgrade ke Pro
+
+<Shot name="pro-sheet" alt="Lembar Sisaldo Pro: kartu, akun, wallet, bonus, budget, dan kategori tanpa batas, saran dari SMS dan notifikasi, Backup, Export, dan Import, Sync Google Drive, harga Rp 49.900, tombol Upgrade ke Pro, Sudah beli? Cek lagi, dan Punya kupon?" />
+
+<Steps>
+
+1. Buka **Pengaturan**, lalu tap **Sisaldo Pro** di grup **Aplikasi**. Lembar yang sama juga terbuka kalau kamu menambah yang keempat, atau tap fitur yang ada di Pro.
+
+2. Cek harganya <span class="pin">1</span>. Harga ini datang langsung dari Google Play.
+
+3. Tap **Upgrade ke Pro** <span class="pin">2</span>, lalu selesaikan pembayarannya di Google Play.
+
+4. Tulisannya berganti jadi **Pro, terima kasih**, dan semua yang terkunci langsung terbuka.
+
+</Steps>
+
+| Yang tampil | Artinya |
+|---|---|
+| **Menunggu pembayaran** | Cara bayarnya baru selesai nanti, misalnya bayar di minimarket. Pro aktif sendiri setelah Google Play menerima uangnya. |
+| **Pembelian gagal.** | Tidak ada yang dibeli. Coba lagi, atau ganti cara bayar di Google Play. |
+| **Gagal terhubung ke Google Play.** | HP offline, atau Play Store di HP ini belum siap. Coba lagi nanti. |
+
+## Pakai kupon
+
+Punya kode kupon Sisaldo Pro? Kuponnya dipakai lewat Google Play, dan kamu tidak bayar apa-apa.
+
+<Shot name="pro-coupon" alt="Lembar Sisaldo Pro dengan kolom Kode kupon berisi KODEKUPON dan tombol Pakai di Google Play" max={360} />
+
+<Steps>
+
+1. Buka **Pengaturan** › **Sisaldo Pro**, lalu tap **Punya kupon?**
+
+2. Ketik kodenya di **Kode kupon** <span class="pin">1</span>.
+
+3. Tap **Pakai di Google Play** <span class="pin">2</span>. Google Play terbuka dengan kode itu sudah terisi.
+
+4. Konfirmasi di Google Play. Google Play yang memeriksa apakah kodenya masih berlaku.
+
+5. Kembali ke Sisaldo. Pro langsung aktif. Kalau belum, buka lembarnya lagi dan tap **Sudah beli? Cek lagi**.
+
+</Steps>
+
+## Pindah HP
+
+Pro kamu tercatat di akun Google yang dipakai membeli, bukan di HP-nya. Di HP baru, login ke Play Store dengan akun yang sama, pasang Sisaldo, lalu buka. Kalau masih tertulis versi gratis, tap **Sudah beli? Cek lagi**.
+
+Sisaldo mengingat jawaban terakhir dari Google Play, jadi Pro tetap aktif waktu HP kamu offline.
+
+Yang tidak ikut pindah sendiri adalah datanya. Bawa dengan [file backup](/sisaldo-app/panduan/data/backup/) atau [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/).
