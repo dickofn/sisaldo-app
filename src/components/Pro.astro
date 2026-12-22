@@ -42,7 +42,7 @@ const THINGS: Record<"id" | "en", Record<Kind, string>> = {
         : feature
           ? `This feature comes with Sisaldo Pro: ${PRO_PRICE}, one payment.`
           : `The free version holds ${THINGS.en[limit!]}. Pro has no limit.`
-    }
+    }{" "}
     <a href={page}>{lang === "id" ? "Lihat Gratis dan Pro" : "See Free and Pro"}</a>
   </span>
 </p>
