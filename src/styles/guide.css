@@ -138,7 +138,7 @@ h1#_top {
   font-size: 0.72rem;
   font-weight: 800;
 }
-starlight-menu-button button {
+.sl-menu-button {
   background: var(--panel) !important;
   color: var(--ink) !important;
 }
