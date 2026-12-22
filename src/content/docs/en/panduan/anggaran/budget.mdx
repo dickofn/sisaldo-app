@@ -6,11 +6,14 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
 
-A budget is an amount you allow yourself for a period, such as Rp 1.000.000 a month for eating out. Sisaldo counts a transaction toward it by its category, by the text in its description, or by the account it was paid with. There is nothing extra to fill in when you record a transaction.
+<Pro limit="budget" />
 
-Budgets are optional. Until one exists, there is no **Budgets** section on the **Dashboard**.
+A budget is an amount you allow yourself for a period, such as Rp 1.000.000 a month for eating out. Sisaldo counts a transaction toward it by its category, by the text in its description, or by the account it was paid with. There is nothing extra to fill in when you record a transaction.
+
+Budgets are optional. Until one exists, there is no **Left in budgets** section on the **Dashboard**.
 
 <Aside type="tip" title="A budget never changes the main figures">
 A budget only counts; it moves no money. **Left over**, limit left and what a card owes are the same with or without a budget, and whether you are under it or over it.
@@ -20,15 +23,15 @@ A budget only counts; it moves no money. **Left over**, limit left and what a ca
 
 Open **Settings** › **Budgets**.
 
-<Shot name="budgets" alt="The Budgets page: Belanja bulanan with Rp 1.059.000 left of Rp 2.000.000, Makan di luar with Rp 203.500 left of Rp 1.000.000, both 1 to 31 Dec, and the Add a budget button" />
+<Shot name="budgets" alt="The Budgets page: Belanja bulanan Rp 1.059.000, Spent 941.000 of 2.000.000, and Makan di luar Rp 203.500, Spent 796.500 of 1.000.000, both until 31 Dec, and the Add a budget button" />
 
 | Part | What it means |
 |---|---|
-| **Belanja bulanan** <span class="pin">1</span> | The budget's name, what is left of it (Rp 1.059.000), a bar filled by what has been spent, then **left, Rp 941.000 spent of Rp 2.000.000** and the period, **1 to 31 Dec**. |
+| **Belanja bulanan** <span class="pin">1</span> | The budget's name, **what is left** of it (Rp 1.059.000), a bar filled by what has been spent, then **Spent 941.000 of 2.000.000** and the last day of its period, **until 31 Dec**. |
 | **Makan di luar** <span class="pin">2</span> | A second budget, read the same way. Tap a budget to edit it. |
 | **Add a budget** <span class="pin">3</span> | Makes a new budget. |
 
-Once spending passes the amount, the caption changes to **over, ... spent of ...** and turns red.
+Once spending passes the amount, the figure changes to how much it is **over** and turns red. **How it counts** at the top of the page opens a short explanation.
 
 ## Making a budget
 
@@ -50,14 +53,19 @@ Once spending passes the amount, the caption changes to **over, ... spent of ...
 
 </Steps>
 
-<Shot name="budget-editor" alt="Editing the budget Makan di luar: Amount for each period 1.000.000, Period Monthly, Resets after last, Counts Category, Currency All, and Transactions in with Makan & kopi picked" />
+<div class="shots">
+<Shot name="budget-editor" alt="Editing the budget Makan di luar, upper part: Amount for each period 1.000.000, Period Monthly, Resets after End of month, and Counts Category" />
+<Shot name="budget-editor-2" alt="Editing the budget Makan di luar, lower part: Currency All, Transactions in with Makan & kopi picked, then this period's figure Rp 203.500" marks={[5, 6]} />
+</div>
 
 | Part of the editor | What it does |
 |---|---|
-| **Amount for each period** <span class="pin">1</span> | The amount for every period, here Rp 1.000.000. |
+| **Amount for each period** <span class="pin">1</span> | The amount for every period, here Rp 1.000.000. |
 | **Period** <span class="pin">2</span> | **Weekly**, **Monthly** or **One time**. |
-| **Counts** <span class="pin">3</span> | Where transactions are counted from. The line under it sums up your choice, for example **Category or text, on chosen accounts**. |
-| **Transactions in** <span class="pin">4</span> | The categories it counts. Here only **Makan & kopi**. |
+| **Resets after** <span class="pin">3</span> | The last day of its period. See the table below. |
+| **Counts** <span class="pin">4</span> | Where transactions are counted from. The line under it sums up your choice, for example **Category or text, on chosen accounts**. |
+| **Currency** <span class="pin">5</span> | Every transaction, only those in rupiah, or only those in a foreign currency. |
+| **Transactions in** <span class="pin">6</span> | The categories it counts. Here only **Makan & kopi**. |
 
 Below these, a saved budget's editor shows this period's figure and how many transactions match.
 
@@ -66,7 +74,7 @@ Below these, a saved budget's editor shows this period's figure and how many tra
 | Period | What you set | Example |
 |---|---|---|
 | **Weekly** | **Week ends on**: the last day of each week. The new week starts the morning after. | Sunday gives Monday-to-Sunday weeks. |
-| **Monthly** | **Resets after**: a day from 1 to 31, or type `last` for the end of the month. The budget starts over the day after. | `last` gives the 1st to the end of the month. `24` gives the 25th to the 24th of the next month. |
+| **Monthly** | **Resets after**: **End of month**, or **A chosen date** and then a day from 1 to 31. The budget starts over the day after. | **End of month** gives the 1st to the end of the month. The 24th gives the 25th to the 24th of the next month. |
 | **One time** | **Starts** and **Ends**. Both days count. | A holiday budget from 10 to 17 Dec. Once it ends it leaves the **Dashboard**, and its final figure stays on **Settings** › **Budgets**. |
 
 ## Which transactions count
@@ -93,7 +101,7 @@ Some transaction types have rules of their own:
 |---|---|
 | Spend | Reduces what is left in the period it is dated in. |
 | **Refund** | Gives its amount back in the period the refund is dated in. A refund matches by its own category or description, or by being linked to a spend that matches. |
-| **Cashback or bonus** and **Income** | Raise that period's amount instead of reducing what was spent. Selling something on pays for the next one. The budget then spells it out, for example **Rp 1.000.000 budget + Rp 280.000 extra**. |
+| **Cashback or bonus** and **Income** | Raise that period's amount instead of reducing what was spent. Selling something on pays for the next one. The budget then spells it out, for example **Rp 1.000.000 budget + Rp 280.000 extra**. |
 | **Paid for someone** | Does not count. That money is coming back, and it is already under [Owed to you](/sisaldo-app/en/panduan/uang/piutang/). |
 | A transaction marked as a [bank fee](/sisaldo-app/en/panduan/anggaran/biaya-admin/) | Still counts if it matches. If you wrote a text that matches the fee, you meant it to count. |
 | **Transfer** | Never counts. |
@@ -102,11 +110,11 @@ A new **Income** has no account, so it can raise a budget through its text or ca
 
 ## Budgets on the Dashboard
 
-Every running budget has a tile in the **Budgets** section of the **Dashboard**, the same as on the Budgets page. Tap the tile to open **Transactions** with exactly the transactions it counted, so you can see where the figure came from.
+Every running budget has a box of its own in the **Left in budgets** section of the **Dashboard**. Tap the box to open **Transactions** with exactly the transactions it counted, so you can see where the figure came from.
 
-<Shot name="dashboard-bonus" marks={[1, null, null]} alt="The Dashboard's Budgets section: tiles for Belanja bulanan and Makan di luar, with Bonus progress for Aurora Visa and Owed to you below" />
+<Shot name="dashboard-bonus" marks={[1, null, null]} alt="The Dashboard's Left in budgets section: Belanja bulanan 1.059.000 and Makan di luar 203.500, with Bonus progress for Aurora Visa and Owed to you below" />
 
-The **Belanja bulanan** tile <span class="pin">1</span> shows Rp 1.059.000 left of Rp 2.000.000 for 1 to 31 Dec.
+**Belanja bulanan** <span class="pin">1</span> shows 1.059.000 left, with 941.000 of 2.000.000 spent, until 31 Dec.
 
 ## Deleting a budget
 

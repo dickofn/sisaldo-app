@@ -6,7 +6,10 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
+
+<Pro limit="category" />
 
 A category is a coloured label on a transaction, such as **Makan & kopi** or **Transport**. It is optional: until you make one, nothing in the app changes. There is no category field on the form, no category section on the **Dashboard**, and no category filter in **Transactions**.
 
@@ -32,13 +35,13 @@ The order of this list matters: when two categories match one description, the h
 
 1. In **Settings** › **Categories**, tap **Add a category**.
 
-2. Fill in **Name**, then pick a **Colour**. There are 16; the chip under them shows how the label will look in the transaction list.
+2. Fill in **Name**, then pick a **Colour**. There are 16; below them is a sample of the label.
 
 3. Tap **Save**. Texts that pick the category can only be added once it is saved.
 
 4. Open the category again if you want it picked for you. Under **Picked when the description has**, type a text such as `kopi` and tap **Add**.
 
-   <Shot name="category-editor" alt="Editing the category Makan & kopi: Name, the Colour swatches, the Makan & kopi chip, and the text kopi under Picked when the description has" />
+   <Shot name="category-editor" alt="Editing the category Makan & kopi: 16 Colour swatches, the sample label Makan & kopi, the text kopi under Picked when the description has, then the move buttons and Delete" />
 
 5. Tap **Save**.
 
@@ -46,8 +49,8 @@ The order of this list matters: when two categories match one description, the h
 
 | Part of the editor | What it does |
 |---|---|
-| **Colour** <span class="pin">1</span> | The dot on every chip and in **Spending by category**. |
-| Sample chip <span class="pin">2</span> | A preview of the label as it appears on a transaction row. |
+| **Colour** <span class="pin">1</span> | This category's dot on the form and in **Spent this month**. |
+| Sample label <span class="pin">2</span> | How its name and dot look. |
 | **Picked when the description has** <span class="pin">3</span> | The texts that pick this category while you type a description. |
 | The text `kopi` <span class="pin">4</span> | Plain text matches anywhere in a description, so `kopi` matches "Kopi Senja". A star stands for the rest of the words: `Food:*` matches only a description that starts with it. The bin button beside it removes the text. |
 | Up and down arrows | Move the category in the list. The higher one wins when two match. |
@@ -59,7 +62,7 @@ When you add a text, the editor says how many existing transactions it would hav
 
 Once a category exists, the transaction form has a **Category** field. As you type the **Description**, a category whose text matches is picked straight away. What is saved is whatever the form shows when you tap **Save**, so you can still change it or clear it.
 
-<Shot name="tx-new-filled" marks={[null, null, 1, 2, null, null]} alt="The New transaction form: the description Kopi Senja and the category Makan & kopi picked for it" />
+<Shot name="tx-new-filled" marks={[null, null, 1, 2, null, null]} alt="The Spend form: the description Kopi Senja and the category Makan & kopi picked for it" />
 
 The description "Kopi Senja" <span class="pin">1</span> contains `kopi`, so **Makan & kopi** <span class="pin">2</span> is picked.
 
@@ -67,24 +70,24 @@ The description "Kopi Senja" <span class="pin">1</span> contains `kopi`, so **Ma
 The category is stored on each transaction when it is saved. If you later add, change or remove a category's text, the labels already saved stay as they are. To change one transaction's category, edit the transaction (see [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/)).
 </Aside>
 
-## Spending by category on the Dashboard
+## Spent this month on the Dashboard
 
-Once a category exists, the **Dashboard** has a **Spending by category** section: this month's spending net of refunds, with one row per category. A refund counts toward the category of the spend it refunds. Transactions with no label go in the **No category** row.
+Once a category exists, the **Dashboard** has a **Spent this month** section: this month's total with refunds taken off and payments for someone left out, with one row per category. A refund counts toward the category of the spend it refunds. Transactions with no label go in the **No category** row.
 
 <div class="shots">
-<Shot name="dashboard-categories" alt="The Dashboard's Spending by category section: Rp 10.666.000 spent in December 2026, with rows for Transport, Belanja dapur, Makan & kopi, Kesehatan, Hiburan, Biaya bank and No category" />
+<Shot name="dashboard-categories" alt="The Dashboard's Spent this month section, Rp 10.666.000, with rows for Transport 3.233.000, Belanja dapur 1.185.000, Makan & kopi 796.500, Kesehatan, Hiburan, Biaya bank, and No category 4.470.000" />
 <Shot name="ledger-filtered" marks={[3, 4, 5]} alt="Transactions filtered to the category Belanja dapur, on All months, Showing 11 of 43 transactions" />
 </div>
 
 | Part | What it means |
 |---|---|
-| **Spending by category** <span class="pin">1</span> | This month's total, a coloured bar split by category, then one row per category, largest first. |
-| Category row <span class="pin">2</span> | Tap it to open **Transactions** already filtered to that category. |
-| Category filter chip <span class="pin">3</span> | The active filter, here **Belanja dapur**. Tap it to change or clear it. |
+| **Spent this month** <span class="pin">1</span> | This month's total, then one row per category, largest first. **No category** is always last. |
+| Category row <span class="pin">2</span> | The darker part shows its share. Tap it to open **Transactions** already filtered to that category. |
+| Category filter <span class="pin">3</span> | The active filter, here **Belanja dapur**. Tap it to change or clear it. |
 | Month <span class="pin">4</span> | The month on show. **All months** shows transactions from every month. |
 | **Showing 11 of 43 transactions** <span class="pin">5</span> | How many transactions pass the filter, out of all of them. |
 
-In the transaction list, every transaction with a category carries a small chip with its colour dot. See [The transaction list](/sisaldo-app/en/panduan/transaksi/daftar-transaksi/) for the other filters.
+In the transaction list, a transaction's category is written after its account's name. See [The transaction list](/sisaldo-app/en/panduan/transaksi/daftar-transaksi/) for the other filters.
 
 ## Deleting a category
 

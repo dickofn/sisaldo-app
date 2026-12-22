@@ -8,7 +8,7 @@ interface Props {
   lang: "id" | "en";
 }
 const { lang } = Astro.props;
-const T = {
+const T: Record<Props["lang"], Record<string, string>> = {
   id: {
     left: "Sisa uang",
     short: "Kurang",
@@ -21,12 +21,6 @@ const T = {
     cards: "Tagihan kartu",
     ask: "Coba tambah belanja pakai kartu:",
     note: "Angka contoh, sama dengan yang di tangkapan layar.",
-    spends: [
-      ["Kopi", 45_000],
-      ["Tiket kereta", 350_000],
-      ["Kulkas", 3_000_000],
-      ["HP baru", 4_500_000],
-    ],
   },
   en: {
     left: "Left over",
@@ -40,49 +34,50 @@ const T = {
     cards: "Owed on cards",
     ask: "Try adding a spend on a card:",
     note: "Sample figures, the same as in the screenshots.",
-    spends: [
-      ["Coffee", 45_000],
-      ["Train ticket", 350_000],
-      ["Fridge", 3_000_000],
-      ["New phone", 4_500_000],
-    ],
   },
-}[lang] as Record<string, string> & { spends: [string, number][] };
+};
+const words = T[lang];
+const spends: [string, number][] = [
+  [{ id: "Kopi", en: "Coffee" }[lang], 45_000],
+  [{ id: "Tiket kereta", en: "Train ticket" }[lang], 350_000],
+  [{ id: "Kulkas", en: "Fridge" }[lang], 3_000_000],
+  [{ id: "HP baru", en: "New phone" }[lang], 4_500_000],
+];
 const n = (v: number) => v.toLocaleString("id-ID");
 const share = (BOARD.cards / (BOARD.current + BOARD.owed)) * 100;
 ---
 
-<div class="left-over" data-left-over data-money={BOARD.current + BOARD.owed} data-cards={BOARD.cards} data-words={JSON.stringify(T)}>
+<div class="left-over" data-left-over data-money={BOARD.current + BOARD.owed} data-cards={BOARD.cards} data-words={JSON.stringify(words)}>
   <div class="lo-block" data-block>
     <div role="status">
-      <p class="lo-name" data-name>{T.left}</p>
+      <p class="lo-name" data-name>{words.left}</p>
       <p class="lo-figure"><span class="lo-rp">Rp</span> <span data-figure>{n(BOARD.left)}</span></p>
     </div>
     <div class="lo-bar" aria-hidden="true"><span data-bar style={`width:${share.toFixed(2)}%`}></span></div>
     <p class="lo-parts">
-      <span data-a>{T.spoken} {n(BOARD.cards)}</span>
-      <span data-b>{T.rest} {n(BOARD.left)}</span>
+      <span data-a>{words.spoken} {n(BOARD.cards)}</span>
+      <span data-b>{words.rest} {n(BOARD.left)}</span>
     </p>
     <dl class="lo-terms">
       <div>
-        <dt>{T.money}</dt>
+        <dt>{words.money}</dt>
         <dd>Rp {n(BOARD.current)}</dd>
       </div>
       <div>
-        <dt>{T.owed}</dt>
+        <dt>{words.owed}</dt>
         <dd>+ Rp {n(BOARD.owed)}</dd>
       </div>
     </dl>
   </div>
   <p class="lo-cards">
-    <span>{T.cards}</span>
+    <span>{words.cards}</span>
     <strong>Rp <span data-owed>{n(BOARD.cards)}</span></strong>
   </p>
   <div class="lo-try" data-try hidden>
-    <p id="lo-ask">{T.ask}</p>
+    <p id="lo-ask">{words.ask}</p>
     <div class="lo-chips" role="group" aria-labelledby="lo-ask">
       {
-        T.spends.map(([name, amount]) => (
+        spends.map(([name, amount]) => (
           <button type="button" aria-pressed="false" data-amount={amount}>
             {name} <span>{n(amount)}</span>
           </button>
@@ -90,7 +85,7 @@ const share = (BOARD.cards / (BOARD.current + BOARD.owed)) * 100;
       }
     </div>
   </div>
-  <p class="lo-note">{T.note}</p>
+  <p class="lo-note">{words.note}</p>
 </div>
 
 <script>

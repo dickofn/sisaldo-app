@@ -1,6 +1,6 @@
 ---
 title: The transaction list
-description: Browse transactions by month, search by word or amount, narrow with filters, and delete many transactions at once.
+description: Go through transactions month by month, search by word or amount, narrow the list with filters, and delete many at once.
 sidebar:
   order: 4
 ---
@@ -8,32 +8,46 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-The **Transactions** tab shows everything you have recorded, one month at a time. Each day has its own heading, and the foot of the screen totals the money out and in for what is listed.
+The **Transactions** tab shows everything you have recorded, one month at a time. What is still pending is at the top, then the transactions day by day, and at the foot of the screen are the totals of money out and in.
 
-<Shot name="ledger" alt="The Transactions tab for December 2026: the Search transactions box, the filter chips Account, Category, Type and Status, the line 38 transactions, the Pending group holding Tiket Bus Antar Kota and Servis AC tahunan, then the day Yesterday, Sat 12 Dec, and the totals Out Rp 13.141.000 and In Rp 12.295.000 at the foot" />
+<Shot name="ledger" alt="The Transactions tab for December 2026: the Search button, the Account, Category, Type and Status filters, two pending tickets worth Rp 1.130.000, then the 12th, 11th and 10th with their transactions, and the totals Out Rp 12.011.000 and In Rp 9.295.000 at the foot" />
 
 | Part | What it means |
 |---|---|
 | Month <span class="pin">1</span> | The month on show, with arrows to the months before and after. |
-| **Search transactions** <span class="pin">2</span> | Searches every month. See [Searching](#searching). |
-| Filter chips <span class="pin">3</span> | **Account**, **Category**, **Type**, **Status** and **Dates**. The row scrolls sideways. |
-| **Pending** group <span class="pin">4</span> | Transactions with no date always sit at the top, with their total on the right. |
+| **Search** <span class="pin">2</span> | Searches every month. See [Searching](#searching). |
+| Filters <span class="pin">3</span> | **Account**, **Category**, **Type**, **Status** and **Dates**. The row slides sideways. |
+| Pending <span class="pin">4</span> | Transactions with no date, as tickets with a dashed edge in one row that slides. Above them it says how many there are and their total. |
+| Date <span class="pin">5</span> | Stands to the left of its transactions and stays in view while you scroll. Today's date has a lime background. |
+| Totals <span class="pin">6</span> | **Out** and **In**. See below. |
+
+## Out and In
+
+The totals at the foot count what really happened, over the transactions on show. When you search or use a filter, they follow.
+
+| Transaction | Goes under |
+|---|---|
+| **Spend**, **Paid for someone** | **Out** |
+| **Income**, **Refund**, **Cashback or bonus** | **In** |
+| **Card payment** | neither, written on its own on the line below |
+| A **Pending** transaction | neither, written on its own on the line below |
+| **Transfer** | not counted: the money only changed wallet |
+
+Why is a **Card payment** kept apart? What you bought already went under **Out** on the day you bought it. Counting the payment of the bill as well would count the same rupiah twice. Pending is kept apart because it has not happened yet.
+
+In the example: **Out** Rp 12.011.000, **In** Rp 9.295.000, then below them **Card payment** Rp 3.000.000 and **Pending** Rp 1.130.000.
 
 ## Reading the list
 
-Below the **Pending** group, transactions are grouped by day, newest first. A day heading gives the date (**Yesterday, Sat 12 Dec**) and the day's total on the right.
-
 | On a row | What it means |
 |---|---|
-| Bold text | The transaction's **Description**. |
+| Bold text | The transaction's description. |
 | Coloured dot and name | Its account. The dot is the account's colour. |
-| Grey tag | Its type, such as **Paid for someone** or **Card payment**. A **Spend** has no tag. |
-| Chip with a dot | Its category, if any. |
-| Plain amount | Money out. |
-| Green **+ Rp** | Money in: a refund, cashback, income, a card payment. |
-| Greyed row | A pending transaction. |
+| The words after it | Its type (when it is not an ordinary spend), then its category. |
+| A black amount | Money out, or a card payment. |
+| A green amount with a **+** | Money in: a refund, cashback, income. |
 
-A **Transfer** shows both wallets where an account's name would be, such as "Rekening bank to Dompet digital". **Out** and **In** at the foot always total the transactions listed, so they follow your search and filters.
+When a day has two transactions or more, the day's total is written under its date. Green with a **+** means more came in than went out that day. An installment says which month it is, such as **installment 2 of 6**, and a **Transfer** shows both wallets, such as "Rekening bank to Dompet digital".
 
 ## Changing month
 
@@ -47,22 +61,22 @@ While a search or a filter is on, Sisaldo searches every month. The month's name
 
 ## Searching
 
-Type in **Search transactions**. Capitals do not matter, and it looks at:
+Tap **Search**, then type. Capitals do not matter, and it looks at:
 
 - the description, the account's name, the person's name (for a payment for someone), the category's name and the type's name;
-- the amount, once you type three digits or more. Dots, spaces and "Rp" are ignored, so `150.000` finds Rp 150.000 and Rp 1.150.000 too.
+- the amount, once you type three digits or more. Dots, spaces and "Rp" are ignored, so `150.000` finds Rp 150.000 and Rp 1.150.000 too.
 
 Tap the cross in the box to clear the search.
 
 ## Filters
 
-Tap a filter chip to choose. A chip that is on changes colour, gets a tick, and shows its choice.
+Tap a filter to choose. One that is on has a lime background, gets a tick, and shows its choice.
 
 <Shot name="ledger-filtered" alt="The Transactions tab with the category filter Belanja dapur on, the month name now All months, and the line Showing 11 of 43 transactions" />
 
 | Part | What it means |
 |---|---|
-| The **Belanja dapur** chip <span class="pin">1</span> | The filter that is on. Tap it again to change or clear it. |
+| **Belanja dapur** <span class="pin">1</span> | The filter that is on. Tap it again to change or clear it. |
 | **All months** <span class="pin">2</span> | While a filter is on, every month is searched. |
 | **Showing 11 of 43 transactions** <span class="pin">3</span> | How many transactions pass the filter, out of all you have. |
 
@@ -74,7 +88,7 @@ Tap a filter chip to choose. A chip that is on changes colour, gets a tick, and 
 | **Status** | **All**, **Pending** (no date) or **Dated**. |
 | **Dates** | **From** and **To**, either one alone if you like. |
 
-**Clear all** appears at the end of the chip row once anything narrows the list, and empties everything at once.
+**Clear all** appears at the end of the row once anything narrows the list, and empties everything at once.
 
 ## Arriving from another figure
 
@@ -82,13 +96,13 @@ Nearly every figure on the **Dashboard** and **Cards** can be tapped, and opens 
 
 | What you tap | What Transactions shows |
 |---|---|
-| One card | The **Account** filter for that card. You can switch to another card straight from its chip. |
-| A shared limit | The chip **Cards: Everyday cards** |
-| A budget | A **Budget:** chip with its name and period |
-| Bonus progress | A **Bonus:** chip with the card's name and period |
-| One person under **Owed to you** | An **Owed by:** chip with the person's name |
+| One card | The **Account** filter for that card. You can switch to another card straight from the filter. |
+| The shared limit line on the **Cards** tab | **Cards: Everyday cards** |
+| A budget | **Budget:** with its name and period |
+| A bonus | **Bonus:** with the card's name and period |
+| One person under **Owed to you** | **Owed by:** with the person's name |
 
-A chip like **Budget:** or **Bonus:** cannot be edited, but its cross removes it. What it lists is always the same as the figure you tapped, so the count matches that figure.
+A filter like **Budget:** or **Bonus:** cannot be edited, but its cross removes it. What it lists is always the same as the figure you tapped, so the count matches that figure.
 
 ## Selecting many transactions
 
@@ -96,18 +110,18 @@ A chip like **Budget:** or **Bonus:** cannot be edited, but its cross removes it
 
 1. Press and hold a transaction until a check box appears. That row is already ticked.
 
-2. Tap other transactions to tick them. The bar above the list says how many are chosen, such as **3 selected**.
+2. Tap other transactions to tick them, pending tickets included. The bar above the list says how many are chosen, such as **3 selected**.
 
 3. Tap **Delete**, then confirm. Sisaldo says how many transactions will be removed.
 
 </Steps>
 
-**Select all** ticks every transaction listed, and reads **Clear** once they all are. **Cancel** leaves selection without deleting anything. While selecting, the search and filters are hidden so the list cannot change under your ticks.
+**Select all** ticks every transaction on show, and turns into **Clear** once all of them are ticked. **Cancel** leaves without deleting anything. While you are selecting, the search and the filters are disabled so the list does not change halfway through.
 
-For one transaction, drag its row to the left, then confirm. The row springs back if you cancel.
+For a single transaction, drag its row to the left, then confirm. The row goes back to its place if you cancel.
 
 <Aside type="tip">
-Want to delete every transaction of one month or one category? Filter first, then hold one row and tap **Select all**: only what is listed gets ticked.
+Want to delete every transaction of one month or one category? Use a filter first, then press and hold a row and tap **Select all**: only what is on show gets ticked.
 </Aside>
 
 Tap a transaction to open its detail. See [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/).

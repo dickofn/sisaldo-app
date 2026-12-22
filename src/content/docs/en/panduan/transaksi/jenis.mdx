@@ -14,7 +14,7 @@ Every transaction has one type. The type decides which fields the form asks for 
 
 <Steps>
 
-1. On the **New transaction** form, tap the **Type** button at the top left, beside the close button.
+1. On the transaction form, tap its title at the top left, beside the close button. It starts out reading **Spend**.
 
 2. The **Type** sheet opens. Each row has a name and one line saying what the type is.
 
@@ -24,7 +24,7 @@ Every transaction has one type. The type decides which fields the form asks for 
 
 </Steps>
 
-A type that could not be saved is not offered. **Card payment** appears only once you have a credit card, and **Transfer** only once you have two wallets. With no account at all, only **Income** (and **Transfer**, with two wallets) can be picked.
+A type that could not be saved is not offered. **Card payment** appears only once you have a credit card, and **Transfer** only once you have two wallets. With no account at all, a type that needs one asks **What did you pay with?** and makes the account right there.
 
 ## The seven types and their fields
 
@@ -38,7 +38,7 @@ A type that could not be saved is not offered. **Card payment** appears only onc
 | **Refund** | Money came back from a purchase. | **Account** |
 | **Cashback or bonus** | A card or shop gave money back. | **Account** |
 
-**Paid from** and **Goes into** appear only with two or more wallets. With one wallet there is only one answer, so the form uses it without asking. **Income** and **Transfer** involve no card, so neither has **More details**, and a **Transfer** is always in rupiah.
+**Paid from** and **Goes into** appear only with two or more wallets. With one wallet there is only one answer, so the form uses it without asking. **Income** and **Transfer** involve no card, so neither has **Details**, and a **Transfer** is always in rupiah.
 
 ## The figures each type moves
 
@@ -80,8 +80,8 @@ For a refund you are still waiting for, **Expect a refund** on the original spen
 
 ## Changing the type of a saved transaction
 
-Open the transaction in the **Transactions** tab. The quick edit under the detail sheet has the same **Type** button; tap it, pick the new type, then **Save**.
+Open the transaction in the **Transactions** tab. In the detail sheet, under **Type and amount**, is its type button <span class="pin">1</span>; tap it, pick the new type, then **Save**.
 
-<Shot name="tx-detail" alt="The detail sheet of Refund Toko Amara, with the Type button reading Refund in the quick edit" marks={[null, null, null, 1]} />
+<Shot name="tx-detail" alt="The detail sheet of Refund Toko Amara, with the type button reading Refund under Type and amount" marks={[null, null, null, 1]} />
 
-If the new type needs a field that is empty (**Paid for someone** with no person, for example), the quick edit says so: **This needs a person. Use Edit to choose who it was for.** A row that is part of an installment plan cannot change type; see [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
+If the new type needs a field that is empty (**Paid for someone** with no person, for example), the quick edit says so: **This needs a person. Use Edit to choose who it was for.** It means **Edit all**. A row that is part of an installment plan cannot change type; see [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).

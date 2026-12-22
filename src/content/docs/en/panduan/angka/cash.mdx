@@ -28,7 +28,7 @@ In the example, the **Cash** account <span class="pin">1</span> reads **No limit
 
 Many people set their current money by looking straight at their purse or banking app. By the time you type that figure, the cash you spent is already gone from it. If cash transactions then came off the balance as well, the same rupiah would be taken off twice.
 
-With **Nothing, record only**, cash spending is recorded so you can see where it went (in the **Transactions** tab, budgets and categories) without touching a balance. The Cash account in the example works this way: Parkir dan bensin for Rp 85.000 or Sarapan pasar for Rp 25.000 do not move Current money, and the Rp 150.000 paid for Bagas is listed under Owed to you without being counted in Left over.
+With **Nothing, record only**, cash spending is recorded so you can see where it went (in the **Transactions** tab, budgets and categories) without touching a balance. The Cash account in the example works this way: Parkir dan bensin for Rp 85.000 or Sarapan pasar for Rp 25.000 do not move Current money, and the Rp 150.000 paid for Bagas is listed under Owed to you without being counted in Left over.
 
 ## Which to choose
 
@@ -58,9 +58,16 @@ Quicker: when you make a new wallet, turn on **I also spend from this directly**
 In the transaction form, an account that takes from a wallet shows `Takes from Rekening bank` (with the wallet's name) under the account choice, so you know which wallet will move.
 
 <Aside type="caution" title="Earlier transactions do not change">
-The wallet is saved on each transaction when the transaction is saved. Changing **Takes from** later applies to new transactions only. Cash transactions from before v1.3.0 stay records only, so your existing figures do not shift after the update. If you edit a transaction's account, its wallet follows the new account.
+The wallet is saved on each transaction when the transaction is saved. Changing **Takes from** later applies to new transactions only. Cash transactions from before wallets existed (before v1.2.0) stay records only, so your existing figures do not shift after the update. If you edit a transaction's account, its wallet follows the new account.
 </Aside>
 
 ## On the Cards tab
 
-A cash or debit account also shows on the **Cards** tab, with the words `No limit and no bill.` and a **Note** field. The note is free text, for example how much cash you are holding right now. It changes no figure.
+A cash or debit account also shows on the **Cards** tab, below all the credit cards, one row each:
+
+| The words on the right | What they mean |
+|---|---|
+| **A record only** | This account takes from no wallet |
+| **Takes from Rekening bank** | Spending on this account lowers that wallet's balance |
+
+Tap the row to see its transactions.

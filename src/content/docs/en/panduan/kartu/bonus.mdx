@@ -6,9 +6,12 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
 
-Many credit cards give a bonus when you use them often enough or spend enough in a period: say 10 transactions of Rp 100.000 or more a month, or cashback once you have spent Rp 5.000.000. Sisaldo works out the progress from your transactions, so you know how far off you are before the period ends.
+<Pro limit="rule" />
+
+Many credit cards give a bonus when you use them often enough or spend enough in a period: say 10 transactions of Rp 100.000 or more a month, or cashback once you have spent Rp 5.000.000. Sisaldo works out the progress from your transactions, so you know how far off you are before the period ends.
 
 ## Adding a bonus
 
@@ -18,29 +21,32 @@ Many credit cards give a bonus when you use them often enough or spend enough in
 
 2. Under **Add a bonus for** <span class="pin">2</span>, tap the card.
 
-   <Shot name="bonus" alt="The Card bonuses page: the Aurora Visa bonus (10 transactions of Rp 100.000 or more, resets after day 1) with progress 4 of 10, then Add a bonus for Nimbus Mastercard and Harbour Platinum" />
+   <Shot name="bonus" alt="The Card bonuses page: the Aurora Visa bonus (10 transactions of Rp 100.000 or more, resets after day 1) with four of ten boxes filled, then Add a bonus for Nimbus Mastercard and Harbour Platinum" />
 
 3. Fill in the editor (see the table below), then tap **Save**.
 
 </Steps>
 
-One card has one bonus. A card that has one leaves **Add a bonus for**, and its bonus appears under **Your bonuses** <span class="pin">1</span>; tap it to edit it, or to remove it with **Delete bonus**. Bonuses are for credit cards only, so a cash account does not appear here.
+One card has one bonus. A card that has one leaves **Add a bonus for**, and its bonus appears in the list above it <span class="pin">1</span>; tap it to edit it, or to remove it with **Delete bonus**. Bonuses are for credit cards only, so a cash account does not appear here.
 
 ## The bonus editor
 
-<Shot name="bonus-editor" alt="The bonus editor for Aurora Visa: Earned by Number of transactions, Target, in transactions 10, Smallest transaction that counts 100.000, Resets after 1, Bank fees Leave out, Refunded transactions Leave out, and Installments" />
+<div class="shots">
+<Shot name="bonus-editor" alt="The bonus editor for Aurora Visa, upper part: Earned by Number of transactions, Target, in transactions 10, Smallest transaction that counts 100.000, and Resets after with A chosen date set to 1" />
+<Shot name="bonus-editor-2" alt="The bonus editor for Aurora Visa, lower part: Bank fees Leave out, Refunded transactions Leave out, Installments Count the original, and the Delete bonus button" marks={[5, 6, 7]} />
+</div>
 
 | Field | What goes in it |
 |---|---|
 | **Earned by** <span class="pin">1</span> | **Number of transactions** for a bonus on a count of transactions, or **Total spent** for one on total spending. |
 | **Target** <span class="pin">2</span> | **Target, in transactions**, such as 10, or **Target, in rupiah**, such as 5.000.000. |
 | **Smallest transaction that counts** <span class="pin">3</span> | A transaction below this amount never counts. Zero means every transaction counts. |
-| **Resets after** <span class="pin">4</span> | The last day of the period, 1 to 31, or type `last` for the end of the month. The count starts over the day after. |
+| **Resets after** <span class="pin">4</span> | The last day of the period: **End of month**, or **A chosen date** and then a day from 1 to 31. The count starts over the day after. |
 | **Bank fees** <span class="pin">5</span> | **Leave out** or **Count**. Banks usually leave out their own fees and annual charges. |
-| **Refunded transactions** | **Leave out** or **Count**. A bank usually takes a spend whose refund has arrived out of the count. |
-| **Installments** | **Count each bill**: each billed installment month counts in its own month. **Count the original**: the converted transaction counts where it was made, and the installment months do not, installments chosen at checkout included. |
+| **Refunded transactions** <span class="pin">6</span> | **Leave out** or **Count**. A bank usually takes a spend whose refund has arrived out of the count. |
+| **Installments** <span class="pin">7</span> | **Count each bill**: each billed installment month counts in its own month. **Count the original**: the converted transaction counts where it was made, and the installment months do not, installments chosen at checkout included. |
 
-An example period: with **Resets after** 1, the period runs 2 Dec to 1 Jan, then 2 Jan to 1 Feb, and so on. With `last`, it is one whole calendar month.
+An example period: with **Resets after** 1, the period runs 2 Dec to 1 Jan, then 2 Jan to 1 Feb, and so on. With **End of month**, it is one whole calendar month.
 
 ## Which transactions count
 
@@ -59,19 +65,20 @@ For a foreign currency transaction, the amount compared with the smallest is the
 
 ## Seeing the progress
 
-Bonus progress shows in two places: on the **Dashboard** and in the card's tile on the **Cards** tab.
+Bonus progress shows in two places: on the **Dashboard** and in the card's block on the **Cards** tab. For a bonus that counts transactions, each box is one transaction.
 
 <div class="shots">
 <Shot name="dashboard-bonus" alt="Part of the Dashboard with the Bonus progress of Aurora Visa, 4 of 10" marks={[null, 1]} />
-<Shot name="cards" alt="The Cards tab with the Bonus progress of Aurora Visa at 4 of 10, qualifying transactions so far, 2 Dec to 1 Jan" marks={[null, null, null, 2]} />
+<Shot name="cards" alt="The Cards tab with the Bonus line reading 4 of 10 in the Aurora Visa block" marks={[null, null, null, null, 2]} />
 </div>
 
 | Part | What it means |
 |---|---|
-| Progress on the **Dashboard** <span class="pin">1</span> | All your card bonuses at once. |
-| Progress on the **Cards** tab <span class="pin">2</span> | **4 of 10** and the line **qualifying transactions so far, 2 Dec to 1 Jan**. Once the target is reached, the line says **bonus earned**. |
+| **Bonus progress** on the **Dashboard** <span class="pin">1</span> | All your card bonuses at once. **4 of 10**, then **transactions, until 1 Jan**: the last day of the period. |
+| **Bonus** on the **Cards** tab <span class="pin">2</span> | The same progress, on one line. |
+| **Earned** | The target has been reached. It turns green. |
 
-Tap the progress to open the **Transactions** tab with the chip **Bonus: Aurora Visa, 2 Dec to 1 Jan**. It lists exactly the transactions that count, no more and no fewer, so you can check them one by one against the bank's rules.
+Tap the progress to open the **Transactions** tab with the filter **Bonus: Aurora Visa, 2 Dec to 1 Jan**. It lists exactly the transactions that count, no more and no fewer, so you can check them one by one against the bank's rules.
 
 <Aside type="note">
 Sisaldo's figure can differ from the bank's when the bank's rules differ from what you entered, or when a transaction still has no date. Open the list of counted transactions to find the difference, then adjust the editor.

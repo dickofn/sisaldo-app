@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-Sisaldo has no server and no account. Everything you record is on your own phone, and Sisaldo's developer receives no data from the app. Every feature works offline.
+Sisaldo has no server and no account. Everything you record is on your own phone, and Sisaldo's developer cannot see it. Recording and reading every figure works offline.
 
 ## What is kept on the phone
 
@@ -19,14 +19,15 @@ Sisaldo has no server and no account. Everything you record is on your own phone
 | The text of notifications and SMS | Not stored at all. A message is matched on the phone, then forgotten. Only the transaction you choose to save is kept. | - |
 | Fetched exchange rates | This phone only. A copy of a public rate file, not your data. | No |
 | Theme and language | This phone only | No |
+| Whether Pro has been bought | This phone only. It is Google Play's last answer, kept so Pro stays on while offline. | No |
 | The Google Drive sign-in token (if connected) | This phone's secure keychain | No |
 
 <div class="shots">
-<Shot name="notifications" marks={[null, null, null, 1]} alt="The Notifications page, Seen recently: only the app's name is remembered here, and no notification text is ever stored" />
-<Shot name="system-backup" marks={[2, null, null, null]} alt="The System page, Google Drive sync: syncs to a hidden folder only this app can see, and the sign-in token is kept in the secure keychain" />
+<Shot name="notifications-2" marks={[null, 1]} alt="The Notifications page, Seen recently: only the app's name is remembered here, and no notification text is ever stored" />
+<Shot name="system-backup" marks={[2, null, null, null]} alt="The System page, Google Drive sync: Sync to a hidden folder in your Google Drive, with the How it works button" />
 </div>
 
-**Seen recently** <span class="pin">1</span> says itself that only the app's name is remembered. **Google Drive sync** <span class="pin">2</span> describes the hidden folder it uses.
+**Seen recently** <span class="pin">1</span> says itself that only the app's name is remembered. Under **Google Drive sync** <span class="pin">2</span>, **How it works** describes the hidden folder it uses.
 
 ## What goes over the internet
 
@@ -36,10 +37,14 @@ Sisaldo goes online only for these. When the phone is offline, each one simply f
 |---|---|---|
 | Foreign-currency rates | A public rate file on a CDN (currency-api on jsDelivr, with a Cloudflare Pages mirror), checked once a day | Nothing about you. A fetch of a public, dated file. |
 | App updates | Expo's update service (EAS Update) | The app version, the platform and a random install ID Expo uses to count installs. Nothing you recorded. |
-| Checking for the newest full version | GitHub, when you open **Settings** › **System** | Nothing about you. It only asks for the newest published version number. Only in the old APK; the Google Play version does not do this. |
+| Sisaldo Pro: its price, buying it, and whether it has been bought | Google Play on your phone | A question about one product, Sisaldo Pro. Google Play handles the payment; Sisaldo never sees your card or payment details. |
 | Google Drive sync, only if you connect it | Your own Google Drive | Your data, to Sisaldo's hidden folder. The sign-in happens directly between the phone and Google. |
 
 Google Drive sync asks Google for one permission only: access to a hidden folder for this app alone. Sisaldo cannot see, open or change any other file in your Drive, and no other app can see that folder. See [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/).
+
+One more thing is handled by Android itself, not by Sisaldo. If device backup is on in your phone's settings, Android may keep Sisaldo's small settings files in your Google account. They hold what the widget shows (Left over and recent transactions) and the lists of apps and senders that may suggest. The database with your records and the Google Drive token are not included. Sisaldo's developer cannot see them, and you can turn this off in Android's backup settings.
+
+If you buy Pro, Google Play records the purchase in your Google account, and Sisaldo's developer sees the order in Google Play the way any app's seller does. Your financial records are not part of it.
 
 Sisaldo uses no analytics, no crash reporting, no advertising and no tracking of any kind.
 
@@ -61,7 +66,7 @@ Every permission below is optional and off until you grant it. Each can be revok
 | Google Drive | Open your Google account's permissions page (myaccount.google.com/permissions) and remove Sisaldo's access. Its hidden folder is deleted with it. |
 | Backup files | A file you exported is wherever you saved it. Delete it there yourself. |
 
-Because there is no server, there is also no recovery. If the phone is lost and you have no backup or sync, the records go with it.
+Because there is no server, there is also no recovery. If the phone is lost and you have no backup or sync, the records go with it. Both come with [Sisaldo Pro](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/).
 
 ## Privacy policy
 

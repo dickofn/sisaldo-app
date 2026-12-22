@@ -26,6 +26,15 @@ The **Notifications** page itself warns about the battery and force stops, right
 
 <Shot name="notifications" marks={false} alt="The Notifications page: under Notification access and Show notifications, a note says to check that Sisaldo is exempt from battery optimisation if suggestions stop, and that opening the app once restarts this after a force stop" />
 
+## Pro and locked items
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A card, a wallet or a category is marked **Locked** | The free version holds 3 of each kind, and the ones made after that are locked. The data is still there and still counts. | Upgrade, or delete one (for an account: deactivate it) to free a slot. See [Free and Pro](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/#locked). |
+| You bought Pro, but it still says free version | This phone has not asked Google Play again yet, or its Play Store uses another Google account. | Use the Google account you bought it with, open **Settings** › **Sisaldo Pro**, then tap **Already bought? Check again**. |
+| It says **Waiting for payment** | Your way of paying finishes later, at a convenience store for example. | Finish the payment. Pro turns on by itself once Google Play has it. |
+| **Could not reach Google Play.** or **Price not available yet.** | The phone is offline, or Google Play on this phone is not ready. | Try again when online. Pro that is already on stays on while offline. |
+
 ## Sync, backup and import
 
 | Symptom | Cause | Fix |
@@ -52,18 +61,18 @@ The rate offered is a mid-market rate, not the card's rate. The amount on the st
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| **Owed on this card** differs from the bank's statement | There may be pending transactions the bank has not billed yet, or bank fees you have not recorded. | First check whether the difference is exactly a pending transaction (see [Pending transactions](/sisaldo-app/en/panduan/angka/pending/)), then look for an unrecorded bank fee (see [Bank fees](/sisaldo-app/en/panduan/anggaran/biaya-admin/)). |
-| **Limit left** is not the limit minus what is owed | Limit left and amount owed answer two different questions; installments, for example, hold the limit before they are billed. | See [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/). |
+| What Sisaldo says a card owes differs from the bank's statement | There may be pending transactions the bank has not billed yet, or bank fees you have not recorded. | First check whether the difference is exactly a pending transaction (see [Pending transactions](/sisaldo-app/en/panduan/angka/pending/)), then look for an unrecorded bank fee (see [Bank fees](/sisaldo-app/en/panduan/anggaran/biaya-admin/)). |
+| Limit left is not the limit minus what is owed | Limit left and amount owed answer two different questions; installments, for example, hold the limit before they are billed. | See [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/). |
 
-Once they agree, write the bank's figure in that card's **Note**, so next time you know when they last matched.
+Once they agree, write it in that card's **Note** (the pencil icon on the **Cards** tab), so next time you know when they last matched.
 
 ## Updates
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| **The update service isn't answering right now** ... | The problem is at the update service, not with Sisaldo or your data. | Nothing. Everything keeps working; try **Check again** later. |
-| A small update is ready, but nothing looks different | An update applies the next time Sisaldo opens. | Close Sisaldo and open it again, or tap **Restart to update**. See [App updates](/sisaldo-app/en/panduan/data/update/). |
+| A fix is said to be out, but it is not on this phone yet | A small fix downloads while Sisaldo is open, then takes effect the next time it opens. | Open Sisaldo for a moment while online, close it completely, then open it again. |
+| The version number is still the old one | New versions come from Google Play, and Play can take a while. | Under **Settings** › **System** › **Updates**, tap **Open in Google Play**, then tap **Update** there. See [App updates](/sisaldo-app/en/panduan/data/update/). |
 
 <Aside type="tip" title="Before anything drastic">
-Before you uninstall, change phones or use **Clear all data**, export a backup under **Settings** › **System** › **Export backup**. That file is the only way back if this phone is emptied and Google Drive sync is not connected.
+Before you uninstall, change phones or use **Clear all data**, export a backup under **Settings** › **System** › **Export backup** (Pro). That file is the only way back if this phone is emptied and Google Drive sync is not connected.
 </Aside>

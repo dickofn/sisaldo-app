@@ -1,40 +1,48 @@
 ---
 title: Installing Sisaldo
-description: Sisaldo is coming to Google Play. This page covers what happens when the app first opens.
+description: How to get Sisaldo from Google Play, and what happens when the app first opens.
 sidebar:
   order: 2
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import GetApp from "../../../../../components/GetApp.astro";
 import Shot from "../../../../../components/Shot.astro";
+import { JOIN, PLAY } from "../../../../../data/play";
 
-Sisaldo is coming to **Google Play**, for phones on Android 7.0 or newer. There is no download link until its Play Store page opens; this page will be updated then. Once installed, Sisaldo needs no internet to use.
+Sisaldo is installed and updated through **Google Play**. Once installed, it needs no internet to use.
 
-<Aside type="note" title="No more APK files">
-Sisaldo used to be shared as an APK file. Not any more: it is installed and updated through Google Play only. See [App updates](/sisaldo-app/en/panduan/data/update/).
-</Aside>
+## Get it from Google Play
+
+{PLAY.store ? null : JOIN.en.why}
+
+<GetApp />
 
 ## The first launch
 
 Sisaldo opens on the **Dashboard**, empty: no accounts, no cards, no sample data. Its language follows the phone's (Indonesian on an Indonesian phone, English otherwise), and you can change it any time under [Language and theme](/sisaldo-app/en/panduan/mulai/bahasa-dan-tampilan/).
 
-<Shot name="first-run" alt="The empty Dashboard: Left over will show here once you set your current money, then three steps, Set your money, Add your first card and Record your first spend" marks={false} />
+<Shot name="first-run" alt="The empty Dashboard: the three steps Set your money, Add your first account and Record your first spend, then the Left over block reading Left over will show here once you set your current money" marks={false} />
 
 | What you see | What it means |
 |---|---|
-| **Left over will show here once you set your current money.** | There is no wallet or account yet, so there is no figure to work out. |
 | Three numbered steps | The Dashboard's first-run guide. Follow [First steps](/sisaldo-app/en/panduan/mulai/langkah-pertama/). |
 | **Not now** | Closes the three steps for good on this phone. |
+| **Left over will show here once you set your current money.** | There is no wallet or account yet, so there is no figure to work out. |
 
-There is nothing to sign up for. Sisaldo has no account and no login: all data stays on this phone.
+There is nothing to sign up for. Sisaldo has no account and no login: all data stays on this phone. The free version is ready to use at once; what comes with Pro is explained in [Free and Pro](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/).
 
-## Moving from another phone or version
+## Moving from another phone
 
-Sisaldo's data lives on the phone, so move it yourself before removing the old copy:
+Sisaldo's data lives on the phone, so move it yourself before removing the old copy. Both ways come with Sisaldo Pro:
 
 | Way | Steps |
 |---|---|
-| Backup file | In the old copy, back up to a file and keep it off the phone, then import it in the new one. See [Backup and import](/sisaldo-app/en/panduan/data/backup/). |
+| Backup file | On the old phone, export a backup and keep the file off the phone, then import it on the new one. See [Backup and import](/sisaldo-app/en/panduan/data/backup/). |
 | Google Drive | Connect [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/) on both with the same Google account. |
 
-Uninstalling deletes all data on that phone, so make sure the backup is somewhere else first. After moving, allow notifications and SMS again if you used them, and put the widget back on the home screen.
+<Aside type="caution" title="Uninstalling deletes all data">
+Uninstalling deletes all data on that phone, so make sure the backup is somewhere else first.
+</Aside>
+
+After moving, allow notifications and SMS again if you used them, and put the widget back on the home screen.

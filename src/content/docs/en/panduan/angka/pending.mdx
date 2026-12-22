@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-A **Pending** transaction is one with no date: you have decided to spend the money, but the card has not been charged yet. A ticket booked but not yet taken off the card, or a service bill you know is coming this month, are examples. You choose it under **Date › Pending** when you record the transaction.
+A **Pending** transaction is one with no date: you have decided to spend the money, but the card has not been charged yet. A ticket booked but not yet taken off the card, or a service bill you know is coming this month, are examples. You choose **Pending** on the date bar when you record the transaction.
 
 One rule decides everything: **figures about your money count pending transactions; figures about a card do not.**
 
@@ -18,22 +18,23 @@ One rule decides everything: **figures about your money count pending transactio
 |---|---|---|
 | **Owed on cards** and **Owed on this card** | counted | counted |
 | **Left over** | counted | counted |
-| **Limit left** | not counted | counted |
+| Limit left | not counted | counted |
 | **Bonus progress** | not counted | counted |
-| **Budgets**, **Spending by category**, **Today** | not counted | counted |
+| **Left in budgets**, **Spent this month**, today's spending | not counted | counted |
+| **Out** and **In** on the Transactions tab | not counted, written on their own as **Pending** | counted |
 | A wallet's balance | not counted, except a **Card payment** | counted |
 
 Why the difference? Limit left is a fact about the card: the bank takes a charge off the limit only once it has really landed. What you owe is a fact about your money: a spend you have decided on still has to be paid, landed or not. Both figures are right, and they are not meant to match.
 
 ## An example: Aurora Visa
 
-Aurora Visa has one pending transaction, Tiket Bus Antar Kota for Rp 480.000.
+Aurora Visa has one pending transaction, Tiket Bus Antar Kota for Rp 480.000.
 
 | Figure | Amount | Includes the bus ticket? |
 |---|---|---|
-| Charged so far | Rp 76.000 | no |
-| **Owed on this card** | Rp 556.000 | yes: Rp 76.000 + Rp 480.000 |
-| What it uses of **Everyday cards** | Rp 76.000 from Aurora Visa | no |
+| Charged so far | Rp 76.000 | no |
+| **Owed on this card** | Rp 556.000 | yes: Rp 76.000 + Rp 480.000 |
+| What it uses of **Everyday cards** | Rp 76.000 from Aurora Visa | no |
 
 When you pay the card, both figures are offered as buttons:
 
@@ -46,13 +47,13 @@ When you pay the card, both figures are offered as buttons:
 
 ## Where pending transactions show
 
-<Shot name="ledger" alt="The Transactions tab for December 2026: a Pending group at the top holding Tiket Bus Antar Kota Rp 480.000 and Servis AC tahunan Rp 650.000, total Rp 1.130.000" marks={[null, null, null, 1]} />
+<Shot name="ledger" alt="The Transactions tab for December 2026: two pending tickets above the list, Tiket Bus Antar Kota Rp 480.000 and Servis AC tahunan Rp 650.000, Rp 1.130.000 in total" marks={[null, null, null, 1]} />
 
 | Place | What shows |
 |---|---|
-| The Dashboard board | `Includes 2 pending transactions not yet on any card statement.` |
-| The **Cards** tab | `Includes 1 pending transaction not yet charged.` under each card's amount owed |
-| The **Transactions** tab | A **Pending** group <span class="pin">1</span> at the top, with its total (Rp 1.130.000 in the example) |
+| The Dashboard | `includes 2 pending` under **Owed on cards** |
+| The **Cards** tab | `Owed on this card, includes 1 pending` under the amount owed |
+| The **Transactions** tab | One row of tickets <span class="pin">1</span> above the list, with how many and their total (**2 pending**, Rp 1.130.000 in the example). Slide it sideways for the rest, tap one to open it. |
 | The **Status** filter in Transactions | **Pending** or **Dated** |
 
 ## Giving it a date
@@ -65,11 +66,11 @@ Once the bank charges it, give it a date so it counts against the limit too.
 
 2. Tap **Set to today**. Sisaldo first explains what changes: the transaction already counts toward your money, and with a date it also counts against the card's limit.
 
-3. Confirm. The transaction moves from the **Pending** group to today's date.
+3. Confirm. The transaction moves from the pending tickets to today's date.
 
 </Steps>
 
-If the bank charged it on another day, tap **Edit** and choose **Other date**. See [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/).
+If the bank charged it on another day, choose **Date** in its detail sheet, then **Save**. See [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/).
 
 ## Pending in other types
 

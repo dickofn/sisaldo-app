@@ -8,13 +8,13 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-**Paid for someone** is for when you pay for something on someone else's behalf and they will pay you back. Everything not yet paid back is gathered under **Owed to you**: as one figure on the Dashboard board, and person by person further down.
+**Paid for someone** is for when you pay for something on someone else's behalf and they will pay you back. Everything not yet paid back is gathered under **Owed to you**: as one figure in the Left over block, and person by person further down the Dashboard.
 
 ## Recording a payment for someone
 
 <Steps>
 
-1. Tap the yellow **+**, then tap **Type** and choose **Paid for someone**.
+1. Tap **+**, then tap **Spend** at the top left and choose **Paid for someone**.
 
 2. Type the **Amount**, then pick the **Account** you paid with.
 
@@ -40,16 +40,16 @@ The last row is left out on purpose. The current money you type yourself already
 
 The **Owed to you** section of the Dashboard is there while anything is unpaid.
 
-<Shot name="dashboard-bonus" alt="The Owed to you section of the Dashboard: Rani 1 transaction Rp 750.000, Bagas 1 transaction lent in cash Rp 150.000, Total Rp 900.000, and a note that Rp 750.000 is counted in Left over" marks={[null, null, 1]} />
+<Shot name="dashboard-bonus" alt="The Owed to you section of the Dashboard, Rp 900.000 in total: Rani 1 transaction 750.000, Bagas 1 transaction lent in cash 150.000, and a note that Rp 750.000 is counted in Left over" marks={[null, null, 1]} />
 
 | Part | In the picture |
 |---|---|
-| One row per person <span class="pin">1</span> | **Rani**, `1 transaction`, Rp 750.000: a concert ticket paid with the Harbour Platinum card |
-| `lent in cash` | **Bagas**, Rp 150.000, paid from the Cash account, which takes from no wallet |
-| **Total** | Rp 900.000, everything still owed |
+| One row per person <span class="pin">1</span> | **Rani**, `1 transaction`, Rp 750.000: a concert ticket paid with the Harbour Platinum card |
+| `lent in cash` | **Bagas**, Rp 150.000, paid from the Cash account, which takes from no wallet |
+| The figure beside the title | Rp 900.000, everything still owed |
 | The note under it | `Rp 750.000 of this is counted in Left over. Rp 150.000 was lent in cash, which current money already reflects.` |
 
-That is why **Owed to you** on the Dashboard board reads + Rp 750.000, not Rp 900.000. Tap a person's row to open the **Transactions** tab showing only what you paid for them.
+That is why **Owed to you** in the Left over block reads + Rp 750.000, not Rp 900.000. Tap a person's row to open the **Transactions** tab showing only what you paid for them.
 
 ## Marking it paid back
 
@@ -78,7 +78,7 @@ What stays the same once it is paid back: if you paid on a credit card, the card
 
 **Settings › People** lists everyone you have paid for, with their number of transactions.
 
-<Shot name="people" alt="The People page: Rani and Bagas, each with the number of transactions they still owe" marks={false} />
+<Shot name="people" alt="The People page: Rani Rp 750.000 and Bagas Rp 150.000, each reading 1 transaction, owes you, and the Add a person button" marks={false} />
 
 | Action | Result |
 |---|---|

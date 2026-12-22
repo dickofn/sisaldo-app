@@ -1,6 +1,6 @@
 ---
 title: Recording a transaction
-description: Record a spend in seconds, from the amount to Save, and know what every part of the New transaction form does.
+description: Record a spend in seconds, from the amount to Save, and know what every part of the form does.
 sidebar:
   order: 1
 ---
@@ -10,113 +10,117 @@ import Shot from "../../../../../components/Shot.astro";
 
 Most transactions take three steps: type the amount, pick the account, then **Save**. The rest is already filled in: the type is **Spend**, the date is **Today**, and the descriptions you use most are one tap away.
 
-The **New transaction** form opens from the yellow **+** button at the bottom right, which is on every tab (on a wide screen it sits at the top of the side rail). The same form also opens from the shortcuts on the app icon and from the widget ([Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/)), and from a bank notification suggestion ([Suggestions from notifications and SMS](/sisaldo-app/en/panduan/otomatis/notifikasi-dan-sms/)).
+The form opens from the **+** button at the bottom right, which is on every tab (on a wide screen it sits at the top of the side rail). The same form also opens from the widget and the shortcuts on the app icon ([Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/)), and from a bank notification suggestion ([Suggestions from notifications and SMS](/sisaldo-app/en/panduan/otomatis/notifikasi-dan-sms/)).
 
 ## The parts of the form
 
-Left: the form as it opens. Right: the same form filled in for a coffee.
+Left: the form as it opens. Right: the same form filled in for a coffee. Everything a spend needs fits above the number keys, so there is nothing to scroll.
 
 <div class="shots">
-<Shot name="tx-new" alt="An empty New transaction form: the Type button reading Spend, Amount Rp 0 with the IDR choice, the Aurora Visa account chip picked, Rp 27.939.000 available, the Description box with the chips Swalayan Kirana, Toko Amara and Restoran Bukit Hijau, category chips, the Today date chip, and the number keys below" />
-<Shot name="tx-new-filled" alt="A filled New transaction form: Amount Rp 45.000, account Aurora Visa, description Kopi Senja, category Makan & kopi, date Today, then More details still closed" marks={[null, null, null, 6, 7, 8]} />
+<Shot name="tx-new" alt="An empty Spend form: the amount Rp 0 with the IDR choice, four accounts with their limit left, the What was this for? field with descriptions used often, six categories, the date bar with Today, Yesterday, Date, Pending and Details, then the number keys" />
+<Shot name="tx-new-filled" alt="A filled Spend form: Rp 45.000, the account Aurora Visa, the description Kopi Senja, the category Makan & kopi, and Today" marks={[2, 3, 4, 5, 6, 8]} />
 </div>
 
 | Part | What it is for |
 |---|---|
-| **Type** <span class="pin">1</span> | The type of transaction. It starts on **Spend**; tap it to pick another. See [Transaction types](/sisaldo-app/en/panduan/transaksi/jenis/). |
-| **Amount** <span class="pin">2</span> | What you paid. The currency is to its right, **IDR** for rupiah. For other currencies, see [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/). |
-| **Account** <span class="pin">3</span> | The card or cash account you paid with. The first active account in your order is already picked. |
-| Room left <span class="pin">4</span> | How much limit the picked card has left before this transaction, for example **Rp 27.939.000 available**. For a card on a [shared limit](/sisaldo-app/en/panduan/kartu/limit-gabungan/), it is the shared limit's figure. Over the limit, it says by how much. Not shown for a cash account. |
-| Remembered descriptions <span class="pin">5</span> | The five descriptions you use most. One tap fills **Description**. |
-| **Category** <span class="pin">6</span> | A coloured label, there only once you have made a category. It can be picked for you from the description. |
-| **Date** <span class="pin">7</span> | **Today** is already picked. |
-| **Save** <span class="pin">8</span> | There are two: at the top right, and the large yellow key beside the number keys. Both do the same. |
+| Type <span class="pin">1</span> | The form's title is the transaction's type. It starts on **Spend**; tap it to pick another. See [Transaction types](/sisaldo-app/en/panduan/transaksi/jenis/). |
+| Amount <span class="pin">2</span> | What you paid. To its right is the currency choice, **IDR** for rupiah. For any other currency, see [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/). |
+| Account <span class="pin">3</span> | The card or cash account you paid with, each in its own colour. The first active account in your order is already picked. The figure under a card's name is its **limit left**. |
+| Description <span class="pin">4</span> | The **What was this for?** field. Under it are the five descriptions you use most; one tap fills it in. |
+| Category <span class="pin">5</span> | A coloured label, there only once you have made a category. The description can pick it for you. |
+| Date <span class="pin">6</span> | **Today** is already picked. |
+| **Details** <span class="pin">7</span> | What you rarely need: installments, the amount on the statement, and the bank fee mark. |
+| **Save** <span class="pin">8</span> | The tall key beside the numbers, right under your right thumb. **Save** at the top right does the same. |
+
+When a card is on a [shared limit](/sisaldo-app/en/panduan/kartu/limit-gabungan/), the figure under its name is what is left of that shared limit. When it is past the limit, it says how much **over** it is, in red. A cash account has no figure here.
 
 ## Recording a spend
 
 <Steps>
 
-1. Tap **+**. The form opens with **Amount** ready and the number keys showing.
+1. Tap **+**. The form opens with the amount ready to fill in.
 
-2. Type the amount in **Amount** <span class="pin">2</span>. For Rp 45.000, tap **4**, **5**, then **000**. The thousands dots appear by themselves.
+2. Type the amount <span class="pin">2</span>. For Rp 45.000, tap **4**, **5**, then **000**. The dots appear by themselves.
 
-3. Under **Account** <span class="pin">3</span>, tap the card or account you used. Check the room left <span class="pin">4</span> under it if you want to know whether there is enough.
+3. Tap the account you paid with <span class="pin">3</span>.
 
-4. In **Description**, type what it was for, such as `Kopi Senja`, or tap one of the description chips <span class="pin">5</span> under it.
+4. Under **What was this for?** <span class="pin">4</span>, type something like `Kopi Senja`, or tap one of the descriptions below it.
 
-5. If you have categories, check **Category** <span class="pin">6</span>. A category whose text matches the description is picked already: in the example, `kopi` picks **Makan & kopi**.
+5. If you have categories, check the one picked <span class="pin">5</span>. A category whose text matches the description is picked by itself: in the example, `kopi` picks **Makan & kopi**.
 
-6. Leave **Date** <span class="pin">7</span> on **Today**, or pick another (see [Date](#date)).
+6. Leave the date on **Today** <span class="pin">6</span>, or choose another (see [Date](#date)).
 
-7. Tap **Save** <span class="pin">8</span>. The transaction appears in the **Transactions** tab at once, and every figure on the **Dashboard** and **Cards** follows.
+7. Tap **Save** <span class="pin">8</span>. The transaction goes straight into the **Transactions** tab, and every figure on the **Dashboard** and **Cards** moves with it.
 
 </Steps>
 
-Buying the same thing as yesterday is shorter still: the amount, one description chip, **Save**.
+For the same purchase as yesterday it is shorter still: the amount, one description, **Save**.
 
 ## The number keys
 
-While **Amount** has focus, Sisaldo uses its own number keys instead of the phone's keyboard.
+While the amount is active, Sisaldo uses its own number keys instead of the phone's keyboard.
 
-| Key | What it does |
+| Key | What it is for |
 |---|---|
-| **0** to **9** | Ordinary digits. |
-| **000** | Three zeros at once. Rupiah amounts nearly always end in 000. |
+| **0** to **9** | The digits. |
+| **000** | Three zeros at once. A rupiah amount nearly always ends in 000. |
 | **,** | The decimal comma, for cents in a foreign currency, such as USD 10,99. |
-| Delete (the arrow with a cross) | Removes one digit before the cursor. |
-| **Save** | Saves the transaction, the same as **Save** at the top right. |
+| The delete icon | Removes one digit before the cursor. |
+| **Save** | Saves the transaction. |
 
-The amount is still an ordinary text field, so you can move the cursor, long-press to select, or paste a number. On a phone held sideways, or with text so large that the screen gets too short, these keys are not used and the phone's number keyboard appears instead. A hardware keyboard always works.
+The same keys are used when you set a wallet's balance (see [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/)). You can still move the cursor, press and hold to select, or paste an amount. One amount can be up to 13 digits long.
+
+With the phone held sideways, or at a very large text size, the screen is too short for these keys, so the phone's number keyboard appears instead. A physical keyboard always works.
 
 ## Remembered descriptions
 
-Sisaldo remembers every description you have written and offers it again, most used first.
+Sisaldo remembers every description you have written, then offers them again, most used first.
 
-| When | What shows |
+| When | What appears |
 |---|---|
-| Before you tap **Description** | Five chips with your most used descriptions, in one row that scrolls sideways. |
-| The box tapped, still empty | A list under the box headed **Used most often**. |
-| While typing | Only the descriptions containing what you typed. Matches at the start of a word come first, so `sen` finds "Kopi Senja". |
+| Before the field is tapped | The five descriptions used most, in one row you can slide sideways. |
+| The field is tapped, still empty | A list under the field headed **Used most often**. |
+| While you type | Only the descriptions that hold the letters you typed. A match at the start of a word comes first, so `sen` finds "Kopi Senja". |
 
-Capitals do not matter, so "kopi senja" and "Kopi Senja" count as one description. Picking a description fills **Description** only: the amount, the account and the date stay as they are. To copy a whole earlier transaction, use **Duplicate** (see [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/#duplicate)).
+Capitals do not matter, so "kopi senja" and "Kopi Senja" count as one description. Picking a description fills in the description only: the amount, account and date stay as they are. To copy a whole earlier transaction, use **Duplicate** (see [Detail, editing and deleting](/sisaldo-app/en/panduan/transaksi/detail-dan-edit/#duplicate)).
 
 ## Category
 
-The **Category** field appears only once you have made at least one category. A category is picked for you from the texts you set on it, but what is saved is the last choice on the form. Tap the picked chip again to clear it. Making categories and their texts is covered in [Categories](/sisaldo-app/en/panduan/anggaran/kategori/).
+The categories appear only once you have made at least one. A category is picked from the texts you gave it, but what is saved is whatever the form shows last. Tap the picked category to clear it. Making one is covered in [Categories](/sisaldo-app/en/panduan/anggaran/kategori/).
 
 ## Date
 
 | Choice | What it means |
 |---|---|
-| **Today** | The default. It happened today. |
-| **Yesterday** | For what you forgot to record yesterday. |
-| **Other date** | Opens a calendar for any date. |
+| **Today** | Where it starts. The transaction happened today. |
+| **Yesterday** | For the one you forgot to record yesterday. |
+| **Date** | Opens a calendar. Once chosen, the button shows that day, such as **11 Dec**. |
 | **Pending** | No date yet: a plan that has not reached the card. |
 
-A **Pending** transaction on a card already adds to what you owe and lowers **Left over**, but does not use the card's limit until you give it a date. The form says so under the chips when **Pending** is picked. The full explanation is in [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
+A **Pending** transaction on a card already adds to what you owe and lowers **Left over**, but it does not reduce the limit left until you give it a date. The form explains this when **Pending** is picked. The full story is in [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
 
-## More details
+## Details
 
-**More details** is at the bottom and stays closed until you tap it. It exists only for types that involve a card, so it is not there for **Income** or **Transfer**.
+**Details** sits at the end of the date bar and stays closed until you tap it. For a foreign currency, or when **Bank fee** is **Yes**, it opens by itself. It is there only for types that use an account, so not for **Income** or **Transfer**.
 
 | Field | When to use it |
 |---|---|
-| **Amount on the statement** | The rupiah the bank actually charged, for a foreign currency transaction. Leave it blank until the statement lands. See [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/#when-the-statement-lands). |
-| **Bank fee** | **Yes** or **No**. It turns to **Yes** by itself when the description or the category is on the [Bank fees](/sisaldo-app/en/panduan/anggaran/biaya-admin/) list. You can change it. |
 | **Paid as** | **In full** or **Installments**. Only for a new spend on a credit card in rupiah. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/). |
+| **Amount on the statement** | The rupiah the bank really charged, for a foreign currency transaction. Leave it blank until the statement lands. See [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/#when-the-statement-lands). |
+| **Bank fee** | **Yes** or **No**. It turns to **Yes** by itself when the description or the category is on the [Bank fees](/sisaldo-app/en/panduan/anggaran/biaya-admin/) list. You can change it. |
 
 ## When Save refuses
 
-The field at fault gets a red border, and the form scrolls to it with its message.
+The field at fault gets a red line, and the form scrolls to it with its message.
 
-| Message | What to fix |
+| Message | What to put right |
 |---|---|
-| **Choose an account.** | No account is picked. |
-| **Enter a description.** | **Description** is empty. |
-| **Enter an amount greater than zero.** | **Amount** is still 0. |
+| **Choose an account.** | No account is picked yet. |
+| **Enter a description.** | **What was this for?** is still empty. |
+| **Enter an amount greater than zero.** | The amount is still 0. |
 | **Enter a conversion rate greater than zero.** | A foreign currency with no rate. |
-| **Enter who this is for.** | **Paid for someone** with no person. |
+| **Enter who this is for.** | **Paid for someone** with no name. |
 
 <Aside type="note">
-No account yet? The form still opens, but on **Income**, because spending is always recorded on an account. Add a card or a cash account first in [Cards and accounts](/sisaldo-app/en/panduan/kartu/kartu-dan-akun/).
+No account yet? The form still works. Where the accounts would be, it asks **What did you pay with?**, with **Credit card** and **Cash or debit**; your answer makes the first account without clearing what you have already typed.
 </Aside>

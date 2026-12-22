@@ -6,7 +6,10 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
+
+<Pro limit="wallet" />
 
 A wallet is a place your own money sits: a bank account, an e-wallet, or cash in a purse. Each wallet has a **Balance**, and **Current money** on the Dashboard is the total of every wallet's balance. A wallet is always in rupiah. A credit card is not a wallet: cards are recorded under [Accounts](/sisaldo-app/en/panduan/kartu/kartu-dan-akun/).
 
@@ -29,20 +32,20 @@ A wallet's balance is the last figure you typed for it, plus every transaction t
 
 | Rekening bank | Amount |
 |---|---|
-| Set on 1 Dec | Rp 6.500.000 |
-| Gaji bulanan (**Income**) | + Rp 8.500.000 |
-| Isi saldo dompet digital (**Transfer** to Dompet digital) | − Rp 500.000 |
-| Bayar tagihan Harbour (**Card payment**) | − Rp 3.000.000 |
-| **Balance now** | **Rp 11.500.000** |
+| Set on 1 Dec | Rp 6.500.000 |
+| Gaji bulanan (**Income**) | + Rp 8.500.000 |
+| Isi saldo dompet digital (**Transfer** to Dompet digital) | − Rp 500.000 |
+| Bayar tagihan Harbour (**Card payment**) | − Rp 3.000.000 |
+| **Balance now** | **Rp 11.500.000** |
 
 | Dompet digital | Amount |
 |---|---|
-| Set on 1 Dec | Rp 400.000 |
-| Isi saldo dompet digital (**Transfer** from Rekening bank) | + Rp 500.000 |
-| Jual barang bekas (**Income**) | + Rp 350.000 |
-| **Balance now** | **Rp 1.250.000** |
+| Set on 1 Dec | Rp 400.000 |
+| Isi saldo dompet digital (**Transfer** from Rekening bank) | + Rp 500.000 |
+| Jual barang bekas (**Income**) | + Rp 350.000 |
+| **Balance now** | **Rp 1.250.000** |
 
-Current money = Rp 11.500.000 + Rp 1.250.000 = **Rp 12.750.000**.
+Current money = Rp 11.500.000 + Rp 1.250.000 = **Rp 12.750.000**.
 
 A transaction moves the wallet it names, or no wallet at all. Which one it names is saved on the transaction when you save it.
 
@@ -66,15 +69,15 @@ Now and then, match the balance in Sisaldo to your banking or e-wallet app.
 
 <Steps>
 
-1. On the **Dashboard**, tap the pencil on the **Current money** row. With more than one wallet, the list of wallets opens:
+1. On the **Dashboard**, tap **Current money** (the one with the pencil). With more than one wallet, the list of wallets opens:
 
    <Shot name="money-sheet" alt="The Current money sheet with two wallets: Rekening bank Rp 11.500.000 and Dompet digital Rp 1.250.000" marks={[1, null]} />
 
    Tap the wallet to update, for example **Rekening bank** <span class="pin">1</span>. With only one wallet, its sheet opens straight away.
 
-2. Replace the figure under **Balance** with the right balance now.
+2. Type the right balance now. The old figure is already selected, so the first digit you type replaces it.
 
-   <Shot name="money-wallet" alt="The Rekening bank sheet: Balance 11.500.000, the line Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since, and a note that the 3 transactions since 1 Dec are ignored if you save" />
+   <Shot name="money-wallet" alt="The Rekening bank sheet: Balance Rp 11.500.000 selected, the plus and minus button, the line Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since, a note that the 3 transactions since 1 Dec are ignored if you save, and the number keys with Save" />
 
 3. Read the note under the field, then tap **Save**.
 
@@ -82,9 +85,10 @@ Now and then, match the balance in Sisaldo to your banking or e-wallet app.
 
 | Part | What it means |
 |---|---|
-| **Balance** <span class="pin">1</span> <span class="pin">2</span> | The balance you are typing for this wallet now |
-| The working line <span class="pin">3</span> | `Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since`: where the current balance came from |
-| The note under it | Shown when transactions were recorded since the balance was last set. If you save, they are ignored for this wallet, and its balance becomes the figure you typed. |
+| **Balance** <span class="pin">1</span> | The balance you are typing for this wallet now, on the same number keys as on the [transaction form](/sisaldo-app/en/panduan/transaksi/menambah/#the-number-keys) |
+| The working line <span class="pin">2</span> | `Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since`: where the current balance came from |
+| The plus and minus button <span class="pin">4</span> | Turns the balance negative or positive, for an account that is overdrawn |
+| The note under it <span class="pin">3</span> | Shown when transactions were recorded since the balance was last set. If you save, they are ignored for this wallet, and its balance becomes the figure you typed. |
 
 <Aside type="tip">
 Typing a balance again restarts only that wallet. Other wallets are untouched, and the transactions stay in the **Transactions** tab. **Save** with the figure unchanged is useful too: it records that you checked that balance against the bank today.
@@ -116,4 +120,4 @@ Its balance leaves your current money. Its transactions stay in the **Transactio
 
 ## With only one wallet
 
-With one wallet, Sisaldo stays simple. The wallet is called **Main** until you rename it. **Paid from** and **Goes into** are not shown, since each has only one possible answer, and **Transfer** is not offered. Once a second wallet exists, all of them appear.
+With one wallet, Sisaldo looks simpler. The wallet is called **Main** until you rename it. **Paid from** and **Goes into** are not shown, since each has only one possible answer, and **Transfer** is not offered. Once a second wallet exists, all of them appear.

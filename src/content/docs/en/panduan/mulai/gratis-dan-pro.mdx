@@ -1,0 +1,109 @@
+---
+title: Free and Pro
+description: What the free version holds, what Sisaldo Pro adds, what Locked means, and how to use a coupon.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+import { PRO_PRICE } from "../../../../../data/release";
+
+Sisaldo is free to use, for good. Every calculation is in the free version; only the number of things is limited. **Sisaldo Pro** takes those limits away, and adds automatic suggestions, backup and sync. It costs **{PRO_PRICE}, one payment**. It is not a subscription, so there is no monthly charge.
+
+## The difference
+
+| | Free version | Sisaldo Pro |
+|---|---|---|
+| Credit cards | 3 | no limit |
+| Cash or debit accounts | 3 | no limit |
+| Wallets | 3 | no limit |
+| Card bonuses | 3 | no limit |
+| Budgets | 3 | no limit |
+| Categories | 3 | no limit |
+| [Suggestions from notifications and SMS](/sisaldo-app/en/panduan/otomatis/notifikasi-dan-sms/) | no | yes |
+| [Backup, Export and Import](/sisaldo-app/en/panduan/data/backup/) | no | yes |
+| [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/) | no | yes |
+| The rest: Left over, card bills, shared limits, installments, money owed to you, foreign currencies, bank fees, the widget, the dark theme | yes | yes |
+| Number of transactions | no limit | no limit |
+
+Two things take no slot: an account you have deactivated, and a **One time** budget that has ended.
+
+<Aside type="caution" title="On the free version, your data is on one phone only">
+Without Pro there is no backup and no sync. If the phone is lost or broken, or Sisaldo is uninstalled, the records go with it. The **System** page says so too.
+</Aside>
+
+## Locked
+
+When there are more than 3 of one kind, the three **made first** stay open and the rest are **Locked**. That can happen if you had many before the free version had limits, or if your Pro was refunded.
+
+<Shot name="pro-locked" alt="The Categories page on the free version: the line 3 categories locked. Upgrade, or delete one to free a slot, the Upgrade to Pro button, then six categories with Kesehatan, Hiburan and Biaya bank marked Locked" />
+
+| Part | What it means |
+|---|---|
+| The line at the top <span class="pin">1</span> | How many are locked, and how to open one without upgrading. |
+| **Upgrade to Pro** <span class="pin">2</span> | Opens the Sisaldo Pro sheet. |
+| A row marked **Locked** <span class="pin">3</span> | Tap it to see your choices: upgrade, or delete this one (for an account: deactivate it). |
+
+**Locked does not mean gone.** Everything locked still counts in every figure:
+
+| What is locked | Still works | Not possible |
+|---|---|---|
+| A card or an account | What it owes, its limit left and all its transactions stay, and count in **Left over** | Editing it, or picking it for a new transaction |
+| A wallet | Its balance still counts in **Current money** | Editing it, or picking it for a new transaction |
+| A category | Its label stays on earlier transactions and in **Spent this month** | Editing it, or picking it for a new transaction |
+| A budget or a card bonus | Its progress is still worked out | Editing it |
+
+There are two ways to open one: upgrade to Pro, or delete one that is still open, so its slot goes to the next in line. For an account, deactivating is enough. The main wallet is always open.
+
+Earlier transactions on a locked card can still be edited, and they keep their card.
+
+## Upgrading to Pro
+
+<Shot name="pro-sheet" alt="The Sisaldo Pro sheet: unlimited cards, accounts, wallets, bonuses, budgets and categories, suggestions from SMS and notifications, Backup, Export and Import, Google Drive sync, the price Rp 49.900, the Upgrade to Pro button, Already bought? Check again, and Have a coupon?" />
+
+<Steps>
+
+1. Open **Settings**, then tap **Sisaldo Pro** in **The app** group. The same sheet also opens when you add a fourth of something, or tap a feature that comes with Pro.
+
+2. Check the price <span class="pin">1</span>. It comes straight from Google Play.
+
+3. Tap **Upgrade to Pro** <span class="pin">2</span>, then finish the payment in Google Play.
+
+4. The sheet now reads **Pro, thank you**, and everything locked opens at once.
+
+</Steps>
+
+| What you see | What it means |
+|---|---|
+| **Waiting for payment** | Your way of paying finishes later, at a convenience store for example. Pro turns on by itself once Google Play has the money. |
+| **The purchase did not go through.** | Nothing was bought. Try again, or change the payment method in Google Play. |
+| **Could not reach Google Play.** | The phone is offline, or the Play Store on it is not ready. Try again later. |
+
+## Using a coupon
+
+Got a coupon code for Sisaldo Pro? You redeem it through Google Play, and you pay nothing.
+
+<Shot name="pro-coupon" alt="The Sisaldo Pro sheet with the Coupon code field holding KODEKUPON and the Redeem in Google Play button" max={360} />
+
+<Steps>
+
+1. Open **Settings** › **Sisaldo Pro**, then tap **Have a coupon?**
+
+2. Type the code under **Coupon code** <span class="pin">1</span>.
+
+3. Tap **Redeem in Google Play** <span class="pin">2</span>. Google Play opens with the code already filled in.
+
+4. Confirm in Google Play. Google Play is what checks whether the code is still good.
+
+5. Go back to Sisaldo. Pro is on at once. If it is not, open the sheet again and tap **Already bought? Check again**.
+
+</Steps>
+
+## Moving to a new phone
+
+Your Pro belongs to the Google account you bought it with, not to the phone. On a new phone, sign in to the Play Store with that same account, install Sisaldo and open it. If it still says free version, tap **Already bought? Check again**.
+
+Sisaldo remembers Google Play's last answer, so Pro stays on while your phone is offline.
+
+What does not move by itself is your data. Bring it with a [backup file](/sisaldo-app/en/panduan/data/backup/) or [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/).

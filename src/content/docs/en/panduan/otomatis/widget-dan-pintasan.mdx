@@ -12,30 +12,28 @@ There are two ways into Sisaldo from the phone's home screen: a widget showing *
 
 ## The Left over widget
 
-The widget is the **Left over** board from the **Dashboard**, taken out to the home screen. Its figure is exactly the Dashboard's, including when you have several wallets.
+The widget is the **Left over** block from the **Dashboard**, taken out to the home screen. Its figure is exactly the Dashboard's, including when you have several wallets.
 
-<Shot name="dashboard" marks={[1, 2, null, null, null]} alt="The Sisaldo Dashboard: the blue board with Left over Rp 6.029.000 and the Current money row with its pencil" />
-
-The figure <span class="pin">1</span> is what the widget shows. The widget's **Update current money** button opens the same editor as the pencil on the **Current money** row <span class="pin">2</span>.
+<Shot name="widget" max={460} alt="The Sisaldo widget on the home screen: Left over Rp 6.029.000 on lime, the Add transaction and Update money buttons, then the most recent transaction, Tiket konser (Rani) Rp 750.000" />
 
 What the widget shows depends on its size. The bigger it is, the more it holds, in this order:
 
 | Order | Content | What it does |
 |---|---|---|
-| 1 | **Left over** | Always shown, even at the smallest size. See [How Left over is worked out](/sisaldo-app/en/panduan/angka/sisa-uang/). |
-| 2 | **Add transaction** | Opens the **New transaction** form. |
-| 3 | **Update current money** | Opens the current money editor. With one wallet, that wallet's editor opens at once; with several, the list of wallets appears. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/). |
-| 4 | Recent transactions | The remaining space holds a list of recent transactions, which scrolls. It shows only dated spends and paid-for-someone transactions on an account, so **Income** and **Transfer** never appear there. |
+| <span class="pin">1</span> | **Left over** | Always shown, even at the smallest size. See [How Left over is worked out](/sisaldo-app/en/panduan/angka/sisa-uang/). |
+| <span class="pin">2</span> | **Add transaction** | Opens the form for a new transaction. |
+| <span class="pin">3</span> | **Update money** | Opens the current money editor, the same as tapping **Current money** on the Dashboard. With one wallet, that wallet's editor opens at once; with several, the list of wallets appears. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/). |
+| <span class="pin">4</span> | Recent transactions | The remaining space holds a list of recent transactions, which scrolls. It shows only dated spends and paid-for-someone transactions on an account, so **Income** and **Transfer** never appear there. |
 
-When the widget is narrow and the buttons stack, their labels shorten to **Add** and **Money**. Tap anywhere else on the widget to open Sisaldo.
+When the widget is narrow, the two buttons stack and their labels shorten to **Add** and **Money**. Tap anywhere else on the widget to open Sisaldo.
 
 | Look | What it means |
 |---|---|
-| Blue ground | The colour of the **Dashboard** board. **Left over** is zero or more. |
-| Red ground | **Left over** is below zero. |
+| Lime ground | **Left over** is zero or more. |
+| Red ground, reading **Short** | Your money does not cover every bill. The figure is how much is missing. |
 | **Open Sisaldo** | Sisaldo has not been opened since the widget was placed, so there is no figure yet. Open the app once. |
 
-The widget stays light blue in the dark theme too, because it sits on your wallpaper rather than inside the app. Only the panel holding the transaction list follows the phone's theme. The words on the widget follow the language you chose in Sisaldo.
+The widget stays lime in the dark theme too. Only the panel holding the transaction list follows the phone's theme. The words on the widget follow the language you chose in Sisaldo.
 
 <Aside type="note" title="When the figure is refreshed">
 The widget works nothing out itself. Sisaldo sends it a fresh figure every time the app opens and every time you leave it. Since the data can only change inside Sisaldo, the widget always matches the last time you used the app, and it spends no battery checking again on a timer.
@@ -65,8 +63,8 @@ Long-press the Sisaldo icon on the home screen or in the app list. Two shortcuts
 
 | Shortcut | Opens |
 |---|---|
-| **New transaction** (some launchers show **New**) | The **New transaction** form, like the **+** button in the app. See [Recording a transaction](/sisaldo-app/en/panduan/transaksi/menambah/). |
-| **Update current money** (some launchers show **Money**) | The current money editor over the **Dashboard**, the same as the pencil on the **Current money** row. |
+| **New transaction** (some launchers show **New**) | The transaction form, like the **+** button in the app. See [Recording a transaction](/sisaldo-app/en/panduan/transaksi/menambah/). |
+| **Update current money** (some launchers show **Money**) | The current money editor over the **Dashboard**, the same as tapping **Current money** there. |
 
 The shortcut names follow the phone's language, not the language chosen in Sisaldo. In many launchers you can also drag a shortcut onto the home screen as an icon of its own.
 

@@ -8,32 +8,43 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-Tap a transaction in the **Transactions** tab and its detail sheet rises from the bottom. The sheet answers first and edits second: at the top what the transaction says, in the middle what can be done to it, and below the fields most often corrected.
+Tap a transaction in the **Transactions** tab and its detail sheet rises from the bottom. At the top is what the transaction says, in the middle what can be done to it, then the fields most often corrected. **Delete**, **Close** and **Save** are always in view at the foot.
 
-<Shot name="tx-detail" alt="The detail sheet of Refund Toko Amara: + Rp 445.000 in green, Aurora Visa, the Refund tag, the category Belanja dapur, Fri 11 Dec, the line Refunds Toko Amara, the Delete, Duplicate and Edit buttons, then the quick edit with Type Refund, Amount 445.000, Account, Description and Category" />
+<Shot name="tx-detail" alt="The detail sheet of Refund Toko Amara: + Rp 445.000 in green, Aurora Visa, refund, Belanja dapur, Fri 11 Dec, the line Refunds Toko Amara, the Duplicate and Edit all buttons, then the quick edit with the type Refund, the amount 445.000, the account and the description, and the Delete, Close and Save buttons at the foot" />
 
 | Part | What it means |
 |---|---|
-| Amount <span class="pin">1</span> | Money out is written plain. Money in (a refund, cashback, income, a card payment) reads **+ Rp** in green. A pending transaction is greyed. |
+| Amount <span class="pin">1</span> | Money out and card payments are written plain. Money in (a refund, cashback, income) reads **+ Rp** in green. |
 | Extra facts <span class="pin">2</span> | Lines with no field in the quick edit. Here **Refunds** names the spend this refund is for, Toko Amara. Others that can appear: **For whom**, **Linked refund**, **Currency**, **Estimated** and **Bank fee**. |
-| **Edit** <span class="pin">3</span> | Opens the full form, the same as **New transaction**, **More details** included. |
-| Quick edit <span class="pin">4</span> | The fields most often corrected, right in this sheet. It starts with the **Type** button. |
+| **Edit all** <span class="pin">3</span> | Opens the full form, **Details** included. |
+| Quick edit <span class="pin">4</span> | The fields most often corrected, right in this sheet. It starts with the type and the amount. |
+| **Delete** <span class="pin">5</span> | Deletes the transaction, once you confirm. |
 
-Under the amount come the account, a type tag (except for **Spend**), the category, then the date in words, such as **Fri 11 Dec**, or the **Pending** tag when there is no date.
+Under the amount come the account, the type (except for **Spend**), the category, then the date in words, such as **Fri 11 Dec**, or the **Pending** mark when there is no date.
 
 ## Quick edit
 
-The quick edit holds the form's fields in the form's order: **Type**, **Amount**, the account or wallet, **Description**, **Category** and **Date**.
+The quick edit holds the form's fields, chosen the same way as on the form: **Type and amount**, the account or wallet, **Description**, **Category** and **Date**.
 
 <Steps>
 
 1. Change what is wrong, the amount or the category for example.
 
-2. Tap **Save** at the foot of the sheet. **Close** leaves without saving.
+2. Tap **Save** at the foot of the sheet. It becomes active once something has changed. **Close** leaves without saving.
 
 </Steps>
 
-Under **Amount** one line says what it does to the card, such as **Reduces what you owe.** for a refund or **Adds to what you owe.** for a spend. Once a foreign currency transaction has an **Amount on the statement**, the amount field is hidden; change that figure through **Edit**.
+Under the amount one line says what moves:
+
+| Line | What it means |
+|---|---|
+| **Adds to what you owe.** | A spend or a payment for someone on a card |
+| **Reduces what you owe.** | A refund, cashback or a payment on a card |
+| **Takes from Rekening bank.** | The money leaves that wallet |
+| **Adds to Rekening bank.** | The money goes into that wallet |
+| **A record only: no balance changes.** | A cash account that takes from no wallet |
+
+Once a foreign currency transaction has an **Amount on the statement**, the amount field is hidden; change that figure through **Edit all**.
 
 If you leave the sheet (with **Close**, Back, or a tap outside it) while there are unsaved changes, Sisaldo asks **Discard changes?** Pick **Keep editing** to go back, or **Discard**.
 
@@ -66,7 +77,7 @@ Changing the account of a cash or debit transaction changes its wallet too, to w
 
 ## Other actions
 
-Below **Delete**, **Duplicate** and **Edit**, more buttons can appear, depending on the state of the transaction. Each one saves a single change at once, and the sheet stays open.
+Beside **Duplicate** and **Edit all**, more buttons can appear, depending on the state of the transaction. Each one saves a single change at once, and the sheet stays open.
 
 | Button | Appears on | What happens |
 |---|---|---|
@@ -79,6 +90,8 @@ Below **Delete**, **Duplicate** and **Edit**, more buttons can appear, depending
 | **Billed today** | An installment month not billed yet | Gives that month today's date, so it becomes owed. |
 | **Cancel the remaining months** | A transaction in an installment plan, while months remain unbilled | Removes the months not billed yet. Months already billed stay. |
 
+On the free version, when the account is [Locked](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/#locked), **Duplicate**, **Expect a refund** and **Convert to installments** carry a lock and open the Sisaldo Pro sheet, because all three make a new transaction on that account.
+
 For payments for someone and the two **Paid back** buttons, read [Owed to you](/sisaldo-app/en/panduan/uang/piutang/). For dates and pending, read [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
 
 ## Deleting
@@ -87,7 +100,7 @@ For payments for someone and the two **Paid back** buttons, read [Owed to you](/
 
 1. Tap **Delete** in the detail sheet. In the transaction list you can also drag the row to the left.
 
-2. Sisaldo asks **Delete this transaction?** and names it, such as "Toko Amara (Rp 445.000) on Aurora Visa. This cannot be undone."
+2. Sisaldo asks **Delete this transaction?** and names it, such as "Toko Amara (Rp 445.000) on Aurora Visa. This cannot be undone."
 
 3. Tap **Delete** again to delete it.
 
@@ -110,4 +123,4 @@ A deleted transaction cannot be brought back from inside the app. If you make ba
 
 ## On a wide screen
 
-On an open foldable held sideways, or on a tablet, the **Transactions** tab shows the list on the left and the picked transaction on the right. The right pane is the full form with its action buttons, so no sheet rises from the bottom and rows cannot be dragged to delete. Delete with the **Delete** button in the right pane.
+On an open foldable held sideways, or on a tablet, the list takes the whole screen until you tap a transaction. That transaction then opens on the right, straight as the full form with its action buttons, and its row on the left has a lime background. On a screen like this rows cannot be dragged to delete; use the **Delete** button in the right pane.

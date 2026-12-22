@@ -2,7 +2,7 @@
 title: Language and theme
 description: Switch Sisaldo between Indonesian and English, and choose a light, dark or system theme.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
@@ -57,11 +57,19 @@ Amounts look the same in both languages. Names and descriptions you typed are no
 
 ## The dark theme
 
-The screens hold exactly the same in both themes; only the colours change. Blue stays for the Left over board, red for negative and over-limit figures, green for money coming in.
+The screens hold exactly the same in both themes; only the colours change: dark text on white paper in the light one, light text on a dark ground in the dark one. The colours that mean something stay the same.
+
+| Colour | What it means, in both themes |
+|---|---|
+| Lime | **Left over**, and whatever is chosen: a tab, an account, a date, a filter |
+| Red | **Short**, over a limit, over a budget, and the delete button |
+| Green | Money coming in, and a bonus you have earned |
+
+Each meaning is always written in words too, so you never have to rely on the colour.
 
 <div class="shots">
-  <Shot name="dashboard-dark" alt="The Dashboard in the dark theme, with the Left over board still blue" marks={false} />
-  <Shot name="ledger-dark" alt="The Transactions tab in the dark theme" marks={false} />
+  <Shot name="dashboard-dark" alt="The Dashboard in the dark theme: a nearly black ground, with the Left over block still lime" marks={false} />
+  <Shot name="ledger-dark" alt="The Transactions tab in the dark theme, with two pending transactions at the top and the list by day below" marks={false} />
 </div>
 
-The home-screen widget keeps its light blue board in the dark theme, because it sits on your wallpaper rather than inside the app. See [Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/).
+The home-screen widget stays lime in the dark theme too. Only its panel of recent transactions follows the phone's theme. See [Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/).

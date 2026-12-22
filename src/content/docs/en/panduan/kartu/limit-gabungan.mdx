@@ -10,7 +10,7 @@ import Shot from "../../../../../components/Shot.astro";
 
 Some banks give one limit to two or more cards. Spending on any of them uses up the same limit. In Sisaldo those cards go on one **shared limit**, so their limit left is worked out together, not card by card.
 
-In the example, Aurora Visa and Nimbus Mastercard share **Everyday cards**, a limit of Rp 30.000.000. Together they have used Rp 2.061.000, so Rp 27.939.000 is left, and that is the figure under **Account** when you pick either card on the form.
+In the example, Aurora Visa and Nimbus Mastercard share **Everyday cards**, a limit of Rp 30.000.000. Together they have used Rp 2.061.000, so Rp 27.939.000 is left, and that is the figure under both cards' names on every screen.
 
 ## Making a shared limit
 
@@ -24,7 +24,7 @@ A shared limit is made from the card's own editor.
 
    <Shot name="account-editor" alt="The account editor for Aurora Visa with Shares a limit with offering No, it has its own limit, Everyday cards (picked) and Harbour Platinum" marks={[null, null, 1]} />
 
-3. A line appears under it, such as **Saving puts both cards on a new shared limit, "Aurora Visa and Nimbus Mastercard", of Rp 25.000.000.** The limit is the larger of the two cards' limits.
+3. A line appears under it, such as **Saving puts both cards on a new shared limit, "Aurora Visa and Nimbus Mastercard", of Rp 25.000.000.** The limit is the larger of the two cards' limits.
 
 4. Tap **Save**. Rename it and change its limit later if you need to (see below).
 
@@ -59,14 +59,14 @@ The same editor has **Delete**. Deleting a shared limit does not delete the card
 | Figure | For a card on a shared limit |
 |---|---|
 | Limit left | The **Shared limit** less what every card on it has used. A card's own **Limit** is not used while it is on a shared limit, but it is kept for when the card leaves. |
-| What you owe | Still per card. Each card has its own **Owed on this card** and **Pay** button, because the bank bills each card separately. |
+| What you owe | Still per card. Each card has its own amount owed and its own **Pay** button, because the bank bills each card separately. |
 | Card bonus | Still per card. |
 
-On the **Cards** tab a shared limit is one tile with one track <span class="pin">1</span>. The track is made of a segment in each card's colour, so you can see which card uses the most. Under it, each card has its own section with its name and dot.
+On the **Cards** tab, the same limit shows in the block of each of its cards <span class="pin">1</span>: **27.939.000 left of a 30.000.000 limit, shared with Nimbus Mastercard**. In the bar, the coloured part is what that card uses itself, and the dark grey part is what other cards on the same limit use. On the Dashboard it is shorter: **shared**, or **shared by 3 cards** when there are more.
 
-<Shot name="cards" alt="The Cards tab: the Everyday cards tile with Rp 27.939.000 left, Rp 2.061.000 used of Rp 30.000.000, and a track in blue and violet" marks={[1]} />
+<Shot name="cards" alt="The Cards tab: the Aurora Visa and Nimbus Mastercard blocks both reading 27.939.000 left of a 30.000.000 limit, with a bar that is partly coloured and partly dark grey" marks={[null, null, null, 1]} />
 
-Tap the shared limit's name to open the **Transactions** tab with the chip **Cards: Everyday cards**, holding the transactions of every card on it. Tap one card's name to see that card's transactions alone.
+Tap that limit line to open the **Transactions** tab with **Cards: Everyday cards**, holding the transactions of every card on it. Tap one card's name to see that card's transactions alone.
 
 <Aside type="note">
 A shared limit changes only how the limit left is worked out. **Left over** and **Owed on cards** on the **Dashboard** are the same with a shared limit or without. More in [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/).

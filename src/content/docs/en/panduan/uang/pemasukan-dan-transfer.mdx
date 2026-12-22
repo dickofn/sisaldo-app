@@ -17,7 +17,7 @@ import Shot from "../../../../../components/Shot.astro";
 
 ## Choosing the type
 
-The type is chosen with the **Type** button at the top left of the **New transaction** form. Tap it to open the list of every type, each with one line saying what it is.
+The type is chosen from the form's title at the top left, which starts out reading **Spend**. Tap the title to open the list of every type, each with one line saying what it is.
 
 <Shot name="tx-kinds" alt="The list of transaction types: Spend, Paid for someone, Card payment, Income, Transfer, Refund, and Cashback or bonus, each with one line of explanation" marks={false} />
 
@@ -27,7 +27,7 @@ The type is chosen with the **Type** button at the top left of the **New transac
 
 <Steps>
 
-1. Tap the yellow **+**, then tap **Type** and choose **Income**.
+1. Tap **+**, then tap **Spend** at the top left and choose **Income**.
 
 2. Type the **Amount**.
 
@@ -43,16 +43,16 @@ That wallet's balance goes up, and Current money and Left over go up by the same
 
 | Case | What happens |
 |---|---|
-| No account or card yet | That is fine. Income needs no account, and the form opens on **Income** by itself. |
+| No account or card yet | That is fine. Income needs no account. |
 | **Pending** income (a salary not paid in yet) | The wallet does not move until you give it a date |
 | Income that matches a budget | Adds to that budget's amount for the period, rather than counting against it. See [Budgets](/sisaldo-app/en/panduan/anggaran/budget/). |
-| Income recorded before v1.3.0 | Stays on the cash account it was recorded on. When edited, **Goes into** offers **Nothing, record only** beside the wallets. |
+| Income recorded before wallets existed (before v1.2.0) | Stays on the cash account it was recorded on. When edited, **Goes into** offers **Nothing, record only** beside the wallets. |
 
 ## Moving money between wallets
 
 <Steps>
 
-1. Open **Settings › Wallets** and tap **Transfer**. **New transaction** opens with the type **Transfer**. You can also tap **+**, then **Type › Transfer**.
+1. Open **Settings › Wallets** and tap **Transfer**. The form opens with the type **Transfer**. You can also tap **+**, then pick **Transfer** from its title.
 
 2. Type the **Amount**.
 
@@ -64,7 +64,7 @@ That wallet's balance goes up, and Current money and Left over go up by the same
 
 </Steps>
 
-<Shot name="tx-transfer" alt="The Transfer form: amount Rp 45.000, From Rekening bank with Rp 11.500.000 in Rekening bank under it, To Dompet digital, description Isi saldo e-wallet, date Today" />
+<Shot name="tx-transfer" alt="The Transfer form: amount Rp 200.000, From Rekening bank with Rp 11.500.000 in Rekening bank under it, To Dompet digital, description Top up e-wallet, date Today" />
 
 In the **Transactions** tab, a transfer shows both wallets' names, for example `Rekening bank to Dompet digital`.
 
@@ -72,7 +72,7 @@ In the **Transactions** tab, a transfer shows both wallets' names, for example `
 |---|---|
 | Rupiah only | A wallet is always in rupiah |
 | **From** and **To** must be different wallets | Moving money to the same wallet changes nothing |
-| Not counted in the Transactions tab's **Out** and **In** totals, in budgets, or in **Spending by category** | The money only changed place; it was not spent or received |
+| Not counted in the Transactions tab's **Out** and **In** totals, in budgets, or in **Spent this month** | The money only changed place; it was not spent or received |
 | A **Pending** transfer moves no wallet | Until you give it a date |
 
 ## Which one to use

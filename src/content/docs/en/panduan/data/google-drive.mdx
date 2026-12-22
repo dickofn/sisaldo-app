@@ -3,22 +3,26 @@ title: Google Drive sync
 description: Keep a copy of your data in your own Google Drive automatically, and use Sisaldo on two phones with the same data.
 sidebar:
   order: 2
+  badge: Pro
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
+
+<Pro feature />
 
 Google Drive sync keeps Sisaldo's data in a hidden folder in your own Google Drive. Only Sisaldo can see that folder: it never touches your other files and cannot read them. There is no Sisaldo account and no server; there is only your phone and your Drive.
 
-It is optional and off until you connect it. Without it, everything else still works, including [Backup and import](/sisaldo-app/en/panduan/data/backup/).
+It is optional and off until you connect it. Without it, everything else still works.
 
 ## Connecting Google Drive
 
-<Shot name="system-backup" marks={[1, 2, null, null]} alt="The System page: Google Drive sync with its note about the hidden folder, the note about the sign-in token in the keychain, and the Connect Google Drive button" />
+<Shot name="system-backup" marks={[1, 2, null, null]} alt="The System page: Google Drive sync with the line Sync to a hidden folder in your Google Drive, the How it works button, and the Connect Google Drive button" />
 
 <Steps>
 
-1. Open **Settings** › **System**. Find the **Google Drive sync** section <span class="pin">1</span>.
+1. Open **Settings** › **System**. Find the **Google Drive sync** section <span class="pin">1</span>. **How it works** opens the full explanation.
 
 2. Tap **Connect Google Drive** <span class="pin">2</span>. Google's sign-in page opens.
 
@@ -45,7 +49,7 @@ Sync runs on its own three times: when Sisaldo opens, when you come back to Sisa
 
 ## Two phones, the same data
 
-Connect Sisaldo on a second phone with the same Google account. The first phone's data arrives on the second, and from then on a change on either phone reaches the other through Drive.
+Connect Sisaldo on a second phone with the same Google account. Your Pro goes with your Google Play account, so use that same account in that phone's Play Store too; if Pro is not on yet, tap **Already bought? Check again** on the [Pro sheet](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/#moving-to-a-new-phone). The first phone's data arrives on the second, and from then on a change on either phone reaches the other through Drive.
 
 ```
 Phone A ──(leave Sisaldo: send)──► Drive (hidden folder) ──(open Sisaldo: fetch)──► Phone B

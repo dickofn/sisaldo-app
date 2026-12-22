@@ -3,12 +3,16 @@ title: Suggestions from notifications and SMS
 description: Let a bank or e-wallet notification, or a bank text message, open a new transaction already filled in, ready for you to save.
 sidebar:
   order: 1
+  badge: Pro
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
 
-When a bank or e-wallet notifies you of a purchase, or texts you about it, Sisaldo can offer the transaction. It posts a notification of its own with the amount, for example **Rp150.000**, reading **Add to Aurora Visa, from** the app or sender. Tap it and the **New transaction** form opens with the amount and the date already filled in.
+<Pro feature />
+
+When a bank or e-wallet notifies you of a purchase, or texts you about it, Sisaldo can offer the transaction. It posts a notification of its own with the amount, for example **Rp150.000**, reading **Add to Aurora Visa, from** the app or sender. Tap it and the transaction form opens with the amount and the date already filled in.
 
 A suggestion is only a filled-in form. Nothing is saved until you tap **Save**. The feature is Android only and stays off until you grant it.
 
@@ -23,7 +27,7 @@ Is the source on the "may suggest" list?
 Sisaldo posts a suggestion: "Rp150.000, Add to Aurora Visa, from ..."
         │  you tap it
         ▼
-New transaction form: amount, date and account (if chosen) filled in,
+Transaction form: amount, date and account (if chosen) filled in,
 cursor in Description
         │  you tap Save
         ▼
@@ -34,7 +38,10 @@ Transaction saved
 
 Open **Settings** › **Notifications**.
 
-<Shot name="notifications" alt="The Notifications page: Notification access and Show notifications both Granted, a note about battery saving, then Apps that may suggest and Seen recently, both still empty" />
+<div class="shots">
+<Shot name="notifications" alt="The Notifications page, upper part: Notification access and Show notifications both Granted, a note about battery saving, then Hidden by Android with the app Messages" marks={[1, 2, null]} />
+<Shot name="notifications-2" alt="The Notifications page, lower part: Apps that may suggest and Seen recently, both still empty" marks={[3, 4]} />
+</div>
 
 | Part | What it means |
 |---|---|
@@ -61,12 +68,17 @@ To change the choice later, use **Suggest against** on that app's row. **Clear t
 
 Some banks text you for every transaction. A text can be read whole even when Android hides the notification for the same transaction (see below). Open **Settings** › **SMS**.
 
-<Shot name="sms" alt="The SMS page: Read incoming SMS Not granted with the Allow SMS access button, then Senders that may suggest and Seen recently, both still empty" />
+<div class="shots">
+<Shot name="sms" alt="The SMS page, upper part: Read incoming SMS already Granted, then Senders that may suggest, still empty" />
+<Shot name="sms-2" alt="The SMS page, lower part: Seen recently holding the sender BankMelati with the choice Add and suggest on" marks={[3, 4, 5]} />
+</div>
 
 | Part | What it means |
 |---|---|
 | **Read incoming SMS** <span class="pin">1</span> | Lets Sisaldo read a message as it arrives. Tap **Allow SMS access**, then allow it in Android's dialog. |
-| **Senders that may suggest** <span class="pin">2</span> | The senders whose texts may make a suggestion. You fill it the same way as the apps above: pick from **Seen recently**, which remembers only the sender ID, never the message. |
+| **Senders that may suggest** <span class="pin">2</span> | The senders whose texts may make a suggestion. You fill it the same way as the apps above: pick from **Seen recently**. |
+| **Seen recently** <span class="pin">3</span> | Senders that just texted something looking like an amount. Only the sender ID is remembered, never the message. |
+| **BankMelati** <span class="pin">4</span> | An example of one sender. Below it, **Add and suggest on** <span class="pin">5</span> picks the account and moves it to the list above. |
 
 Almost nobody knows a bank's sender ID by heart, which is what **Seen recently** is for: wait for a text from your bank, then pick its sender there.
 
@@ -109,6 +121,10 @@ Once the form is open, carry on as usual: see [Recording a transaction](/sisaldo
 From Android 15, Android replaces the content of any notification it judges sensitive before another app can read it. A bank alert quoting a card number is often caught, so the amount never reaches Sisaldo.
 
 When this happens, the **Notifications** page shows a **Hidden by Android** section naming the apps affected. Nothing in this app can change that, and granting more permissions will not help: the exemption is reserved for Android's own system components.
+
+<Shot name="notifications" alt="The Notifications page with its Hidden by Android section: an explanation that Android is replacing the contents of some notifications, and the name of the app affected, Messages" marks={[null, null, 1]} />
+
+That section <span class="pin">1</span> appears only when an app really is affected.
 
 <Aside type="tip" title="If your bank also texts you">
 Use [suggestions from SMS](#suggestions-from-sms) for that bank. The text is read whole even while the notification is hidden.

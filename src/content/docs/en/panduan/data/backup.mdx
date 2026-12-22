@@ -3,12 +3,16 @@ title: Backup and import
 description: Save all of Sisaldo's data to one file, then read it back on the same phone or another one.
 sidebar:
   order: 1
+  badge: Pro
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
 
-Sisaldo has no server, so your data exists only on this phone. If the phone is lost or broken, or the app is uninstalled with no backup, the records go with it. There are two ways to guard against that: a backup file you keep yourself (this page), and [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/), which runs on its own.
+<Pro feature />
+
+Sisaldo has no server, so your data exists only on this phone. If the phone is lost or broken, or the app is uninstalled with no backup, the records go with it. There are two ways to guard against that: a backup file you keep yourself (this page), and [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/), which runs on its own. On the free version your data is on this phone only: Export and Import open the **Sisaldo Pro** sheet.
 
 Both are under **Settings** › **System**.
 
@@ -57,7 +61,6 @@ A backup file holds all your financial records as plain text, with no password. 
 
 </Steps>
 
-The capture above shows the dialog in Indonesian; in English it reads:
 
 | Line in the dialog | What it means |
 |---|---|
@@ -91,7 +94,7 @@ A few things are kept on this phone only on purpose, because they mean nothing o
 
 ## Clear all data
 
-At the very bottom of **Settings** › **System**, the **Danger zone** holds **Clear all data**. It permanently deletes everything on this phone.
+At the very bottom of **Settings** › **System**, the **Danger zone** holds **Clear all data**. It permanently deletes everything on this phone. The button is there on the free version too; only **Export a backup first** needs Pro.
 
 <Steps>
 

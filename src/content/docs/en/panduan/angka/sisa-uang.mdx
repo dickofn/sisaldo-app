@@ -8,31 +8,33 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-**Left over** answers one question: if every card bill were paid and everyone who owes you paid you back, how much money would you have? It is worked out from the three or four figures shown right under it, so you can always check it yourself.
+**Left over** answers one question: if every card bill were paid and everyone who owes you paid you back, how much money would you have? It is worked out from three or four figures that are all on the Dashboard, so you can always check it yourself.
 
 ```
 Left over = Current money + Owed to you − Owed on cards − Installments not billed yet
 ```
 
-The **Installments not billed yet** line appears on the board only when an installment plan has months the bank has not billed yet.
+The **Installments not billed yet** line appears, below the list of cards, only when an installment plan has months the bank has not billed yet.
 
-## An example from the Dashboard board
+## An example from the Dashboard
 
-<Shot name="dashboard" alt="The Dashboard board: Left over Rp 6.029.000, Current money Rp 12.750.000, Owed to you + Rp 750.000, Owed on cards − Rp 7.471.000, and a note about 2 pending transactions" marks={[1, 2, 3, 4, null]} />
+<Shot name="dashboard" alt="The Dashboard: Left over Rp 6.029.000, a bar with 7.471.000 for bills & installments and 6.029.000 left, Current money Rp 12.750.000, Owed to you + Rp 750.000, and Owed on cards Rp 7.471.000 including 2 pending" marks={[1, 2, 3, 4, 5, null]} />
 
-| | Line on the board | Amount |
+| | On screen | Amount |
 |---|---|---|
-| <span class="pin">2</span> | **Current money** | Rp 12.750.000 |
-| <span class="pin">3</span> | + **Owed to you** | Rp 750.000 |
-| <span class="pin">4</span> | − **Owed on cards** | Rp 7.471.000 |
+| <span class="pin">3</span> | **Current money** | Rp 12.750.000 |
+| <span class="pin">4</span> | + **Owed to you** | Rp 750.000 |
+| <span class="pin">5</span> | − **Owed on cards** | Rp 7.471.000 |
 | | − **Installments not billed yet** | none, so the line is not shown |
-| <span class="pin">1</span> | = **Left over** | **Rp 6.029.000** |
+| <span class="pin">1</span> | = **Left over** | **Rp 6.029.000** |
+
+The bar <span class="pin">2</span> shows the same thing at a glance. The whole bar is your money plus what you are owed, Rp 13.500.000. The black part is **for bills & installments**, the white part is what is really **left**.
 
 ## Where each figure comes from
 
 ### Current money
 
-The total of every wallet's balance. In the example: Rekening bank Rp 11.500.000 + Dompet digital Rp 1.250.000 = **Rp 12.750.000**. Each wallet's balance is the last figure you typed for it, plus the transactions that named it since. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/).
+The total of every wallet's balance. In the example: Rekening bank Rp 11.500.000 + Dompet digital Rp 1.250.000 = **Rp 12.750.000**. Each wallet's balance is the last figure you typed for it, plus the transactions that named it since. See [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/).
 
 ### Owed to you
 
@@ -40,9 +42,9 @@ Payments for someone not yet paid back, made on a credit card or from a wallet.
 
 | Person | Amount | Counted? | Why |
 |---|---|---|---|
-| Rani | Rp 750.000 | yes | Paid on the Harbour Platinum card, so it is already in Owed on cards. Adding it back here keeps Left over where it was. |
-| Bagas | Rp 150.000 | no | Lent in cash from an account that takes from no wallet. The current money you typed already lacks that money. |
-| **Owed to you on the board** | **Rp 750.000** | | |
+| Rani | Rp 750.000 | yes | Paid on the Harbour Platinum card, so it is already in Owed on cards. Adding it back here keeps Left over where it was. |
+| Bagas | Rp 150.000 | no | Lent in cash from an account that takes from no wallet. The current money you typed already lacks that money. |
+| **Owed to you in the Left over block** | **Rp 750.000** | | |
 
 See [Owed to you](/sisaldo-app/en/panduan/uang/piutang/).
 
@@ -52,16 +54,16 @@ What all your credit cards owe: every spend and payment for someone on a card, l
 
 | Card | Charged so far | Pending | Owed |
 |---|---|---|---|
-| Aurora Visa | Rp 76.000 | Rp 480.000 (Tiket Bus Antar Kota) | Rp 556.000 |
-| Nimbus Mastercard | Rp 1.985.000 | Rp 650.000 (Servis AC tahunan) | Rp 2.635.000 |
-| Harbour Platinum | Rp 4.280.000 | - | Rp 4.280.000 |
-| **Owed on cards** | | | **Rp 7.471.000** |
+| Aurora Visa | Rp 76.000 | Rp 480.000 (Tiket Bus Antar Kota) | Rp 556.000 |
+| Nimbus Mastercard | Rp 1.985.000 | Rp 650.000 (Servis AC tahunan) | Rp 2.635.000 |
+| Harbour Platinum | Rp 4.280.000 | - | Rp 4.280.000 |
+| **Owed on cards** | | | **Rp 7.471.000** |
 
-Each card's figure matches **Owed on this card** on the **Cards** tab. See [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/) and [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
+Each card's figure matches what it owes on the **Cards** tab. See [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/) and [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
 
 ### Installments not billed yet
 
-Installment months the bank has not billed yet. They are not owed yet, but the money is certain to go, so Left over still subtracts them, on a line of their own. That way **Owed on cards** on the board still matches the **Cards** tab. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
+Installment months the bank has not billed yet. They are not owed yet, but the money is certain to go, so Left over still subtracts them, on a line of their own. That way **Owed on cards** on the Dashboard still matches the **Cards** tab. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
 
 ## What moves Left over
 
@@ -79,17 +81,26 @@ Installment months the bank has not billed yet. They are not owed yet, but the m
 
 Budgets, categories, card bonuses and the bank fee mark never move Left over. Each is only another way of looking at the same transactions.
 
-<Aside type="note" title="When Left over is negative">
-The blue board turns red when Left over drops below zero: your cards owe more than your money and what you are owed. Zero stays blue.
-</Aside>
+## When the money falls short
+
+When your card bills and installments are more than your money and what you are owed, the block turns red and its title changes from **Left over** to **Short**. The figure is how much is missing, so there is no minus sign.
+
+<Shot name="dashboard-short" alt="The Dashboard with a red block: Short Rp 3.471.000, a bar with your money 4.000.000 and not covered 3.471.000, Current money Rp 3.250.000, Owed to you + Rp 750.000" />
+
+| Part | What it means |
+|---|---|
+| **Short** <span class="pin">1</span> | How much more money it would take to cover every bill. |
+| The bar <span class="pin">2</span> | The whole bar is now what you have to pay. The black part is covered by **your money**, the striped part is **not covered**. |
+
+At exactly zero, the block stays lime.
 
 ## Checking the figure yourself
 
-Every line on the board can be tapped to see where its figure comes from.
+Every figure above can be tapped to see where it comes from.
 
 <Steps>
 
-1. Tap the pencil on **Current money** to see each wallet's balance and its working line.
+1. Tap **Current money** to see each wallet's balance and its working line.
 
 2. Tap **Owed to you** to scroll to the list of people, then tap a person to see their transactions.
 

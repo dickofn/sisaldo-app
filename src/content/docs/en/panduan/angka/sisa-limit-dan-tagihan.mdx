@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-Every credit card has two figures. **Limit left** answers "how much more can I spend on this card?". **Owed on this card** answers "how much do I have to pay the bank?". Both come from the same transactions, but not from the same rows.
+Every credit card has two figures. **Limit left** answers "how much more can I spend on this card?". **What it owes** answers "how much do I have to pay the bank?". Both come from the same transactions, but not from the same rows.
 
 ```
 Limit left          = Limit − (dated transactions + installment months not billed yet)
@@ -19,29 +19,29 @@ Owed on this card   = every transaction on the card, dated and pending, except i
 
 ## Where the figures show
 
-<Shot name="cards" alt="The Cards tab: the Everyday cards shared limit with Rp 27.939.000 left of Rp 30.000.000, then Aurora Visa with Owed on this card Rp 556.000 including 1 pending transaction" marks={[1, 2, null, null, null]} />
+<Shot name="cards" alt="The Cards tab: Aurora Visa owing Rp 556.000 including 1 pending, and 27.939.000 left of a 30.000.000 limit shared with Nimbus Mastercard" marks={[null, 1, null, 2, null, null]} />
 
 | Part | What it means |
 |---|---|
-| The limit block <span class="pin">1</span> | **Limit left** on a card or a shared limit. `left, Rp 2.061.000 used of Rp 30.000.000` shows what is used and the limit. |
-| **Owed on this card** <span class="pin">2</span> | What to pay the bank, pending included. The note under it says how many pending transactions are in it. |
+| What it owes <span class="pin">1</span> | What to pay the bank. `Owed on this card, includes 1 pending` says how many pending transactions are in it. |
+| The limit <span class="pin">2</span> | `27.939.000 left of a 30.000.000 limit`: the limit left, and the limit. When the limit is shared, it also says with whom. |
 
-Limit left also shows on the **Dashboard** (the **Limit left** section) and in the transaction form, under the chosen card (`Rp 27.939.000 available`).
+Limit left also shows on the **Dashboard**, under each card's name, and on the transaction form, inside the choice of account.
 
 ## A worked example
 
-| Card | Limit | Dated | Pending | Limit left | Owed on this card |
+| Card | Limit | Dated | Pending | Limit left | Owed |
 |---|---|---|---|---|---|
-| Aurora Visa | shared | Rp 76.000 | Rp 480.000 | see Everyday cards | Rp 556.000 |
-| Nimbus Mastercard | shared | Rp 1.985.000 | Rp 650.000 | see Everyday cards | Rp 2.635.000 |
-| **Everyday cards** (shared limit) | Rp 30.000.000 | Rp 2.061.000 | | **Rp 27.939.000** | |
-| Harbour Platinum | Rp 40.000.000 | Rp 4.280.000 | - | **Rp 35.720.000** | Rp 4.280.000 |
+| Aurora Visa | shared | Rp 76.000 | Rp 480.000 | see Everyday cards | Rp 556.000 |
+| Nimbus Mastercard | shared | Rp 1.985.000 | Rp 650.000 | see Everyday cards | Rp 2.635.000 |
+| **Everyday cards** (shared limit) | Rp 30.000.000 | Rp 2.061.000 | | **Rp 27.939.000** | |
+| Harbour Platinum | Rp 40.000.000 | Rp 4.280.000 | - | **Rp 35.720.000** | Rp 4.280.000 |
 
 How to read it:
 
-- Everyday cards: Rp 30.000.000 − (Rp 76.000 + Rp 1.985.000) = **Rp 27.939.000**. The pending Rp 480.000 and Rp 650.000 do not reduce the limit.
-- Aurora Visa: Rp 76.000 + Rp 480.000 = **Rp 556.000** owed. Pending counts.
-- Harbour Platinum has nothing pending, so what it uses of the limit and what it owes are the same: Rp 4.280.000.
+- Everyday cards: Rp 30.000.000 − (Rp 76.000 + Rp 1.985.000) = **Rp 27.939.000**. The pending Rp 480.000 and Rp 650.000 do not reduce the limit.
+- Aurora Visa: Rp 76.000 + Rp 480.000 = **Rp 556.000** owed. Pending counts.
+- Harbour Platinum has nothing pending, so what it uses of the limit and what it owes are the same: Rp 4.280.000.
 
 ## Why limit left plus amount owed does not add up to the limit
 
@@ -49,7 +49,7 @@ How to read it:
 |---|---|
 | Why does pending not reduce limit left? | The bank has not charged it. If it did, you would think the limit was used up when it is not. |
 | Why is pending in the amount owed? | You have already decided on that spend, so the money has to be ready. It is also what keeps Left over honest. |
-| Why is Aurora Visa's limit left not Rp 25.000.000 − Rp 76.000? | Aurora Visa is on the **Everyday cards** shared limit. Cards on a shared limit draw on one limit together, so the limit left belongs to the group. See [Shared limits](/sisaldo-app/en/panduan/kartu/limit-gabungan/). |
+| Why is Aurora Visa's limit left not Rp 25.000.000 − Rp 76.000? | Aurora Visa is on the **Everyday cards** shared limit. Cards on a shared limit draw on one limit together, so the limit left belongs to the group. See [Shared limits](/sisaldo-app/en/panduan/kartu/limit-gabungan/). |
 
 See also [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
 
@@ -63,7 +63,7 @@ The bank holds the whole remaining principal of an installment plan against the 
 | An installment month not billed yet | yes | no | yes, on the **Installments not billed yet** line |
 | A dated transaction, or a billed installment month | yes | yes | yes |
 
-On the **Cards** tab, a card with an installment plan says how many installment months are not billed yet but already held against the limit. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
+On the **Cards** tab, a card with an installment plan says so itself, such as **3 installment months not billed yet, held against the limit.** See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
 
 ## What moves the two figures
 
@@ -79,7 +79,7 @@ On the **Cards** tab, a card with an installment plan says how many installment 
 For a transaction in a foreign currency, what counts is the **Amount on the statement** once you fill it in, and the estimate from the rate before that. See [Foreign currencies](/sisaldo-app/en/panduan/transaksi/mata-uang-asing/).
 
 <Aside type="caution" title="Over the limit">
-When a card goes over its limit, the limit block says by how much it is **over** the limit, in red, and the transaction form shows how far **over the limit** it is under that card.
+When a card goes over its limit, the line changes to how much it is **over** its limit, in red. On the transaction form, the card's choice also says how much it is **over**.
 </Aside>
 
 A cash or debit account has no limit and no bill, so neither figure exists for it. See [Cash and debit accounts](/sisaldo-app/en/panduan/angka/cash/).

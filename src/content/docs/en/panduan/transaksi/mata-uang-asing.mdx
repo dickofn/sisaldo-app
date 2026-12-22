@@ -19,19 +19,19 @@ So one transaction has two rupiah figures:
 
 ## Recording a foreign currency transaction
 
-The currency choice is to the right of **Amount** <span class="pin">1</span>, and reads **IDR** while the transaction is in rupiah.
+The currency choice is to the right of the amount <span class="pin">1</span>, and reads **IDR** while the transaction is in rupiah.
 
-<Shot name="tx-new" alt="The New transaction form with Amount Rp 0 and the IDR currency choice to its right" marks={[null, 1]} />
+<Shot name="tx-foreign" alt="A Spend form in dollars: USD 10,99, Rate, in rupiah 18.405,1 with the line Mid-market, 13 Dec, Estimated Rp 202.272,05, the account Aurora Visa, and the description App subscription" />
 
 <Steps>
 
-1. On the **New transaction** form, tap **IDR** beside **Amount** and pick the currency. The choices are IDR, VND, USD, SGD, MYR, THB, PHP, JPY, KRW, CNY, HKD, AUD, EUR and GBP, each with its name, such as **US Dollar**.
+1. On the transaction form, tap **IDR** beside the amount and pick the currency. The choices are IDR, VND, USD, SGD, MYR, THB, PHP, JPY, KRW, CNY, HKD, AUD, EUR and GBP, each with its name, such as **US Dollar**.
 
 2. Type the amount in that currency. The **Rp** in front of the amount changes to the currency's code. Use the **,** key for decimals: USD 10,99 is typed **1**, **0**, **,**, **9**, **9**.
 
-3. Check **Rate, in rupiah**, which appears under the amount. When Sisaldo has a rate for that currency the field is already filled, with a line under it such as **Mid-market, 12 Dec. What the card charges will differ.** Type over it if you know a better rate.
+3. Check **Rate, in rupiah** <span class="pin">2</span>, which appears under the amount. When Sisaldo has a rate for that currency the field is already filled, with a line under it such as **Mid-market, 13 Dec. What the card charges will differ.** Type over it if you know a better rate.
 
-4. Read **Estimated:** under it, for example **Estimated: Rp 162.500** for USD 10 at a rate of 16.250. That is the amount used in **Left over**, the card's limit left and what you owe.
+4. Read **Estimated:** <span class="pin">3</span> under it. In the example, USD 10,99 at a rate of 18.405,1 makes **Rp 202.272,05**. That is the amount used in **Left over**, the card's limit left and what you owe.
 
 5. Fill in the account, description and date as usual, then tap **Save**.
 
@@ -39,8 +39,8 @@ The currency choice is to the right of **Amount** <span class="pin">1</span>, an
 
 | Under the amount | What it means |
 |---|---|
-| **Rate, in rupiah** | How many rupiah one unit of the currency is. A dot groups thousands and a comma is the decimal, as in every amount: `16.250,5`. |
-| **Mid-market, 12 Dec.** | The rate was filled from the mid-market rates published on that day. Once the rates are two days old or more, their age is added, such as **10 Dec (3 days old)**. |
+| **Rate, in rupiah** | How many rupiah one unit of the currency is. A dot groups thousands and a comma is the decimal, as in every amount: `18.405,1`. |
+| **Mid-market, 13 Dec.** | The rate was filled from the mid-market rates published on that day. Once the rates are two days old or more, their age is added, such as **10 Dec (3 days old)**. |
 | **Value of 1 USD in rupiah.** | Sisaldo has no rate for this currency yet, so you type it. |
 | **Check for a newer rate** | Appears when the stored rates are not today's. Tap it to fetch newer ones. |
 | **Estimated: Rp ...** | The amount times the rate, in rupiah. While the amount or the rate is empty, it reads **Enter an amount and a rate to see the estimated Rupiah amount.** |
@@ -53,15 +53,15 @@ Once the bank has charged it, enter the real rupiah figure.
 
 <Steps>
 
-1. Open the transaction in the **Transactions** tab and tap **Edit**.
+1. Open the transaction in the **Transactions** tab and tap **Edit all**.
 
-2. Open **More details** and fill **Amount on the statement** with the rupiah figure from the statement or the bank app.
+2. Under **Details**, fill **Amount on the statement** with the rupiah figure from the statement or the bank app.
 
 3. Tap **Save**.
 
 </Steps>
 
-From then on every figure uses the statement amount instead of the estimate. In the detail sheet the amount becomes that figure, with an **Amount on the statement** line under it; before that, the detail sheet shows **Currency** (such as "USD at rate 16250") and **Estimated**. While the field is empty, its placeholder is the reminder: **Leave blank until the statement lands**.
+From then on every figure uses the statement amount instead of the estimate. In the detail sheet the amount becomes that figure, with an **Amount on the statement** line under it; before that, the detail sheet shows **Currency** (such as "USD at rate 18405.1") and **Estimated**. While the field is empty, its placeholder is the reminder: **Leave blank until the statement lands**.
 
 ## Where the rate comes from
 

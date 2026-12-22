@@ -1,63 +1,36 @@
 ---
 title: App updates
-description: How small updates arrive on their own, and where Sisaldo's next full version comes from.
+description: Small fixes arrive by themselves, new versions come from Google Play, and where to see which version you have.
 sidebar:
   order: 3
 ---
 
-import { Steps, Aside } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../../components/Shot.astro";
 
-Changes reach Sisaldo in two ways. Small updates (fixes to screens, wording and calculations) arrive by themselves in the background. A new full version is a whole new app, and from now on it comes through Google Play.
+You never have to look for an update. Small fixes arrive by themselves in the background, and new versions come from Google Play.
 
-| | App updates | Full version |
+| | Small fixes | New version |
 |---|---|---|
-| What it holds | Fixes to screens, wording, calculations | A whole new app |
-| How it arrives | By itself, in the background | Through Google Play |
-| What you do | Nothing; it applies the next time Sisaldo opens | Install the new version |
+| What it holds | Fixes to screens, wording and calculations | Bigger features, or changes to the Android side of the app |
+| How it arrives | By itself, while Sisaldo is open and online | From Google Play |
+| When it takes effect | The next time Sisaldo opens | Once the Play Store has installed it |
+| What you do | Nothing | Nothing, if Play's automatic updates are on. If not, tap **Update** in the Play Store. |
 
-## App updates
+## Seeing which version you have
 
-A small update downloads by itself while Sisaldo is open and online, then applies the next time Sisaldo opens. There is nothing to download or install by hand.
+Open **Settings** › **System** and scroll to **Updates**, under **Exchange rates**.
 
-Its status is on **Settings** › **System**, in the **Updates** section, below **Backup** and **Exchange rates**.
-
-<Shot name="system-updates" max={560} marks={false} alt="The App updates part of Settings, System: Check again, and the note that these updates arrive by themselves in the background" />
-
-What each line in the section means:
+<Shot name="system-updates" max={560} alt="The Updates part of Settings, System: Sisaldo v1.6.0, a line saying small fixes arrive by themselves and a new version comes from Google Play, and the Open in Google Play button" />
 
 | What you see | What it means |
 |---|---|
-| **Sisaldo v1.3.0** | The full version installed. App updates reach this full version only. |
-| **App updates** | The status of small updates. **Last checked** under it says when it last checked. |
-| **Check again** | Checks straight away. |
-| **You have the latest update for v1.3.0.** | No new small update. |
-| **An app update was found. Downloading…** | An update is downloading in the background. You can keep using Sisaldo. |
-| **An app update is ready.** | It will apply the next time Sisaldo opens. Want it now? Tap **Restart to update**; Sisaldo restarts on the new version straight away. |
-| **No connection right now** ... | Expected when offline. Check again once you are back online. |
-| **The update service isn't answering right now** ... | The problem is at the update service, not with the app or your data. Everything keeps working; try again later. |
+| **Sisaldo v1.6.0** <span class="pin">1</span> | The version installed. Once a small fix has arrived, its date is written on the right, such as **Updated 22 Dec**. |
+| **Open in Google Play** <span class="pin">2</span> | Opens Sisaldo's page in the Play Store. If there is a new version, its **Update** button is there. |
 
-<Steps>
+Two phones can have the same version number with different dates. It means one of them has not had the latest fix yet: open Sisaldo on that phone for a moment while online, close it, and open it again.
 
-1. Leave Sisaldo open for a moment while online. The update downloads by itself.
-
-2. Close Sisaldo and open it again. The update is in.
-
-3. Or, if **Settings** › **System** already reads **An app update is ready.**, tap **Restart to update**.
-
-</Steps>
-
-An update check only asks whether there is something new. Nothing you have recorded is ever sent with it (see [Privacy and data](/sisaldo-app/en/panduan/bantuan/privasi/)).
-
-## The next full version
-
-Full versions of Sisaldo are released through **Google Play**, and the Play Store installs them. Sisaldo is no longer shared as an APK file.
-
-If you are installing Sisaldo for the first time, see [Installing Sisaldo](/sisaldo-app/en/panduan/mulai/memasang/).
-
-<Aside type="caution" title="Before installing any full version">
-Export a backup and keep the file off the phone (see [Backup and import](/sisaldo-app/en/panduan/data/backup/)). That way your records are safe whatever happens while changing versions.
-</Aside>
+When it fetches a fix, Sisaldo only asks whether there is something new. Nothing you have recorded is ever sent with it (see [Privacy and data](/sisaldo-app/en/panduan/bantuan/privasi/)).
 
 ## Two phones on different versions
 
@@ -69,3 +42,7 @@ When one phone runs a newer Sisaldo, the data it writes may not be readable by a
 | [Import backup](/sisaldo-app/en/panduan/data/backup/) | **This ledger was written by a newer Sisaldo. Update this device.** |
 
 The fix: update Sisaldo on the older phone to the same version.
+
+<Aside type="note" title="Updating does not delete your data">
+An update through Google Play installs the new version over the old one, so your records stay. What deletes data is uninstalling.
+</Aside>

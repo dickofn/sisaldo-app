@@ -6,7 +6,10 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import Pro from "../../../../../components/Pro.astro";
 import Shot from "../../../../../components/Shot.astro";
+
+<Pro limit="accounts" />
 
 An account is where you record spending: a credit card, or a cash or debit account. An account is not a place money sits. Your own money is in wallets, covered in [Wallets and current money](/sisaldo-app/en/panduan/uang/wallet/).
 
@@ -41,7 +44,7 @@ Why a cash account can change no figure at all is explained in [Cash and debit a
 | **Type** <span class="pin">1</span> | **Credit card** or **Cash or debit**. |
 | **Limit** <span class="pin">2</span> | The card's limit from the bank. Required for a credit card, and greater than zero. Not there for cash. |
 | **Shares a limit with** <span class="pin">3</span> | For a card that shares one limit with another. See [Shared limits](/sisaldo-app/en/panduan/kartu/limit-gabungan/). |
-| **Colour** <span class="pin">4</span> | The account's dot on every screen. A different colour per card keeps them easy to tell apart. |
+| **Colour** <span class="pin">4</span> | This account's colour on every screen. A different one per card keeps them easy to tell apart. |
 | **Takes from** | For cash or debit only, and only once you have a wallet. Pick the wallet that goes down when you pay from this account, or **Nothing, record only**. |
 
 <Aside type="note">
@@ -67,8 +70,8 @@ These buttons are at the foot of a saved account's editor.
 
 | Button | What happens |
 |---|---|
-| **Move up** / **Move down** | Changes the order of accounts. The order is used on every screen, the **Account** chips on the form included. The top active account is the one picked by default on **New transaction**, so put the card you use most at the top. |
-| **Deactivate** | For a card you have closed. It is no longer offered on new transactions, but its transactions stay and its figures still count. The list marks it **Inactive**. **Activate** brings it back. |
+| **Move up** / **Move down** | Changes the order of accounts. The order is used on every screen, the accounts on the form included. The top active account is the one picked by default when you record, so put the card you use most at the top. |
+| **Deactivate** | For a card you have closed. On the free version this also frees a slot. It is no longer offered on new transactions, but its transactions stay and its figures still count. The list marks it **Inactive**. **Activate** brings it back. |
 | **Delete** | Deletes the account. If it has transactions, Sisaldo says they stay in **Transactions**, but the account's name no longer appears anywhere else in the app. |
 
 <Aside type="tip">
@@ -77,20 +80,21 @@ For a closed card, deactivating is better than deleting: its history stays whole
 
 ## The Cards tab
 
-The **Cards** tab shows every account with its figures. Cards that share a limit sit in one tile under their shared limit's name.
+The **Cards** tab has one block per card, with the card's colour across the top. What it owes is the largest figure, because that is what is asked most.
 
-<Shot name="cards" alt="The Cards tab: the Everyday cards tile with Rp 27.939.000 left, Rp 2.061.000 used of Rp 30.000.000, then Aurora Visa with Owed on this card Rp 556.000 and the Pay button, Bonus progress 4 of 10, Note, and Nimbus Mastercard with Owed on this card Rp 2.635.000" />
+<Shot name="cards" alt="The Cards tab: the Aurora Visa block owing Rp 556.000 including 1 pending, the Pay button, 27.939.000 left of a 30.000.000 limit shared with Nimbus Mastercard, and Bonus 4 of 10, then the Nimbus Mastercard block at Rp 2.635.000 and Harbour Platinum at Rp 4.280.000" />
 
 | Part | What it means |
 |---|---|
-| The limit and what is left <span class="pin">1</span> | The limit left as a large figure, then how much of the limit is used. The track below fills with use, in each card's colour. |
-| **Owed on this card** <span class="pin">2</span> | Everything to be paid to this card, pending transactions included. The line under it says how many pending transactions are in it. |
+| The card's name <span class="pin">1</span> | Tap to see all of this card's transactions. |
+| What it owes <span class="pin">2</span> | **Owed on this card**: everything to be paid to the bank, and how many pending transactions are in it. |
 | **Pay** <span class="pin">3</span> | Records paying the bill. See [Paying a card](/sisaldo-app/en/panduan/kartu/bayar-kartu/). |
-| **Bonus progress** <span class="pin">4</span> | How close this card is to its bonus, if you set one up. See [Card bonuses](/sisaldo-app/en/panduan/kartu/bonus/). |
-| **Note** <span class="pin">5</span> | A free note, such as what the bank app says right now, to compare against Sisaldo's figures. A note changes no figure. |
+| The limit <span class="pin">4</span> | How much of the limit is left, and of what limit. The coloured part of the bar is what this card uses; the dark grey part is what other cards on the same limit use. |
+| **Bonus** <span class="pin">5</span> | How close this card is to its bonus, if you set one up. See [Card bonuses](/sisaldo-app/en/panduan/kartu/bonus/). |
+| The pencil icon <span class="pin">6</span> | Writes a **Note**, such as what the bank app says right now. Once written, it shows in the card's block with its date. A note changes no figure. |
 
-Why the limit left and what you owe can differ (in the example, Rp 2.061.000 used while more is owed) is explained in [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/): a pending transaction is owed, but does not use the limit yet.
+When the limit is shared, the line says with whom, such as **shared with Nimbus Mastercard**. Tap that line to see the transactions of every card on the limit. See [Shared limits](/sisaldo-app/en/panduan/kartu/limit-gabungan/).
 
-Every figure on this tab can be tapped. A card's name opens the **Transactions** tab filtered to that card, a shared limit's name opens the transactions of every card on it, and **Bonus progress** opens the transactions counted toward the bonus.
+Why the limit left and what you owe can differ is explained in [Room left and amount owed](/sisaldo-app/en/panduan/angka/sisa-limit-dan-tagihan/): a pending transaction is owed, but does not use the limit yet.
 
-Cash or debit accounts appear on this tab too, with the line **No limit and no bill. With "Takes from" set to nothing, spending here is a record and changes no figure.**
+Cash or debit accounts are below the cards, one row each. On the right it says **A record only**, or **Takes from** and the wallet's name when the account takes from one.
