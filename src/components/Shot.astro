@@ -120,7 +120,7 @@ const width = Math.min(max ?? 320, entry.width);
     position: absolute;
     border: 2.5px solid var(--pin);
     border-radius: 8px;
-    box-shadow: 0 0 0 1.5px var(--pin-edge), inset 0 0 0 1.5px var(--pin-edge);
+    box-shadow: 0 0 0 1.5px var(--pin-edge);
     pointer-events: none;
   }
   .shot-pin {
@@ -153,6 +153,7 @@ const width = Math.min(max ?? 320, entry.width);
     margin-top: 1.25rem;
   }
   dialog.shot-zoom {
+    margin: auto;
     padding: 0;
     border: 0;
     background: transparent;

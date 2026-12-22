@@ -7,6 +7,13 @@
 <meta name="description" content="What Sisaldo, a personal offline spending tracker for Android, does and does not do with your data.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+/* The theme picked in the guide holds here too. */
+try {
+  var t = localStorage.getItem("starlight-theme");
+  if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t;
+} catch (e) {}
+</script>
 <style>
 /* The site's own look (src/styles/tokens.css), written out here so this page
    stands alone: it is linked from Google Play and the OAuth consent screen. */

@@ -34,6 +34,14 @@ const out = lang === "id" ? "terbuka di tab baru" : "opens in a new tab";
                   <span class="visually-hidden">, {out}</span>
                 </a>
               )}
+              {s.link && (
+                <span class="get-url">
+                  {s.link.href
+                    .replace("https://", "")
+                    .split("/")
+                    .map((part, n) => (n ? <Fragment>/<wbr />{part}</Fragment> : part))}
+                </span>
+              )}
             </div>
           </li>
         ))}
@@ -44,13 +52,26 @@ const out = lang === "id" ? "terbuka di tab baru" : "opens in a new tab";
 </div>
 
 <style>
+  .get {
+    container-type: inline-size;
+  }
   .get ol {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
+  }
+  @container (min-width: 560px) {
+    .get ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (min-width: 1200px) {
+    .get ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
   .get li {
     display: grid;
@@ -106,6 +127,12 @@ const out = lang === "id" ? "terbuka di tab baru" : "opens in a new tab";
   }
   .get-btn:hover {
     background: var(--action-hover);
+  }
+  /* For someone reading on a PC: the address to open on the phone. */
+  .get-url {
+    color: var(--muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
   }
   .visually-hidden {
     position: absolute;

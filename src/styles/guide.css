@@ -31,6 +31,13 @@
   --sl-shadow-md: none;
   --shot-border: var(--rule);
 }
+@media (min-width: 110rem) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    --sl-content-width: 72rem;
+  }
+}
 @media (max-width: 50rem) {
   :root,
   :root[data-theme="light"],
@@ -80,10 +87,20 @@ h1#_top {
 /* A table is a block of tinted paper with lines between its rows. */
 .sl-markdown-content table:not(:where(.not-content *)) {
   font-variant-numeric: tabular-nums;
-  background: var(--panel);
   border-radius: 8px;
+  /* A table wider than the page shows a shade on the side that has more. */
+  background:
+    linear-gradient(to right, var(--panel) 40%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--panel) 40%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to right, light-dark(rgb(20 24 15 / 0.22), rgb(0 0 0 / 0.6)), transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(to left, light-dark(rgb(20 24 15 / 0.22), rgb(0 0 0 / 0.6)), transparent) right / 14px 100% no-repeat scroll,
+    var(--panel);
 }
 .sl-markdown-content :is(td, th):not(:where(.not-content *)) {
+  /* Words stay whole; a table that needs more room scrolls. */
+  overflow-wrap: normal;
+  word-break: normal;
+  min-width: 5.5rem;
   vertical-align: top;
   padding: 0.65rem 1rem;
   border-color: var(--rule);
@@ -110,6 +127,20 @@ h1#_top {
   color: var(--on-lime);
   font-weight: 700;
   border-radius: 8px;
+}
+.sidebar-content .sl-badge {
+  padding: 0.05em 0.45em;
+  border: 0;
+  border-radius: 5px;
+  background: var(--action);
+  color: var(--on-action);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+starlight-menu-button button {
+  background: var(--panel) !important;
+  color: var(--ink) !important;
 }
 .sidebar-content a {
   border-radius: 8px;

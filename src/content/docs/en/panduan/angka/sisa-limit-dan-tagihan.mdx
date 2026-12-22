@@ -1,5 +1,5 @@
 ---
-title: Room left and amount owed
+title: Limit left and amount owed
 description: Why Limit left and Owed on this card are two different figures, and how each is worked out for a single card, a shared limit and an installment plan.
 sidebar:
   order: 3
@@ -11,8 +11,9 @@ import Shot from "../../../../../components/Shot.astro";
 Every credit card has two figures. **Limit left** answers "how much more can I spend on this card?". **What it owes** answers "how much do I have to pay the bank?". Both come from the same transactions, but not from the same rows.
 
 ```
-Limit left          = Limit − (dated transactions + installment months not billed yet)
-Owed on this card   = every transaction on the card, dated and pending, except installment months not billed yet
+Limit left = Limit − (dated transactions + installment months not billed yet)
+
+Owed on this card = every transaction on the card, dated and pending, except installment months not billed yet
 ```
 
 "Transactions" here means spends and payments for someone, less refunds, cashback and card payments.

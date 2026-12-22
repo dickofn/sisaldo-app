@@ -11,8 +11,9 @@ import Shot from "../../../../components/Shot.astro";
 Setiap kartu kredit punya dua angka. **Sisa limit** menjawab "berapa lagi yang bisa saya belanjakan dengan kartu ini?". **Tagihan** menjawab "berapa yang harus saya bayar ke bank?". Keduanya dihitung dari transaksi yang sama, tapi tidak dari baris yang sama.
 
 ```
-Sisa limit         = Limit − (transaksi ber-tanggal + cicilan belum ditagih)
-Tagihan kartu ini  = semua transaksi di kartu, ber-tanggal dan pending, kecuali cicilan belum ditagih
+Sisa limit = Limit − (transaksi ber-tanggal + cicilan belum ditagih)
+
+Tagihan kartu ini = semua transaksi di kartu, ber-tanggal dan pending, kecuali cicilan belum ditagih
 ```
 
 "Transaksi" di sini berarti pengeluaran dan talangin, dikurangi refund, cashback, dan pembayaran kartu.
@@ -43,7 +44,7 @@ Cara membacanya:
 - Aurora Visa: Rp 76.000 + Rp 480.000 = **Rp 556.000** tagihan. Pending ikut dihitung.
 - Harbour Platinum tidak punya pending, jadi pemakaian limit dan tagihannya sama: Rp 4.280.000.
 
-## Kenapa limit + tagihan tidak sama dengan limit
+## Kenapa sisa limit + tagihan tidak sama dengan limit
 
 | Pertanyaan | Jawabannya |
 |---|---|

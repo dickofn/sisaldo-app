@@ -1,0 +1,17 @@
+{
+  "search.label": "Cari",
+  "search.cancelLabel": "Batal",
+  "404.text": "Halamannya tidak ketemu. Cek alamatnya, atau pakai pencarian di atas.",
+  "aside.caution": "Hati-hati",
+  "heading.anchorLabel": "Link ke bagian “{{title}}”",
+  "pagefind.clear_search": "Hapus",
+  "pagefind.load_more": "Tampilkan lebih banyak",
+  "pagefind.search_label": "Cari di panduan ini",
+  "pagefind.filters_label": "Filter",
+  "pagefind.zero_results": "Tidak ada hasil untuk [SEARCH_TERM]",
+  "pagefind.many_results": "[COUNT] hasil untuk [SEARCH_TERM]",
+  "pagefind.one_result": "[COUNT] hasil untuk [SEARCH_TERM]",
+  "pagefind.alt_search": "Tidak ada hasil untuk [SEARCH_TERM]. Ini hasil untuk [DIFFERENT_TERM]",
+  "pagefind.search_suggestion": "Tidak ada hasil untuk [SEARCH_TERM]. Coba kata ini:",
+  "pagefind.searching": "Mencari [SEARCH_TERM]..."
+}

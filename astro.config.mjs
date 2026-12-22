@@ -31,6 +31,9 @@ export default defineConfig({
           codeBackground: "var(--panel)",
           frames: { shadowColor: "transparent", frameBoxShadowCssValue: "none" },
         },
+        // Formulas and small drawings: nothing to copy, and a phone reads them whole.
+        frames: { showCopyToClipboardButton: false },
+        defaultProps: { wrap: true },
       },
       lastUpdated: false,
       credits: false,

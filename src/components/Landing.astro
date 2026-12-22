@@ -133,7 +133,7 @@ const T = {
     ],
     installTitle: PLAY.store ? "Pasang dari Google Play" : "Ikut tes tertutupnya",
     footer: "Sisaldo dibuat oleh Dicko. Semua nama, kartu, dan nominal di halaman ini contoh fiktif.",
-    privacy: "Kebijakan privasi",
+    privacy: "Kebijakan privasi (bahasa Inggris)",
   },
   en: {
     title: "Sisaldo: the money really left, after every card bill",
@@ -251,6 +251,44 @@ const T = {
   },
 }[lang];
 
+// What each picture shows, for someone who cannot see it.
+const ALT: Record<string, string> = {
+  id: {
+    dashboard: "Beranda: Sisa uang Rp 6.029.000, lalu tagihan tiga kartu dengan sisa limitnya",
+    cards: "Tab Kartu: tagihan, sisa limit, dan tombol Bayar untuk Aurora Visa, Nimbus Mastercard, dan Harbour Platinum",
+    wallets: "Halaman Wallet: Rekening bank Rp 11.500.000 dan Dompet digital Rp 1.250.000",
+    "dashboard-bonus": "Beranda, bagian bawah: Sisa budget, dan Progres bonus Aurora Visa 4 dari 10 transaksi",
+    budgets: "Halaman Budget: Belanja bulanan sisa Rp 1.059.000 dan Makan di luar sisa Rp 203.500",
+    "ledger-filtered": "Tab Transaksi disaring ke kategori Belanja dapur, menampilkan 11 dari 43 transaksi",
+    "dashboard-dark": "Beranda dalam tema gelap, blok Sisa uang tetap hijau limau",
+    "dashboard-short": "Beranda dengan blok merah: Kurang Rp 3.471.000",
+    "dashboard-categories": "Pengeluaran bulan ini Rp 10.666.000, dibagi per kategori",
+    "tx-kinds": "Pilihan jenis: Pengeluaran, Talangin, Bayar kartu, Pemasukan, Transfer, Refund, Cashback / bonus",
+    "tx-detail": "Detail Refund Toko Amara + Rp 445.000, dengan tombol Duplikat dan Edit lengkap",
+    "tx-foreign": "Pengeluaran USD 10,99 dengan kurs 18.405,1 dan perkiraan Rp 202.272,05",
+    "tx-installment": "Kulkas Rp 3.000.000 dicicil 6 bulan, Rp 500.000 per bulan",
+    "card-pay": "Bayar kartu Aurora Visa: yang sudah ditagih Rp 76.000, termasuk pending Rp 556.000",
+    settings: "Pengaturan: Wallet, Akun, Bonus kartu, Biaya admin, Budget, Kategori, Orang, dan Sisaldo Pro",
+  },
+  en: {
+    dashboard: "The Dashboard: Left over Rp 6.029.000, then what three cards owe with the limit left on each",
+    cards: "The Cards tab: what is owed, the limit left and a Pay button for Aurora Visa, Nimbus Mastercard and Harbour Platinum",
+    wallets: "The Wallets page: Rekening bank Rp 11.500.000 and Dompet digital Rp 1.250.000",
+    "dashboard-bonus": "Lower on the Dashboard: Left in budgets, and Bonus progress for Aurora Visa, 4 of 10 transactions",
+    budgets: "The Budgets page: Belanja bulanan with Rp 1.059.000 left and Makan di luar with Rp 203.500 left",
+    "ledger-filtered": "The Transactions tab filtered to the category Belanja dapur, showing 11 of 43 transactions",
+    "dashboard-dark": "The Dashboard in the dark theme, with the Left over block still lime",
+    "dashboard-short": "The Dashboard with a red block: Short Rp 3.471.000",
+    "dashboard-categories": "Spent this month, Rp 10.666.000, split by category",
+    "tx-kinds": "The list of types: Spend, Paid for someone, Card payment, Income, Transfer, Refund, Cashback or bonus",
+    "tx-detail": "The detail of Refund Toko Amara, + Rp 445.000, with Duplicate and Edit all",
+    "tx-foreign": "A spend of USD 10,99 at a rate of 18.405,1, estimated at Rp 202.272,05",
+    "tx-installment": "Kulkas, Rp 3.000.000 over 6 installments of Rp 500.000",
+    "card-pay": "Paying Aurora Visa: charged so far Rp 76.000, including pending Rp 556.000",
+    settings: "Settings: Wallets, Accounts, Card bonuses, Bank fees, Budgets, Categories, People and Sisaldo Pro",
+  },
+}[lang];
+
 const getHref = PLAY.store ?? "#pasang";
 const [lead, second, third, fourth, fifth, last] = T.features;
 ---
@@ -340,7 +378,7 @@ const [lead, second, third, fourth, fifth, last] = T.features;
                   {T.more}
                 </a>
               </div>
-              <Shot name={f.shot} lang={lang} alt={f.title} marks={false} max={300} class="phone" />
+              <Shot name={f.shot} lang={lang} alt={ALT[f.shot]} marks={false} max={300} class="phone" />
             </article>
           ))
         }
@@ -354,7 +392,7 @@ const [lead, second, third, fourth, fifth, last] = T.features;
                   {T.more}
                 </a>
               </div>
-              <Shot name={f.shot} lang={lang} alt={f.title} marks={false} max={300} class="phone" />
+              <Shot name={f.shot} lang={lang} alt={ALT[f.shot]} marks={false} max={300} class="phone" />
             </article>
           ))
         }
@@ -364,7 +402,7 @@ const [lead, second, third, fourth, fifth, last] = T.features;
             <p>{last.body}</p>
             <a class="more" href={`${home}panduan/${last.link}`}>{T.more}</a>
           </div>
-          <Shot name={last.shot} lang={lang} alt={last.title} marks={false} max={300} class="phone" />
+          <Shot name={last.shot} lang={lang} alt={ALT[last.shot]} marks={false} max={300} class="phone" />
         </article>
         <div class="extras">
           <h2>{T.extrasTitle}</h2>
@@ -426,7 +464,7 @@ const [lead, second, third, fourth, fifth, last] = T.features;
       <section class="gallery" id="tampilan">
         <h2>{T.galleryTitle}</h2>
         <div class="gallery-strip" tabindex="0" role="region" aria-label={T.galleryTitle}>
-          {T.gallery.map(([name, label]) => <Shot name={name} lang={lang} alt={label} caption={label} marks={false} max={250} class="phone" />)}
+          {T.gallery.map(([name, label]) => <Shot name={name} lang={lang} alt={ALT[name]} caption={label} marks={false} max={250} class="phone" />)}
         </div>
       </section>
 
