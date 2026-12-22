@@ -6,88 +6,83 @@
 <title>Sisaldo privacy policy</title>
 <meta name="description" content="What Sisaldo, a personal offline spending tracker for Android, does and does not do with your data.">
 <meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-/* Same palette and faces as index.html, on purpose: this page belongs to the
-   same product. Kept self-contained so it can be linked from a consent screen
-   without depending on the guide. */
-:root {
-  --paper: #FAFAF7;
-  --paper-sunk: #F2F1EC;
-  --ink: #16181D;
-  --ink-soft: #4E545F;
-  --ink-faint: #858A94;
-  --rule: #E4E2DC;
-  --aurora: #4F7CFF;
-  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+/* The site's own look (src/styles/tokens.css), written out here so this page
+   stands alone: it is linked from Google Play and the OAuth consent screen. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("fonts/plus-jakarta-sans-var.woff2") format("woff2");
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #101216;
-    --paper-sunk: #14171C;
-    --ink: #F2F1EE;
-    --ink-soft: #B0B6C0;
-    --ink-faint: #7C828D;
-    --rule: #2A2E36;
-  }
+:root {
+  color-scheme: light dark;
+  --lime: #d9f24a;
+  --on-lime: #14180f;
+  --wall: light-dark(#ffffff, #10130c);
+  --panel: light-dark(#eef0ec, #1d2217);
+  --rule: light-dark(#dde1d8, #2a3022);
+  --ink: light-dark(#14180f, #f1f4ea);
+  --muted: light-dark(#565d4f, #a8b09d);
 }
 *, *::before, *::after { box-sizing: border-box; }
+html { background: var(--wall); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.7;
 }
-main { max-width: 46rem; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 4rem; }
-h1, h2 { line-height: 1.2; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem); font-weight: 600; }
-h2 { font-size: 1.25rem; font-weight: 600; margin-top: 2.2rem; }
+main { max-width: 60rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem) 4rem; }
+h1, h2 { margin: 0; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.2rem); }
+h2 { margin-top: 2.6rem; font-size: 1.45rem; scroll-margin-top: 1rem; }
+p, ul { max-width: 74ch; }
 p { margin: 0.8em 0 0; }
-.meta { color: var(--ink-faint); font-size: 0.875rem; margin-top: 0.4rem; }
-.crumb { font-size: 0.875rem; color: var(--ink-soft); margin-bottom: 1.5rem; }
-a { color: var(--aurora); }
-code { font-family: var(--mono); font-size: 0.92em; background: var(--paper-sunk); padding: 0.1em 0.35em; border-radius: 4px; }
-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
-th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rule); }
-th { font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
-.table-wrap { overflow-x: auto; }
-ul { padding-left: 1.2rem; margin: 0.6em 0 0; }
-li + li { margin-top: 0.3em; }
-.foot { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; font-size: 0.875rem; color: var(--ink-faint); }
-.foot a { color: var(--ink-soft); }
+.meta { color: var(--muted); }
+.crumb { margin: 0 0 2rem; font-weight: 700; }
+a { color: var(--ink); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+a:hover { background: var(--lime); color: var(--on-lime); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+::selection { background: var(--lime); color: var(--on-lime); }
+code { padding: 0.15em 0.45em; border-radius: 5px; background: var(--panel); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+.table-wrap { margin-top: 1.1rem; overflow-x: auto; border-radius: 8px; background: var(--panel); }
+table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+th, td { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+tr:last-child > * { border-bottom: 0; }
+th { color: var(--muted); font-weight: 700; white-space: nowrap; }
+ul { margin: 0.7em 0 0; padding-left: 1.2rem; }
+li + li { margin-top: 0.35em; }
+.foot { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
   <p class="crumb"><a href="./">Sisaldo</a> &middot; Privacy policy</p>
   <h1>Privacy policy</h1>
-  <p class="meta">Applies to the Sisaldo Android app. Last updated 13 December 2026.</p>
+  <p class="meta">Applies to the Sisaldo Android app. Last updated 22 December 2026.</p>
 
   <p>
     Sisaldo is a personal spending and credit-card tracker. It has no backend and no
     online database: everything you enter lives in a database file on your own device.
-    The developer runs no server, receives no data from the app, and has no way to see
-    what you record.
+    The developer runs no server, receives nothing you record, and has no way to see it.
   </p>
 
   <h2>What the app stores, and where</h2>
   <p>
-    Accounts, transactions, limits, budgets, rules and settings are written to a local
-    SQLite file inside the app's private storage on the device. Nothing is sent
-    anywhere by default. Uninstalling the app deletes that file.
+    Accounts, wallets, transactions, limits, budgets, categories, rules and settings are
+    written to a local SQLite file inside the app's private storage on the device. Sisaldo
+    sends none of it anywhere by default. Uninstalling the app deletes that file.
   </p>
 
   <h2>Google Drive sync, only if you turn it on</h2>
   <p>
-    You can connect your own Google account so the app keeps a copy of its data in
-    Google Drive and can merge it with another device of yours. When you do, the app
-    asks Google for exactly one permission:
+    Drive sync is part of Sisaldo Pro. You can connect your own Google account so the app
+    keeps a copy of its data in Google Drive and can merge it with another device of yours.
+    When you do, the app asks Google for exactly one permission:
   </p>
   <p><code>https://www.googleapis.com/auth/drive.appdata</code></p>
   <p>
@@ -106,16 +101,43 @@ li + li { margin-top: 0.3em; }
 
   <h2>Notifications and SMS, only if you grant them</h2>
   <p>
-    On request, the app can read notifications and incoming SMS on the device in order
-    to suggest a transaction when a bank or wallet reports a purchase. The matching
-    runs entirely on the device. The message text is not stored, not synced and not
-    sent anywhere; only the transaction you choose to save is kept, in the local
-    database above. Both features are off until you grant them in Android's own
-    settings, and you can revoke them there.
+    Suggestions are part of Sisaldo Pro. On request, the app can read notifications and
+    incoming SMS on the device in order to suggest a transaction when a bank or wallet
+    reports a purchase. The matching runs entirely on the device. The message text is not
+    stored, not synced and not sent anywhere. What is kept is the name of the app or the
+    sender ID that sent something looking like an amount, so you can choose which ones may
+    suggest, and the transaction you choose to save, in the local database above. Both
+    features are off until you grant them in Android's own settings, and you can revoke
+    them there. The app cannot read messages that were already in your inbox.
+  </p>
+
+  <h2>Buying Sisaldo Pro</h2>
+  <p>
+    Sisaldo Pro is a one-time purchase made through Google Play. Google handles the
+    payment, under <a href="https://policies.google.com/privacy">Google's own privacy policy</a>,
+    and Sisaldo never sees your card or any other payment details. To know whether Pro is
+    active, the app asks Google Play on your device for the price of Sisaldo Pro and whether
+    it has been bought, and remembers the last answer in its private storage. A coupon code
+    you type is passed to Google Play, which checks it.
+  </p>
+  <p>
+    As the seller, the developer can see the order in Google Play, with the details Google
+    shows every seller, such as the order number, date, amount and country. That record is
+    not connected to anything you enter in the app, which the developer never receives.
+  </p>
+
+  <h2>Android's own device backup</h2>
+  <p>
+    If device backup is switched on in your phone's settings, Android itself can include
+    the app's small preference files in the backup it keeps in your own Google account.
+    Those files hold what the home-screen widget shows (the Left over figure and the most
+    recent transactions) and the lists of apps and senders allowed to suggest. The database
+    with your records and the Google Drive tokens are not part of it. The developer cannot
+    see this backup, and you can turn it off in Android's backup settings.
   </p>
 
   <h2>Network requests the app makes on its own</h2>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Network requests">
   <table>
     <tr><th>Request</th><th>To</th><th>What it carries</th></tr>
     <tr>
@@ -129,6 +151,11 @@ li + li { margin-top: 0.3em; }
       <td>The app version, the platform and a random install ID Expo uses to count installs. Nothing you entered. New versions of the app itself come through Google Play.</td>
     </tr>
     <tr>
+      <td>Sisaldo Pro status and price</td>
+      <td>Google Play, through the Play Store on your device</td>
+      <td>A question about one product, Sisaldo Pro. Nothing you entered.</td>
+    </tr>
+    <tr>
       <td>Drive sync</td>
       <td>Google Drive, your own account</td>
       <td>Your app data, to the hidden folder described above, and only after you connect.</td>
@@ -140,7 +167,7 @@ li + li { margin-top: 0.3em; }
   <ul>
     <li>No analytics, no crash reporting, no advertising, no tracking of any kind.</li>
     <li>No account with the developer. There is nothing to sign up for.</li>
-    <li>No sale or sharing of data. The developer never holds any.</li>
+    <li>No sale or sharing of data. The developer never holds what you record.</li>
   </ul>
 
   <h2 id="delete">Deleting your data</h2>
@@ -150,6 +177,10 @@ li + li { margin-top: 0.3em; }
     which also deletes the hidden folder.
     Either way every record is deleted: accounts, transactions, budgets and settings. Nothing is kept and there is no retention period, because the developer never holds a copy.
   </p>
+  <p>
+    A purchase of Sisaldo Pro stays in the order history of your Google account, which
+    Google keeps. A backup file you exported stays wherever you saved it.
+  </p>
 
   <h2>Contact</h2>
   <p>
@@ -158,7 +189,7 @@ li + li { margin-top: 0.3em; }
   </p>
 
   <footer class="foot">
-    <p>Sisaldo is distributed through Google Play. <a href="./">Back to the documentation</a>.</p>
+    <p>Sisaldo is distributed through Google Play. <a href="./">Back to Sisaldo</a>.</p>
   </footer>
 </main>
 </body>
