@@ -1,0 +1,53 @@
+/* Stabilo, the app's own look: ink on paper with one lime highlighter.
+   The values are the app's (DESIGN.md at v1.6.0). Lime marks what is yours, what
+   is chosen and what to do next, always as a fill with ink on it or as a word on
+   an ink fill; on paper it is never text or a line.
+
+   light-dark() follows color-scheme, so a block set to `color-scheme: dark` takes
+   the night values by itself. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/sisaldo-app/fonts/plus-jakarta-sans-var.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root,
+.night {
+  --lime: #d9f24a;
+  --on-lime: #14180f;
+  --on-lime-muted: #4a5227;
+  --lime-rule: rgb(20 24 15 / 0.25);
+  --over-fill: #c22a17;
+  --on-over-muted: #ffdcd5;
+  --over-rule: rgb(255 255 255 / 0.35);
+  --over-hatch: #f0705e;
+
+  --wall: light-dark(#ffffff, #10130c);
+  --panel: light-dark(#eef0ec, #1d2217);
+  --wash: light-dark(#e1e5de, #2a3022);
+  --rule: light-dark(#dde1d8, #2a3022);
+  --ink: light-dark(#14180f, #f1f4ea);
+  --muted: light-dark(#565d4f, #a8b09d);
+  --action: light-dark(#14180f, #d9f24a);
+  --on-action: light-dark(#d9f24a, #14180f);
+  --action-hover: light-dark(#2f3626, #e6fa6a);
+  --over: light-dark(#c22a17, #ff8370);
+  --over-wash: light-dark(#f9e3de, #3a1a13);
+
+  /* The numbered badges on the screenshots and in the text. */
+  --pin: #14180f;
+  --on-pin: #d9f24a;
+  --pin-edge: #ffffff;
+}

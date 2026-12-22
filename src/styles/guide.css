@@ -1,69 +1,170 @@
-/* Archivo, the app's own variable face (weight and width), subset to Latin. */
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  src: url("/sisaldo-app/fonts/archivo-var.woff2") format("woff2");
+/* The guide in Stabilo. Tokens come from tokens.css; this file hands them to Starlight. */
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --sl-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: light-dark(#2e3428, #d5dacb);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: light-dark(#7b8372, #6d7562);
+  --sl-color-gray-5: var(--rule);
+  --sl-color-gray-6: var(--panel);
+  --sl-color-gray-7: light-dark(#f6f7f4, #161a11);
+  --sl-color-black: var(--wall);
+  --sl-color-accent-low: var(--panel);
+  --sl-color-accent: var(--ink);
+  --sl-color-accent-high: var(--ink);
+  --sl-color-text-accent: var(--ink);
+  --sl-color-text-invert: var(--wall);
+  --sl-color-bg-nav: var(--wall);
+  --sl-color-bg-sidebar: var(--wall);
+  --sl-color-bg-inline-code: var(--panel);
+  --sl-color-hairline-light: var(--rule);
+  --sl-color-hairline: var(--rule);
+  --sl-content-width: 54rem;
+  --sl-text-h1: 2.75rem;
+  --sl-text-h2: 1.7rem;
+  --sl-text-h3: 1.3rem;
+  --sl-line-height: 1.7;
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --shot-border: var(--rule);
+}
+@media (max-width: 50rem) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    --sl-text-h1: 2.1rem;
+    --sl-text-h2: 1.5rem;
+  }
 }
 
-/* Papan: board blue is the accent, the wall and panel tones come from the app. */
-:root {
-  --sl-font: "Archivo", system-ui, sans-serif;
-  --sl-color-accent-low: #1d2540;
-  --sl-color-accent: #9db2ff;
-  --sl-color-accent-high: #cdd8ff;
-  --sl-color-black: #0a0e1c;
-  --sl-color-gray-6: #141a2e;
-  --sl-color-gray-5: #252e4b;
-  --sl-color-white: #eef1fa;
-  --sl-content-width: 50rem;
-  --sl-text-h1: 2.6rem;
-  --shot-border: #252e4b;
-  --pin: #f8c51c;
-  --on-pin: #141b33;
-}
-:root[data-theme="light"] {
-  --sl-color-accent-low: #dce4ff;
-  --sl-color-accent: #1e43c5;
-  --sl-color-accent-high: #1a39a8;
-  --sl-color-white: #0f1730;
-  --sl-color-gray-1: #1d2540;
-  --sl-color-gray-2: #343d5c;
-  --sl-color-gray-3: #515b78;
-  --sl-color-gray-5: #e1e5ef;
-  --sl-color-gray-6: #ebeef6;
-  --sl-color-gray-7: #f1f3f9;
-  --sl-color-black: #ffffff;
-  --shot-border: #e1e5ef;
-}
-
-.sl-markdown-content h1,
-.sl-markdown-content h2,
-.sl-markdown-content h3,
+.sl-markdown-content :is(h1, h2, h3),
 h1#_top {
-  font-variation-settings: "wdth" 112;
-  font-weight: 760;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-.sl-markdown-content :is(p, ul, ol:not(.sl-steps ol, .sl-steps), blockquote, .starlight-aside) {
+.site-title {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.site-title img {
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px light-dark(transparent, var(--rule));
+}
+
+.sl-markdown-content :is(p, ul, ol:not(.sl-steps ol, .sl-steps), blockquote) {
   max-width: 72ch;
 }
 .sl-markdown-content ol > li::marker {
-  font-weight: 760;
-  color: var(--sl-color-accent);
+  font-weight: 800;
+  color: var(--ink);
 }
-.sl-markdown-content table {
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.sl-markdown-content .sl-anchor-link {
+  color: var(--sl-color-gray-4);
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+
+/* A table is a block of tinted paper with lines between its rows. */
+.sl-markdown-content table:not(:where(.not-content *)) {
   font-variant-numeric: tabular-nums;
+  background: var(--panel);
+  border-radius: 8px;
 }
-.sl-markdown-content td,
-.sl-markdown-content th {
+.sl-markdown-content :is(td, th):not(:where(.not-content *)) {
   vertical-align: top;
+  padding: 0.65rem 1rem;
+  border-color: var(--rule);
 }
+.sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+  border-bottom: 0;
+}
+.sl-markdown-content tr:nth-child(2n):not(:where(.not-content *)) {
+  background: transparent;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+  color: var(--muted);
+  font-weight: 700;
+}
+.sl-markdown-content code:not(:where(.not-content *)) {
+  border-radius: 5px;
+}
+
+/* What is chosen carries the highlighter: the open page, the picked tab. */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  background-color: var(--lime);
+  color: var(--on-lime);
+  font-weight: 700;
+  border-radius: 8px;
+}
+.sidebar-content a {
+  border-radius: 8px;
+}
+starlight-toc a[aria-current="true"],
+mobile-starlight-toc a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.pagination-links a,
+.sl-link-card {
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: none;
+}
+.pagination-links a:hover,
+.sl-link-card:hover {
+  background: var(--wash);
+}
+.sl-link-card :is(.title, .icon) {
+  color: var(--ink);
+}
+
+/* Asides: tinted paper, no stripe. A caution takes the app's red wash. */
+.starlight-aside {
+  border: 0;
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  max-width: 78ch;
+}
+.starlight-aside.starlight-aside--note,
+.starlight-aside.starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--ink);
+  background: var(--panel);
+}
+.starlight-aside.starlight-aside--caution,
+.starlight-aside.starlight-aside--danger {
+  --sl-color-asides-text-accent: var(--over);
+  background: var(--over-wash);
+}
+.starlight-aside--caution .starlight-aside__content a {
+  color: var(--ink);
+}
+.starlight-aside__title {
+  font-weight: 800;
+}
+
 ::selection {
-  background: #f8c51c;
-  color: #141b33;
+  background: var(--lime);
+  color: var(--on-lime);
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* An on-screen button or label name. */
@@ -72,20 +173,22 @@ h1#_top {
   white-space: nowrap;
 }
 
-/* A marker number in running text, matching the badges on the screenshots. */
+/* A badge number in running text, the same as the badges on the screenshots. */
 .pin {
   display: inline-block;
-  min-width: 1.35em;
-  height: 1.35em;
-  padding: 0 0.3em;
+  min-width: 1.5em;
+  height: 1.5em;
+  padding: 0 0.35em;
   border-radius: 999px;
   background: var(--pin);
   color: var(--on-pin);
-  font-size: 0.8em;
-  font-weight: 760;
-  line-height: 1.35em;
+  box-shadow: 0 0 0 1px light-dark(transparent, var(--on-pin));
+  font-size: 0.78em;
+  font-weight: 800;
+  line-height: 1.5em;
   text-align: center;
   vertical-align: 0.1em;
+  font-variant-numeric: tabular-nums;
 }
 
 starlight-theme-select select {

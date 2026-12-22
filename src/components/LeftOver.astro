@@ -1,0 +1,283 @@
+---
+// The app's Left over block, working: pick a spend and the figure, the bar and,
+// once the money runs out, the red "Kurang" state follow, by the app's own rules
+// (src/ui/leftOverShare.ts). The sample figures are the ones in the screenshots.
+import { BOARD } from "../data/release";
+
+interface Props {
+  lang: "id" | "en";
+}
+const { lang } = Astro.props;
+const T = {
+  id: {
+    left: "Sisa uang",
+    short: "Kurang",
+    spoken: "buat tagihan & cicilan",
+    rest: "sisa",
+    yours: "uang kamu",
+    uncovered: "belum tertutup",
+    money: "Uang sekarang",
+    owed: "Piutang",
+    cards: "Tagihan kartu",
+    ask: "Coba tambah belanja pakai kartu:",
+    note: "Angka contoh, sama dengan yang di tangkapan layar.",
+    spends: [
+      ["Kopi", 45_000],
+      ["Tiket kereta", 350_000],
+      ["Kulkas", 3_000_000],
+      ["HP baru", 4_500_000],
+    ],
+  },
+  en: {
+    left: "Left over",
+    short: "Short",
+    spoken: "for bills & installments",
+    rest: "left",
+    yours: "your money",
+    uncovered: "not covered",
+    money: "Current money",
+    owed: "Owed to you",
+    cards: "Owed on cards",
+    ask: "Try adding a spend on a card:",
+    note: "Sample figures, the same as in the screenshots.",
+    spends: [
+      ["Coffee", 45_000],
+      ["Train ticket", 350_000],
+      ["Fridge", 3_000_000],
+      ["New phone", 4_500_000],
+    ],
+  },
+}[lang] as Record<string, string> & { spends: [string, number][] };
+const n = (v: number) => v.toLocaleString("id-ID");
+const share = (BOARD.cards / (BOARD.current + BOARD.owed)) * 100;
+---
+
+<div class="left-over" data-left-over data-money={BOARD.current + BOARD.owed} data-cards={BOARD.cards} data-words={JSON.stringify(T)}>
+  <div class="lo-block" data-block>
+    <div role="status">
+      <p class="lo-name" data-name>{T.left}</p>
+      <p class="lo-figure"><span class="lo-rp">Rp</span> <span data-figure>{n(BOARD.left)}</span></p>
+    </div>
+    <div class="lo-bar" aria-hidden="true"><span data-bar style={`width:${share.toFixed(2)}%`}></span></div>
+    <p class="lo-parts">
+      <span data-a>{T.spoken} {n(BOARD.cards)}</span>
+      <span data-b>{T.rest} {n(BOARD.left)}</span>
+    </p>
+    <dl class="lo-terms">
+      <div>
+        <dt>{T.money}</dt>
+        <dd>Rp {n(BOARD.current)}</dd>
+      </div>
+      <div>
+        <dt>{T.owed}</dt>
+        <dd>+ Rp {n(BOARD.owed)}</dd>
+      </div>
+    </dl>
+  </div>
+  <p class="lo-cards">
+    <span>{T.cards}</span>
+    <strong>Rp <span data-owed>{n(BOARD.cards)}</span></strong>
+  </p>
+  <div class="lo-try" data-try hidden>
+    <p id="lo-ask">{T.ask}</p>
+    <div class="lo-chips" role="group" aria-labelledby="lo-ask">
+      {
+        T.spends.map(([name, amount]) => (
+          <button type="button" aria-pressed="false" data-amount={amount}>
+            {name} <span>{n(amount)}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <p class="lo-note">{T.note}</p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-left-over]")) {
+    const get = (k: string) => root.querySelector<HTMLElement>(`[data-${k}]`)!;
+    const money = Number(root.dataset.money);
+    const base = Number(root.dataset.cards);
+    const words = JSON.parse(root.dataset.words!) as Record<string, string>;
+    const n = (v: number) => v.toLocaleString("id-ID");
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("button[data-amount]")];
+    const draw = () => {
+      const owed = base + buttons.filter((b) => b.ariaPressed === "true").reduce((t, b) => t + Number(b.dataset.amount), 0);
+      const left = money - owed;
+      const short = left < 0;
+      get("block").classList.toggle("short", short);
+      get("name").textContent = short ? words.short : words.left;
+      get("figure").textContent = n(Math.abs(left));
+      get("owed").textContent = n(owed);
+      get("bar").style.width = `${((short ? money / owed : owed / money) * 100).toFixed(2)}%`;
+      get("a").textContent = short ? `${words.yours} ${n(money)}` : `${words.spoken} ${n(owed)}`;
+      get("b").textContent = short ? `${words.uncovered} ${n(-left)}` : `${words.rest} ${n(left)}`;
+    };
+    for (const b of buttons)
+      b.addEventListener("click", () => {
+        b.ariaPressed = b.ariaPressed === "true" ? "false" : "true";
+        draw();
+      });
+    get("try").hidden = false;
+  }
+</script>
+
+<style>
+  .left-over {
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  p {
+    margin: 0;
+  }
+  .lo-block {
+    padding: clamp(18px, 5cqi, 32px);
+    border-radius: 8px;
+    background: var(--lime);
+    color: var(--on-lime);
+    transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lo-block.short {
+    background: var(--over-fill);
+    color: #fff;
+  }
+  .lo-name {
+    font-size: clamp(1.1rem, 4.4cqi, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .lo-figure {
+    font-size: clamp(2.4rem, 13.6cqi, 5.4rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .lo-bar {
+    height: clamp(16px, 4.5cqi, 28px);
+    margin-top: 0.5rem;
+    background: #fff;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .short .lo-bar {
+    background: repeating-linear-gradient(-55deg, #fff 0 5px, var(--over-hatch) 5px 10px);
+  }
+  .lo-bar span {
+    display: block;
+    height: 100%;
+    background: var(--on-lime);
+    border-right: 3px solid var(--lime);
+    transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .short .lo-bar span {
+    border-right-color: var(--over-fill);
+  }
+  .lo-parts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin-top: 0.45rem;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--on-lime-muted);
+  }
+  .short .lo-parts,
+  .short .lo-terms dt {
+    color: var(--on-over-muted);
+  }
+  .lo-terms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 0.9rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--lime-rule);
+  }
+  .short .lo-terms {
+    border-top-color: var(--over-rule);
+  }
+  .lo-terms dt {
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--on-lime-muted);
+  }
+  .lo-terms dd {
+    margin: 0;
+    font-size: clamp(1rem, 3.8cqi, 1.3rem);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .lo-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1rem;
+    margin-top: 4px;
+    padding: 0.95rem clamp(18px, 5cqi, 32px);
+    border-radius: 8px;
+    background: var(--panel);
+    font-weight: 700;
+  }
+  .lo-cards strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .lo-try {
+    margin-top: 1.35rem;
+  }
+  .lo-try > p {
+    font-weight: 700;
+  }
+  .lo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.6rem;
+  }
+  button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.97rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 140ms ease-out;
+  }
+  button span {
+    margin-left: 0.3em;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  button:hover {
+    background: var(--wash);
+  }
+  button[aria-pressed="true"] {
+    background: var(--lime);
+    color: var(--on-lime);
+  }
+  button[aria-pressed="true"] span {
+    color: var(--on-lime-muted);
+  }
+  .lo-note {
+    margin-top: 0.85rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lo-block,
+    .lo-bar span {
+      transition: none;
+    }
+  }
+</style>

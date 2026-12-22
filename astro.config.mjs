@@ -13,7 +13,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: { id: "Panduan Sisaldo", en: "Sisaldo guide" },
-      description: "Sisa saldo yang sebenarnya, setelah semua tagihan kartu dihitung.",
+      description: "Sisa uang yang sebenarnya, setelah semua tagihan kartu dihitung.",
       logo: { src: "./src/assets/logo.svg" },
       favicon: "/favicon.svg",
       defaultLocale: "root",
@@ -22,7 +22,16 @@ export default defineConfig({
         en: { label: "English", lang: "en" },
       },
       social: [{ icon: "email", label: "dickofn@gmail.com", href: "mailto:dickofn@gmail.com" }],
-      customCss: ["./src/styles/guide.css"],
+      customCss: ["./src/styles/tokens.css", "./src/styles/guide.css"],
+      expressiveCode: {
+        themes: ["github-light", "github-dark"],
+        styleOverrides: {
+          borderRadius: "8px",
+          borderColor: "var(--rule)",
+          codeBackground: "var(--panel)",
+          frames: { shadowColor: "transparent", frameBoxShadowCssValue: "none" },
+        },
+      },
       lastUpdated: false,
       credits: false,
       plugins: [starlightLinksValidator()],

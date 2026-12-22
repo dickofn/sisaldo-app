@@ -1,21 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!--
-    Sisaldo app icon, Papan.
-
-    The mark is still the app's signature element, two limits at different
-    levels, now drawn the way the app draws every capacity: a thick painted
-    stripe with squared ends, a gap the width of a sign painter's keyline
-    between what is used and what is left. What is left carries the yellow,
-    because what is left over is the whole point of the app (sisa saldo).
-
-    Ground: board. Used: the on-board muted tint. Left: action yellow.
-    Everything sits inside the centre 66 percent, the adaptive icon's safe zone.
-  -->
-  <rect width="1024" height="1024" fill="#1E43C5"/>
-  <!-- upper stripe: mostly left -->
-  <rect x="176" y="368" width="206" height="136" rx="30" fill="#8FA6F2"/>
-  <rect x="406" y="368" width="442" height="136" rx="30" fill="#F8C51C"/>
-  <!-- lower stripe: less left, so the pair reads as two different balances -->
-  <rect x="176" y="544" width="394" height="136" rx="30" fill="#8FA6F2"/>
-  <rect x="594" y="544" width="254" height="136" rx="30" fill="#F8C51C"/>
+  <!-- The app's icon: two limits, grey for used and lime for left, on ink. -->
+  <rect width="1024" height="1024" rx="220" fill="#14180F"/>
+  <rect x="176" y="368" width="206" height="136" rx="30" fill="#7A806E"/>
+  <rect x="406" y="368" width="442" height="136" rx="30" fill="#D9F24A"/>
+  <rect x="176" y="544" width="394" height="136" rx="30" fill="#7A806E"/>
+  <rect x="594" y="544" width="254" height="136" rx="30" fill="#D9F24A"/>
 </svg>

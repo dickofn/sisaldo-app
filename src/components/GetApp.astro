@@ -1,0 +1,118 @@
+---
+// How to get Sisaldo: the closed test's steps today, one Google Play button once
+// src/data/play.ts has the public address. Used by the landing page and the guide.
+import { GET_APP, JOIN, PLAY } from "../data/play";
+
+interface Props {
+  /** Overrides the page language (custom pages outside Starlight). */
+  lang?: "id" | "en";
+}
+const lang = Astro.props.lang ?? (Astro.locals.starlightRoute?.lang === "en" ? "en" : "id");
+const T = JOIN[lang];
+const out = lang === "id" ? "terbuka di tab baru" : "opens in a new tab";
+---
+
+<div class="get not-content">
+  {
+    PLAY.store ? (
+      <a class="get-btn" href={PLAY.store}>
+        {GET_APP[lang]}
+      </a>
+    ) : (
+      <ol>
+        {T.steps.map((s, i) => (
+          <li>
+            <span class="get-no" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div class="get-text">
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              {s.link && (
+                <a class:list={["get-btn", { quiet: i > 0 }]} href={s.link.href} target="_blank" rel="noopener">
+                  {s.link.label}
+                  <span class="visually-hidden">, {out}</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <p class="get-need">{T.need}</p>
+</div>
+
+<style>
+  .get ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 0.5rem;
+  }
+  .get li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.9rem;
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.4rem;
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .get-no {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .get-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .get h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .get p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .get .get-need {
+    margin-top: 1rem;
+  }
+  .get-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: auto;
+    padding: 0.4rem 1.25rem;
+    border-radius: 8px;
+    background: var(--action);
+    color: var(--on-action);
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 160ms ease-out;
+  }
+  .get-btn:hover {
+    background: var(--action-hover);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

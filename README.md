@@ -21,15 +21,20 @@ Pushing to `main` deploys through `.github/workflows/deploy.yml`.
 |---|---|
 | `src/components/Landing.astro` | The landing page, both languages (`src/pages/index.astro`, `src/pages/en/index.astro`) |
 | `src/content/docs/panduan/` | Guide pages in Indonesian; `src/content/docs/en/panduan/` mirrors them in English |
+| `src/components/LeftOver.astro` | The working Left over block in the landing page's first view |
 | `src/components/Shot.astro` | A phone screenshot in the page's language with numbered markers |
+| `src/components/Pro.astro` | Marks a Pro feature, or a limit of the free version, on a guide page |
+| `src/components/GetApp.astro` | How to get the app: the closed test's steps, or one Google Play button |
+| `src/data/play.ts` | **The one place to change when the app goes public:** put the Play address in `store` |
 | `src/assets/shots/{id,en}/*.png` + `manifest.json` | Screenshots and their marker boxes |
-| `src/data/release.ts` | Version, size, release and test counts the pages quote |
+| `src/data/release.ts` | Version, release and test counts, the free limit and the Pro price the pages quote |
+| `src/styles/tokens.css` | The app's look, Stabilo: lime highlighter, ink on paper, Plus Jakarta Sans, light and dark |
 | `public/privacy.html` | The privacy policy linked from Google Play and the OAuth consent screen. Its URL must not change. |
 
 ## Screenshots
 
-Taken from a real build of Sisaldo v1.3.0 on an Android emulator, loaded with an invented demo
-dataset through the app's own Import backup. Every name, card and amount in them is made up.
+Taken from a build of Sisaldo v1.6.0 on a folded foldable emulator (1080 x 2092), with its clock on
+13 December 2026, loaded with an invented demo dataset through the app's own Import backup. Every name, card and amount in them is made up.
 Markers are element boxes recorded at capture time, so they land in the right place in both languages.
 
 ## About this repository
