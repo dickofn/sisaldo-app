@@ -1,9 +1,9 @@
 // Facts the landing page and the guide quote. Change them here, in one place,
 // when a new build ships.
 export const RELEASE = {
-  version: "1.6.0",
-  releases: 56,
-  tests: 4097,
+  version: "1.7.0",
+  releases: 57,
+  tests: 4312,
 };
 
 /** The free version holds this many of each kind; Pro is one Google Play purchase. */

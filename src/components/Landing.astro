@@ -57,7 +57,7 @@ const T = {
       {
         shot: "wallets",
         title: "Uang di beberapa tempat",
-        body: "Rekening bank, e-wallet, cash: masing-masing jadi wallet dengan saldonya sendiri. Pemasukan, transfer, dan bayar kartu mengubah saldo yang tepat.",
+        body: "Rekening bank, e-wallet, cash: masing-masing jadi wallet dengan saldonya sendiri. Pemasukan, transfer, dan bayar kartu mengubah saldo yang tepat. Bank kamu kasih bunga? Atur sekali, lalu masuk sendiri ke saldonya.",
         link: "uang/wallet/",
       },
       {
@@ -84,6 +84,7 @@ const T = {
     extras: [
       ["Tujuh jenis transaksi: pengeluaran, talangin, bayar kartu, pemasukan, transfer, refund, cashback", false],
       ["Cicilan: ubah transaksi jadi cicilan, lalu tandai bulan yang sudah ditagih", false],
+      ["Bunga tabungan per wallet, harian atau bulanan, dengan isian dari 12 bank", false],
       ["Piutang per orang, dari transaksi talangin", false],
       ["Kurs otomatis untuk mata uang asing, dengan tanggalnya", false],
       ["Widget layar utama dan pintasan dari ikon aplikasi", false],
@@ -97,7 +98,7 @@ const T = {
     proRows: [
       ["Harga", "Rp\u00a00", `${PRO_PRICE}, sekali bayar`],
       ["Kartu kredit, akun cash atau debit, wallet, bonus kartu, budget, kategori", `${FREE_LIMIT} per jenis`, "Tanpa batas"],
-      ["Sisa uang, tagihan, limit gabungan, cicilan, talangin, mata uang asing, widget", "Ada", "Ada"],
+      ["Sisa uang, tagihan, limit gabungan, cicilan, talangin, bunga tabungan, mata uang asing, widget", "Ada", "Ada"],
       ["Saran transaksi dari SMS dan notifikasi", "Tidak", "Ada"],
       ["Backup, Export, dan Import", "Tidak", "Ada"],
       ["Sync Google Drive", "Tidak", "Ada"],
@@ -107,7 +108,7 @@ const T = {
     safety: [
       ["Tanpa akun, tanpa server", "Tidak ada pendaftaran. Semua data ada di satu database di HP kamu, dan pencatatannya jalan tanpa internet."],
       ["Sync cuma kalau kamu mau", "Sync Google Drive baru jalan setelah kamu hubungkan, ke folder tersembunyi di Drive kamu sendiri."],
-      ["Saran, bukan otomatis", "Notifikasi dan SMS dibaca di HP, lalu ditawarkan sebagai form yang sudah terisi. Tidak ada yang tercatat sebelum kamu simpan."],
+      ["Saran, bukan otomatis", "Notifikasi dan SMS dibaca di HP, lalu ditawarkan sebagai form yang sudah terisi. Saran baru jadi transaksi setelah kamu simpan."],
       ["Total dihitung, bukan disimpan", "Setiap angka dihitung ulang dari daftar transaksi, jadi dua layar tidak mungkin beda jawaban."],
     ],
     galleryTitle: "Tampilan aplikasi",
@@ -171,7 +172,7 @@ const T = {
       {
         shot: "wallets",
         title: "Money in more than one place",
-        body: "A bank account, an e-wallet, cash: each is a wallet with its own balance. Income, transfers and card payments move the right one.",
+        body: "A bank account, an e-wallet, cash: each is a wallet with its own balance. Income, transfers and card payments move the right one. Does your bank pay interest? Set it up once and it joins the balance by itself.",
         link: "uang/wallet/",
       },
       {
@@ -198,6 +199,7 @@ const T = {
     extras: [
       ["Seven transaction types: spend, paid for someone, card payment, income, transfer, refund, cashback", false],
       ["Installments: convert a charge, then mark the months as they are billed", false],
+      ["Savings interest per wallet, daily or monthly, filled in from 12 banks", false],
       ["Owed to you, per person, from what you paid for others", false],
       ["Automatic exchange rates for foreign currencies, with their date", false],
       ["A home-screen widget and shortcuts from the app icon", false],
@@ -211,7 +213,7 @@ const T = {
     proRows: [
       ["Price", "Rp\u00a00", `${PRO_PRICE}, once`],
       ["Credit cards, cash or debit accounts, wallets, card bonuses, budgets, categories", `${FREE_LIMIT} of each`, "No limit"],
-      ["Left over, card bills, shared limits, installments, money owed to you, foreign currency, widget", "Yes", "Yes"],
+      ["Left over, card bills, shared limits, installments, money owed to you, savings interest, foreign currency, widget", "Yes", "Yes"],
       ["Suggestions from SMS and notifications", "No", "Yes"],
       ["Backup, Export and Import", "No", "Yes"],
       ["Google Drive sync", "No", "Yes"],
@@ -221,7 +223,7 @@ const T = {
     safety: [
       ["No account, no server", "Nothing to sign up for. Everything lives in one database on your phone, and recording works with no internet."],
       ["Sync only if you want it", "Google Drive sync starts only once you connect it, to a hidden folder in your own Drive."],
-      ["Suggestions, never automatic", "Notifications and SMS are read on the phone and offered as a filled-in form. Nothing is recorded until you save."],
+      ["Suggestions, never automatic", "Notifications and SMS are read on the phone and offered as a filled-in form. A suggestion becomes a transaction only once you save it."],
       ["Totals are worked out, not stored", "Every figure is computed again from the transactions, so two screens can never disagree."],
     ],
     galleryTitle: "Screens",
