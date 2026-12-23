@@ -30,6 +30,8 @@ const T = {
     h1: "Berapa sisa uangmu, setelah semua tagihan kartu?",
     lede: "Sisaldo menjawabnya di layar pertama: uang di rekening dan dompet, ditambah piutang, dikurangi tagihan semua kartu. Tanpa spreadsheet, tanpa daftar akun, tanpa server.",
     ctaGuide: "Baca panduan",
+    look: ["Mau lihat dulu?", "Coba data contoh sebelum isi apa pun."],
+    lookLink: "langkah-pertama/#mau-lihat-dulu",
     fine: "Untuk Android 7.0 ke atas. Gratis, dengan upgrade sekali bayar kalau butuh lebih.",
     phoneAlt: "Tab Transaksi bulan Desember: dua transaksi pending di atas, lalu transaksi per hari, dan total Keluar dan Masuk di bawah",
     flowTitle: "Satu transaksi, beberapa detik",
@@ -145,6 +147,8 @@ const T = {
     h1: "How much is really left, once every card is paid?",
     lede: "Sisaldo answers on the first screen: the money in your bank and wallets, plus what people owe you, minus every card bill. No spreadsheet, no sign-up, no server.",
     ctaGuide: "Read the guide",
+    look: ["Want a look first?", "Try example data before you enter anything."],
+    lookLink: "langkah-pertama/#want-a-look-first",
     fine: "For Android 7.0 and up. Free, with a one-time upgrade if you need more.",
     phoneAlt: "The Transactions tab for December: two pending transactions at the top, then the days, with the Out and In totals below",
     flowTitle: "One transaction, a few seconds",
@@ -335,6 +339,9 @@ const [lead, second, third, fourth, fifth, last] = T.features;
           <p class="ctas">
             <a class="btn btn-action" href={getHref}>{GET_APP[lang]}</a>
             <a class="btn btn-quiet" href={guide}>{T.ctaGuide}</a>
+          </p>
+          <p class="look">
+            <a class="more" href={`${guide}mulai/${T.lookLink}`}>{T.look[0]}</a> {T.look[1]}
           </p>
           <p class="fine">{T.fine}</p>
         </div>
@@ -657,8 +664,12 @@ const [lead, second, third, fourth, fifth, last] = T.features;
   .btn-quiet:hover {
     background: var(--wash);
   }
+  .look {
+    margin: 1.4rem 0 0;
+    max-width: 52ch;
+  }
   .fine {
-    margin: 1.1rem 0 0;
+    margin: 0.5rem 0 0;
     max-width: 44ch;
     color: var(--muted);
     font-size: 0.95rem;

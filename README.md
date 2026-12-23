@@ -33,9 +33,11 @@ Pushing to `main` deploys through `.github/workflows/deploy.yml`.
 
 ## Screenshots
 
-Taken from builds of Sisaldo v1.6.0 and v1.7.0 on a folded foldable emulator (1080 x 2092), with its clock on
+Taken from builds of Sisaldo v1.6.0, v1.7.0 and v1.8.0 on a folded foldable emulator (1080 x 2092), with its clock on
 13 December 2026, loaded with an invented demo dataset through the app's own Import backup. Every name, card and amount in them is made up.
 The interest, Adjusted and Paid back entries were made in the app itself, with interest turned on on 10 December.
+`dashboard-example` is the exception: it shows the example data that comes with the app (Coba data contoh), so its names and
+figures differ from the other pictures.
 Markers are element boxes recorded at capture time, so they land in the right place in both languages.
 
 ## About this repository
