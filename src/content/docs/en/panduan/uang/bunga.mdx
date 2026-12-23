@@ -1,0 +1,149 @@
+---
+title: Savings interest
+description: Set up interest for each wallet, daily or monthly, fill it in from a list of banks, and see when it lands in Transactions.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../../components/Shot.astro";
+
+If your bank pays interest, Sisaldo can work it out and record it by itself. You set it up once per wallet, then each payment lands in the **Transactions** tab as **Income** and the wallet's balance goes up with it. It is part of the free version, and it is off until you turn it on.
+
+## Turning interest on
+
+<Steps>
+
+1. Open **Settings › Wallets**, tap the wallet, then tap **Interest** <span class="pin">1</span>. A new wallet has to be saved once before this row is there.
+
+   <Shot name="wallet-interest" alt="The Rekening bank sheet from the Wallets page: Balance Rp 11.500.000, Name, then the Interest row still reading Off, the move buttons, and Delete" />
+
+2. Under **The bank pays**, choose **Daily** or **Monthly** <span class="pin">1</span>.
+
+3. Tap **Choose a bank** under **Fill in from a bank** <span class="pin">2</span> and find your savings product. Not in the list? Skip this and fill in the fields below it yourself.
+
+4. Check every figure against your banking app, the rate and the pay day above all.
+
+5. Tap **Save**. It counts from today.
+
+</Steps>
+
+<div class="shots">
+<Shot name="interest" alt="The top of the Interest sheet: The bank pays Daily, Fill in from a bank SeaBank Tabungan with the date it was read, 23 Dec, two rates: from balance 0 at 2,5 and from balance 150.000.000 at 3,5, then One rate covers The whole balance" />
+<Shot name="interest-2" marks={[5, 6, 7]} alt="The bottom of the Interest sheet: Tax 20 percent, No tax up to 7.500.000, Rounding Nearest, and the line Rp 11.500.000 earns about Rp 630 a day after tax" />
+</div>
+
+| Field | What goes in it |
+|---|---|
+| **The bank pays** <span class="pin">1</span> | **Off**, **Daily** or **Monthly**. **Off** keeps what you filled in. |
+| **Fill in from a bank** <span class="pin">2</span> | Fills in every other field from a list of banks. See [Fill in from a bank](#fill-in-from-a-bank). |
+| **Paid on** | Only with **Monthly**: **End of month**, or **A chosen date** (1 to 31). |
+| **From balance** and **Rate per year, %** <span class="pin">3</span> | The bank's yearly rate. If a larger balance earns more, tap **Add a rate for a higher balance** and say which balance it starts from. **From balance** shows only once there is more than one rate. |
+| **One rate covers** <span class="pin">4</span> | **The whole balance** or **Each part**. Shown only with more than one rate. See [Rates by balance](#rates-by-balance). |
+| **Tax, %** and **No tax up to** <span class="pin">5</span> | Already filled in with 20% and Rp 7.500.000, the Indonesian rule for tax on savings interest. A day is taxed when its balance is above that limit. |
+| **Rounding** <span class="pin">6</span> | **Nearest**, **Down**, **Up** or **Keep sen**. Applied once to each payment. |
+| The example line <span class="pin">7</span> | The result for the wallet's balance now, or for Rp 10.000.000 when the wallet is empty. Hold it against the interest on your bank statement before you save. |
+
+## A worked example
+
+Interest is worked out day by day, on the balance at the end of each day:
+
+```
+Interest for a day = balance × rate per year ÷ days in the year − tax
+```
+
+In the example, interest on **Rekening bank** was turned on on 10 December with the settings in the picture: daily, 2,5% a year, 20% tax.
+
+| Day | Balance at the end of it | The sum | Interest | Dated |
+|---|---|---|---|---|
+| 10 Dec | Rp 14.500.000 | 14.500.000 × 2,5% ÷ 365 = 993,15, less 20% tax = 794,52 | **Rp 795** | 11 Dec |
+| 11 Dec | Rp 14.500.795 | 14.500.795 × 2,5% ÷ 365 = 993,20, less 20% tax = 794,56 | **Rp 795** | 12 Dec |
+| 12 Dec | Rp 11.501.590 | 11.501.590 × 2,5% ÷ 365 = 787,78, less 20% tax = 630,22 | **Rp 630** | 13 Dec |
+
+The balance is lower on the 12th because of a **Card payment** of Rp 3.000.000 that day. Interest already added is part of the balance, so it earns interest from then on too.
+
+Monthly interest works the same way. All its days are added up first, then rounded once when it is paid.
+
+## Rates by balance
+
+Some banks pay a higher rate on a larger balance. **One rate covers** decides how to read that. An example: 2% from Rp 0, 3% from Rp 10.000.000, a balance of Rp 20.000.000 for 31 days, 20% tax.
+
+| Choice | What earns what | Interest for 31 days |
+|---|---|---|
+| **The whole balance** | 3% on Rp 20.000.000 | Rp 40.767 |
+| **Each part** | 2% on the first Rp 10.000.000, 3% on the next Rp 10.000.000 | Rp 33.973 |
+
+## Fill in from a bank
+
+The list holds 26 products from 12 banks. They were read from each bank's own pages, and the date they were read is written once you choose one.
+
+<Shot name="interest-banks" alt="The Fill in from a bank list: Allo Prime with the line Pay day not stated, then products from Bank Jago and BCA, each with when it pays" />
+
+| Bank | Products in the list |
+|---|---|
+| Allo Bank | Allo Prime |
+| Bank Jago | Kantong Bisnis, Kantong Nabung, Kantong Terkunci, GoPay Simpanan, GoPay Tabungan |
+| BCA | TabunganKu, Tahapan, Tahapan Xpresi, Tapres |
+| BCA Digital | bluAccount, bluSaving |
+| BRI | BritAma |
+| CIMB Niaga | OCTO Savers, XTRA Savers |
+| hibank | hi Nabung |
+| Jenius | Flexi Saver |
+| Krom | Tabungan |
+| LINE Bank | Tabungan |
+| Mandiri | Tabungan Investor, Tabungan NOW, Tabungan Payroll, Tabungan Rupiah, Tabungan SiMakmur, TabunganKu |
+| SeaBank | Tabungan |
+
+Choosing a bank only fills in the form. You can still change every figure, and a later update of the list never changes a wallet you have already saved.
+
+<Aside type="caution" title="Check it against your bank">
+A bank can change its rates at any time. Five products also do not say when they pay: Allo Prime, BRI BritAma, CIMB Niaga OCTO Savers, CIMB Niaga XTRA Savers and Mandiri Tabungan Investor. The list marks them **Pay day not stated** <span class="pin">1</span>. If you choose one, **End of month** is filled in and the form warns you. Check the pay day in your banking app, then change it under **Paid on** if it differs.
+</Aside>
+
+Other warnings can show under the bank's name: the bank does not say whether one rate covers the whole balance, or its information sheet is an old one. Compare that part with your bank too.
+
+## When the interest arrives
+
+Interest is added when you open Sisaldo, one transaction for each payment. Not opened it for a week? The payments you missed are added too, each on its own date.
+
+<Shot name="ledger-records" marks={[1, null, null, null]} alt="The Transactions tab: on 13 and 12 December there is Interest on Rekening bank as Income, + Rp 630 and + Rp 795" />
+
+In the list it is called **Interest** <span class="pin">1</span>.
+
+| The bank pays | What it covers | The transaction's date |
+|---|---|---|
+| **Daily** | The day before | The day after it |
+| **Monthly**, **A chosen date** (the 26th, say) | From the 26th of last month to the 25th | The 26th. In a month without that date, the last day is used. |
+| **Monthly**, **End of month** | The whole month | The last day of the month, and it appears from the next day |
+
+Also good to know:
+
+| Situation | What happens |
+|---|---|
+| Just turned on | Counts from that day. Earlier days earn nothing. |
+| You change a rate or a rule | It applies from the first day not paid yet. Interest already added does not change. |
+| Turned off, then on again | Counts from the day it is turned on again |
+| A balance of zero or below | That day earns nothing |
+| The payment rounds to zero | No transaction is added |
+| A wallet that is [Locked](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/#locked) on the free version | Gets no interest until the wallet is open again |
+| A deleted wallet | Its interest settings go with it. Interest already added stays in **Transactions**. |
+
+Interest counts toward no [budget](/sisaldo-app/en/panduan/anggaran/budget/).
+
+## When it differs from the bank
+
+The figure is an estimate, worked out from the balances in Sisaldo. A spend you recorded late, or a bank that goes by the month's average balance, can make a small difference.
+
+| What you do | Result |
+|---|---|
+| Edit the amount of an interest transaction | Your figure is used, and the wallet's balance follows |
+| Delete an interest transaction | The balance goes down again, and that payment is not added again |
+| Type a new balance from your banking app | The figure you type already includes interest paid before it, so nothing is counted twice. See [Updating a balance](/sisaldo-app/en/panduan/uang/wallet/#updating-a-balance-to-match-your-bank). |
+
+<Aside type="tip" title="Do not record it twice">
+While interest is on for a wallet, you do not need to record that interest as **Income** yourself.
+</Aside>
+
+## With two phones
+
+Update Sisaldo on every phone first, then turn interest on. A phone on an older version stops receiving changes from a phone that uses it. When [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/#two-phones-the-same-data) is connected, open Sisaldo online after a long break: an offline phone works out interest from the balances it knows.

@@ -77,7 +77,7 @@ Changing the account of a cash or debit transaction changes its wallet too, to w
 
 ## Other actions
 
-Beside **Duplicate** and **Edit all**, more buttons can appear, depending on the state of the transaction. Each button in this table saves a single change at once, and the sheet stays open.
+Beside **Duplicate** and **Edit all**, more buttons can appear, depending on the state of the transaction. Most save a single change at once, and the sheet stays open.
 
 | Button | Appears on | What happens |
 |---|---|---|
@@ -85,12 +85,14 @@ Beside **Duplicate** and **Edit all**, more buttons can appear, depending on the
 | **Expect a refund** | A spend with no refund yet | Makes a pending refund linked to this spend, described "Refund: ..." for the same amount. The sheet then says **A refund is expected for this spend but has not arrived yet.** |
 | **Refund received** | A pending refund linked to a spend | Gives it today's date. On a card, the limit left now rises too; the bill and **Left over** already changed when the refund was expected. On an account that takes from a wallet, the wallet's balance rises only now. |
 | **Paid back** | A **Paid for someone** not yet repaid | Marks it as paid back, so it leaves **Owed to you**. |
-| **Paid back, add to my money** | A **Paid for someone** on a card, or on an account that takes from a wallet | Like **Paid back**, and adds the money to a wallet's balance too. With several wallets, Sisaldo asks **Which wallet did it go into?** |
+| **Paid back, add to my money** | A **Paid for someone** on a card, or on an account that takes from a wallet | Like **Paid back**, and adds the money to a wallet's balance too. A small sheet opens first: which wallet received it, and whether to keep the repayment as a transaction. |
 | **Convert to installments** | A dated spend on a credit card | Opens the installments sheet. See [Installments](/sisaldo-app/en/panduan/kartu/cicilan/). |
 | **Billed today** | An installment month not billed yet | Gives that month today's date, so it becomes owed. |
 | **Cancel the remaining months** | A transaction in an installment plan, while months remain unbilled | Removes the months not billed yet. Months already billed stay. |
 
 On the free version, when the account is [Locked](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/#locked), **Duplicate**, **Expect a refund** and **Convert to installments** carry a lock and open the Sisaldo Pro sheet, because all three make a new transaction on that account.
+
+**Adjusted** and **Paid back** transactions have no **Duplicate** and no **Edit all**; everything you can change is already on this sheet. For **Adjusted** that is only its description and date. For **Paid back** it is also the amount and the wallet.
 
 For payments for someone and the two **Paid back** buttons, read [Owed to you](/sisaldo-app/en/panduan/uang/piutang/). For dates and pending, read [Pending transactions](/sisaldo-app/en/panduan/angka/pending/).
 
@@ -113,7 +115,11 @@ When the transaction is linked to another, the question explains that too:
 | A spend that has a refund | The refund stays, no longer attached to anything. |
 | A refund linked to a spend | The spend stays, with no refund attached. |
 | A transaction converted to installments | Its conversion refund and every month go with it. |
+| A **Paid back** transaction | The debt goes back to unpaid, and the money comes off the wallet. If you have typed that wallet's balance again since, the balance does not change. |
+| A payment for someone that has a **Paid back** transaction | The **Paid back** transaction goes with it. |
 | An installment conversion refund | The installments are undone: the months go too, and the original becomes one transaction again. |
+
+Deleting an **Adjusted** transaction leaves the wallet's balance as it is. Deleting an **Interest** transaction lowers the balance again, and that payment is not added again.
 
 To delete many transactions at once, see [The transaction list](/sisaldo-app/en/panduan/transaksi/daftar-transaksi/#selecting-many-transactions).
 

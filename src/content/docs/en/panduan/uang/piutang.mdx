@@ -2,7 +2,7 @@
 title: Owed to you
 description: Record money you paid for someone else, see who still owes you, and mark it once it is paid back.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
@@ -61,12 +61,40 @@ That is why **Owed to you** in the Left over block reads + Rp 750.000, not Rp 
 
    | Choice | What happens | Left over |
    |---|---|---|
-   | **Paid back, add to my money** | It leaves Owed to you, and the amount is added to a wallet's balance. With more than one wallet, Sisaldo first asks **Which wallet did it go into?** | same |
+   | **Paid back, add to my money** | Opens the **Paid back** sheet. Once saved, it leaves Owed to you and the amount goes into a wallet's balance. | same |
    | **Paid back** | It leaves Owed to you. No wallet balance changes. | down, until you update the wallet's balance yourself |
 
-3. The details now show **Paid back** with the date, and the person leaves Owed to you if they owe nothing else.
+3. If you chose **Paid back, add to my money**, fill in the sheet, then tap **Save**:
+
+   <Shot name="paid-back" alt="The Paid back sheet: Rp 750.000, Goes into with Rekening bank picked and Dompet digital beside it, then Add to Transactions ticked with the line Paid back + Rp 750.000. Counted in In." />
+
+   | Part | What it means |
+   |---|---|
+   | **Goes into** <span class="pin">1</span> | The wallet that received the money. Asked only with two wallets or more. |
+   | **Add to Transactions** <span class="pin">2</span> | Saves the repayment as a **Paid back** transaction. It starts off empty, then follows your last answer here. |
+
+4. The details now show **Paid back** with the date, and the person leaves Owed to you if they owe nothing else.
 
 </Steps>
+
+### Ticked or not
+
+The wallet's balance goes up by the same amount either way. What differs is the record:
+
+| | **Add to Transactions** ticked | Not ticked |
+|---|---|---|
+| In the **Transactions** tab | There is a **Paid back** transaction with the same description. Who paid is written in its details. | No new transaction |
+| The **In** total | Goes up, because what you paid for them was counted in **Out** | Unchanged |
+| To undo it | Delete that **Paid back** transaction | There is nothing to delete. Correct the wallet's balance yourself. |
+
+### If you delete the Paid back transaction
+
+| What you do | What happens |
+|---|---|
+| Delete the **Paid back** transaction | The money comes off the wallet again, and the person owes you again |
+| Delete it after you typed a new balance for the same wallet | The person owes you again, but the wallet's balance does not change: the figure you typed stands |
+| Delete the payment you made for them | Its **Paid back** transaction goes with it |
+| Change the type of the payment you made for them | Not possible while its **Paid back** transaction exists. Delete that first. |
 
 <Aside type="tip" title="Which one?">
 Use **Paid back, add to my money** when the money went into one of your wallets and you have not updated its balance. Use **Paid back** when you will update the wallet's balance yourself from your banking app. A cash payment that took from no wallet offers only **Paid back**, because that money never left a wallet in the first place.

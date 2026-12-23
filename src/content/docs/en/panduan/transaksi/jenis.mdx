@@ -1,6 +1,6 @@
 ---
 title: Transaction types
-description: Know the seven transaction types, the fields each one asks for, and which figures each one moves.
+description: Know the seven transaction types you can pick, the two Sisaldo writes itself, and which figures each one moves.
 sidebar:
   order: 2
 ---
@@ -26,7 +26,7 @@ Every transaction has one type. The type decides which fields the form asks for 
 
 A type that could not be saved is not offered. **Card payment** appears only once you have a credit card, and **Transfer** only once you have two wallets. With no account at all, a type that needs one asks **What did you pay with?** and makes the account right there.
 
-## The seven types and their fields
+## The seven types you pick
 
 | Type | The line on screen | Fields it asks for |
 |---|---|---|
@@ -39,6 +39,19 @@ A type that could not be saved is not offered. **Card payment** appears only onc
 | **Cashback or bonus** | A card or shop gave money back. | **Account** |
 
 **Paid from** and **Goes into** appear only with two or more wallets. With one wallet there is only one answer, so the form uses it without asking. **Income** and **Transfer** involve no card, so neither has **Details**, and a **Transfer** is always in rupiah.
+
+## Two types Sisaldo writes
+
+Two more types are not in the **Type** sheet, because you do not enter them yourself. Each is saved when you tick **Add to Transactions** while changing your money.
+
+| Type | The line on screen | Where it comes from |
+|---|---|---|
+| **Adjusted** | You corrected a balance. | [Updating a wallet's balance](/sisaldo-app/en/panduan/uang/wallet/#keeping-a-record-of-the-change) |
+| **Paid back** | Someone paid you back. | [Paid back, add to my money](/sisaldo-app/en/panduan/uang/piutang/#marking-it-paid-back) on a payment for someone |
+
+In the **Transactions** tab both can be searched, and filtered with the **Type** filter once you have some. Their type cannot be changed, and neither can be **Pending**.
+
+Savings interest is not a type of its own: it arrives as ordinary **Income**. See [Savings interest](/sisaldo-app/en/panduan/uang/bunga/).
 
 ## The figures each type moves
 
@@ -57,6 +70,10 @@ There is one rule: **a transaction moves the wallet it names, or none.** A credi
 | **Refund** or **Cashback or bonus**, takes from X | X up | - | - | up |
 | **Income**, goes into X | X up | - | - | up |
 | **Transfer** from X to Y | X down, Y up | - | - | same |
+| **Paid back**, goes into X | X up | - | down | same |
+| **Adjusted** | - | - | - | - |
+
+**Adjusted** is only a note. What moves the balance and **Left over** is the figure you typed on the wallet, so deleting the note changes nothing.
 
 The **Paid for someone** rows need a word. Money you paid for someone from a card or a wallet did leave, but they owe it to you, so **Owed to you** goes up by the same amount and **Left over** does not move. A payment for someone that took from no wallet is still listed under **Owed to you**, but is not counted in **Left over**, because the current money you set by hand already reflects it. Marking one as paid back is covered in [Owed to you](/sisaldo-app/en/panduan/uang/piutang/).
 
@@ -71,6 +88,7 @@ A **Pending** transaction (one with no date) moves no wallet until you give it a
 | Shopping by card or in cash | **Spend** |
 | Paying a friend's ticket, to be paid back | **Paid for someone** |
 | Paying a card bill from your bank account | **Card payment** (see [Paying a card](/sisaldo-app/en/panduan/kartu/bayar-kartu/)) |
+| A friend paying you back | Mark the payment you made for them **Paid back** (see [Owed to you](/sisaldo-app/en/panduan/uang/piutang/#marking-it-paid-back)) |
 | Salary, a sale, any money coming in | **Income** (see [Income and transfers](/sisaldo-app/en/panduan/uang/pemasukan-dan-transfer/)) |
 | Topping up an e-wallet from your bank account | **Transfer** |
 | A returned item, the money back on the card | **Refund** |
@@ -84,4 +102,4 @@ Open the transaction in the **Transactions** tab. In the detail sheet, under **T
 
 <Shot name="tx-detail" alt="The detail sheet of Refund Toko Amara, with the type button reading Refund under Type and amount" marks={[null, null, null, 1]} />
 
-If the new type needs a field that is empty (**Paid for someone** with no person, for example), the quick edit says so: **This needs a person. Use Edit to choose who it was for.** It means **Edit all**. A row that is part of an installment plan cannot change type; see [Installments](/sisaldo-app/en/panduan/kartu/cicilan/).
+If the new type needs a field that is empty (**Paid for someone** with no person, for example), the quick edit says so: **This needs a person. Use Edit to choose who it was for.** It means **Edit all**. A row that is part of an installment plan cannot change type; see [Installments](/sisaldo-app/en/panduan/kartu/cicilan/). Nor can a payment for someone that has a **Paid back** transaction, until that one is deleted.

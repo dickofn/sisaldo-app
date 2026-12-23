@@ -56,6 +56,8 @@ A transaction moves the wallet it names, or no wallet at all. Which one it names
 | **Card payment**, **Paid from** X | X down |
 | **Spend** or **Paid for someone** on a cash or debit account that **Takes from** X | X down |
 | **Refund** or **Cashback or bonus** on an account that **Takes from** X | X up |
+| **Paid back**, goes into X | X up |
+| **Adjusted** | no wallet moves: you typed the balance yourself |
 | Anything on a credit card | no wallet moves |
 | Anything on a cash account set to **Nothing, record only** | no wallet moves |
 
@@ -79,7 +81,9 @@ Now and then, match the balance in Sisaldo to your banking or e-wallet app.
 
    <Shot name="money-wallet" alt="The Rekening bank sheet: Balance Rp 11.500.000 selected, the plus and minus button, the line Rp 6.500.000 set on Tue 1 Dec 2026, plus Rp 5.000.000 since, a note that the 3 transactions since 1 Dec are ignored if you save, and the number keys with Save" />
 
-3. Read the note under the field, then tap **Save**.
+3. Read the note under the field. To see this change in the **Transactions** tab, tick [**Add to Transactions**](#keeping-a-record-of-the-change).
+
+4. Tap **Save**.
 
 </Steps>
 
@@ -93,6 +97,21 @@ Now and then, match the balance in Sisaldo to your banking or e-wallet app.
 <Aside type="tip">
 Typing a balance again restarts only that wallet. Other wallets are untouched, and the transactions stay in the **Transactions** tab. **Save** with the figure unchanged is useful too: it records that you checked that balance against the bank today.
 </Aside>
+
+### Keeping a record of the change
+
+Once you change the figure, a tick appears: **Add to Transactions** <span class="pin">1</span>. Ticked, the difference between the old balance and the new one is saved too, as an **Adjusted** transaction.
+
+<Shot name="money-record" alt="The Dompet digital sheet: Balance changed to Rp 1.232.000, and Add to Transactions ticked with the line Adjusted −Rp 18.000. Not counted in Out or In." />
+
+| About **Adjusted** | |
+|---|---|
+| Its amount | The difference, with **+** when the balance went up and **−** when it went down. In the example Rp 1.250.000 becomes Rp 1.232.000, so −Rp 18.000. |
+| In the **Transactions** tab's totals | Under neither **Out** nor **In**. It is written on its own on the line below. |
+| In budgets | Does not count |
+| If you delete it | The balance stays as you typed it |
+
+The tick starts off empty, then follows your last answer on this phone. It is not shown when the figure has not changed, or when that wallet's balance is set for the first time.
 
 Shortcut: long-press the Sisaldo icon on your home screen to open this sheet directly. See [Widget and shortcuts](/sisaldo-app/en/panduan/otomatis/widget-dan-pintasan/).
 
@@ -110,9 +129,13 @@ Shortcut: long-press the Sisaldo icon on your home screen to open this sheet dir
 
 </Steps>
 
+## Interest from the bank
+
+Does your bank account or e-wallet pay interest? Tap the wallet on **Settings › Wallets**, then tap **Interest**. Sisaldo works it out from that wallet's balance and records it by itself, daily or monthly. How to set it up is on [Savings interest](/sisaldo-app/en/panduan/uang/bunga/).
+
 ## Renaming, reordering or deleting a wallet
 
-On **Settings › Wallets**, tap the wallet. Its sheet holds the name, the balance, buttons to move it up or down, and **Delete**. Renaming it without touching the balance does not restart it.
+On **Settings › Wallets**, tap the wallet. Its sheet holds the balance, the name, **Interest**, buttons to move it up or down, and **Delete**. Renaming it without touching the balance does not restart it.
 
 <Aside type="caution" title="Deleting a wallet">
 Its balance leaves your current money. Its transactions stay in the **Transactions** tab but no longer move anything.

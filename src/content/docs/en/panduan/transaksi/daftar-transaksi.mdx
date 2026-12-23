@@ -28,14 +28,25 @@ The totals at the foot count what really happened, over the transactions on show
 | Transaction | Goes under |
 |---|---|
 | **Spend**, **Paid for someone** | **Out** |
-| **Income**, **Refund**, **Cashback or bonus** | **In** |
+| **Income** (interest included), **Refund**, **Cashback or bonus**, **Paid back** | **In** |
 | **Card payment** | neither, written on its own on the line below |
 | A **Pending** transaction | neither, written on its own on the line below |
+| **Adjusted** | neither, written on its own on the line below |
 | **Transfer** | not counted: the money only changed wallet |
 
-Why is a **Card payment** kept apart? What you bought already went under **Out** on the day you bought it. Counting the payment of the bill as well would count the same rupiah twice. Pending is kept apart because it has not happened yet.
+Why is a **Card payment** kept apart? What you bought already went under **Out** on the day you bought it. Counting the payment of the bill as well would count the same rupiah twice. Pending is kept apart because it has not happened yet. **Adjusted** is kept apart because nobody knows what the difference was. **Paid back** counts under **In** because what you paid for them was counted under **Out**.
 
 In the example: **Out** Rp 12.011.000, **In** Rp 9.295.000, then below them **Card payment** Rp 3.000.000 and **Pending** Rp 1.130.000.
+
+With interest, a repayment and a corrected balance, it looks like this:
+
+<Shot name="ledger-records" marks={[1, 2, 3, 4]} alt="The Transactions tab with Interest + Rp 630, Balance adjusted −Rp 18.000 on Dompet digital, and Tiket konser (Rani) of the type Paid back + Rp 750.000, then Adjusted −Rp 18.000 on its own under Out and In" />
+
+| In the picture | Counted under |
+|---|---|
+| **Interest** <span class="pin">1</span> | **In**, as **Income** |
+| **Paid back** <span class="pin">2</span> | **In** |
+| **Adjusted** <span class="pin">3</span> | The line below <span class="pin">4</span>, with a **+** or a **−** |
 
 ## Reading the list
 
@@ -44,8 +55,8 @@ In the example: **Out** Rp 12.011.000, **In** Rp 9.295.000, then below them **
 | Bold text | The transaction's description. |
 | Coloured dot and name | Its account. The dot is the account's colour. |
 | The words after it | Its type (when it is not an ordinary spend), then its category. |
-| A black amount | Money out, or a card payment. |
-| A green amount with a **+** | Money in: a refund, cashback, income. |
+| A black amount | Money out, a card payment, or an **Adjusted** transaction (with its **+** or **−**). |
+| A green amount with a **+** | Money in: a refund, cashback, income, a debt paid back. |
 
 When a day has two transactions or more, the day's total is written under its date. Green with a **+** means more came in than went out that day. An installment says which month it is, such as **installment 2 of 6**, and a **Transfer** shows both wallets, such as "Rekening bank to Dompet digital".
 
@@ -84,7 +95,7 @@ Tap a filter to choose. One that is on has a lime background, gets a tick, and s
 |---|---|
 | **Account** | One account, or **All accounts**. |
 | **Category** | One category, or **All categories**. There only once you have categories. |
-| **Type** | One transaction type, or **All types**. |
+| **Type** | One transaction type, or **All types**. **Adjusted** and **Paid back** are here once you have one. |
 | **Status** | **All**, **Pending** (no date) or **Dated**. |
 | **Dates** | **From** and **To**, either one alone if you like. |
 

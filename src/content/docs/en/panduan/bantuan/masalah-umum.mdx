@@ -39,13 +39,24 @@ The **Notifications** page itself warns about the battery and force stops, right
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| **This ledger was written by a newer Sisaldo. Update this device.** on a sync or an import | The Drive files or the backup file were written by a newer Sisaldo than the one on this phone. The older version refuses them on purpose rather than miscount. | Update Sisaldo on this phone. See [App updates](/sisaldo-app/en/panduan/data/update/). |
+| **This ledger was written by a newer Sisaldo. Update this device.** on a sync or an import | The Drive files or the backup file were written by a newer Sisaldo than the one on this phone. The older version refuses them on purpose rather than miscount. Since v1.7.0 this happens as soon as another phone turns on **Interest** or ticks **Add to Transactions**. | Update Sisaldo on every phone. See [App updates](/sisaldo-app/en/panduan/data/update/). |
 | You used **Clear all data** and now want the data back from an older backup file | **Clear all data** records a delete for every record. | Import the backup file as usual. The **Import this backup?** dialog says how many records deleted after the file was made will come back, then brings them back. See [Backup and import](/sisaldo-app/en/panduan/data/backup/). |
 | **Google signed you in but did not grant Drive access** ... | The Google Drive permission was left unticked on Google's consent screen. | Tap **Connect Google Drive** again and keep the Drive permission ticked. |
 | **Google has expired this device's sign-in, so syncing has stopped.** | Google ended the sign-in on this phone. | Tap **Connect Google Drive** again. Nothing is lost. |
 | **No connection right now** ... under Google Drive sync | The phone is offline. | Nothing. Sync picks up once you are online. |
 
 The full story is on [Google Drive sync](/sisaldo-app/en/panduan/data/google-drive/).
+
+## Savings interest
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Interest is on, but nothing has arrived | Interest counts from the day it is turned on. Daily interest arrives the next day, monthly interest on its pay day. | Wait for the first payment, then open Sisaldo. |
+| One wallet gets no interest at all | The wallet is **Locked**, its balance is zero or below, or its balance is under the first **From balance** that earns anything. | Look for the **Locked** mark, and check that wallet's **Interest** settings. |
+| The interest is a little different from the bank's | It is an estimate from the balances in Sisaldo, and a bank can change its rates. | Edit the transaction. If it keeps differing, compare the **Interest** settings with your bank. |
+| The latest interest is far off on a phone that was not opened for a long time | That phone was offline, so it worked from an old balance. | Open Sisaldo online so sync runs, then check the interest transactions. |
+
+More on [Savings interest](/sisaldo-app/en/panduan/uang/bunga/).
 
 ## Foreign-currency rates
 

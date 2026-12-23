@@ -2,7 +2,7 @@
 title: Income and transfers
 description: Record money coming into a wallet, and move money between wallets without changing Left over.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
@@ -44,6 +44,7 @@ That wallet's balance goes up, and Current money and Left over go up by the same
 | Case | What happens |
 |---|---|
 | No account or card yet | That is fine. Income needs no account. |
+| Savings interest | No need to record it once **Interest** is on for that wallet. It arrives by itself as **Income**, called **Interest**. See [Savings interest](/sisaldo-app/en/panduan/uang/bunga/). |
 | **Pending** income (a salary not paid in yet) | The wallet does not move until you give it a date |
 | Income that matches a budget | Adds to that budget's amount for the period, rather than counting against it. See [Budgets](/sisaldo-app/en/panduan/anggaran/budget/). |
 | Income recorded before wallets existed (before v1.2.0) | Stays on the cash account it was recorded on. When edited, **Goes into** offers **Nothing, record only** beside the wallets. |
@@ -80,6 +81,7 @@ In the **Transactions** tab, a transfer shows both wallets' names, for example `
 | What happened | Record it as |
 |---|---|
 | A salary or other money paid into your account | **Income** |
+| Interest from the bank | Set it up once on the wallet, then it arrives by itself. See [Savings interest](/sisaldo-app/en/panduan/uang/bunga/). |
 | Topping up an e-wallet from your bank account | **Transfer** |
 | Taking cash from an ATM, when you record your purse as a wallet | **Transfer** |
 | Paying a credit card bill from your bank account | **Card payment**. See [Paying a card](/sisaldo-app/en/panduan/kartu/bayar-kartu/). |
