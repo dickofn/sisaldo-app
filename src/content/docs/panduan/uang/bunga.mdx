@@ -36,7 +36,7 @@ Kalau bank kamu kasih bunga, Sisaldo bisa menghitungnya dan mencatatnya sendiri.
 | Kolom | Isinya |
 |---|---|
 | **Bank bayar bunga** <span class="pin">1</span> | **Mati**, **Harian**, atau **Bulanan**. **Mati** tetap menyimpan isian kamu. |
-| **Isi dari bank** <span class="pin">2</span> | Mengisi semua kolom lain dari daftar bank. Lihat [Isi dari bank](#isi-dari-bank). |
+| **Isi dari bank** <span class="pin">2</span> | Mengisi kolom lainnya dari daftar bank. **Pembulatan** cuma ikut terisi kalau bank menyebutnya. Lihat [Isi dari bank](#isi-dari-bank). |
 | **Dibayar tanggal** | Cuma ada di **Bulanan**: **Akhir bulan**, atau **Tanggal tertentu** (1 sampai 31). |
 | **Mulai saldo** dan **Bunga per tahun, %** <span class="pin">3</span> | Bunga setahun dari bank. Kalau saldo besar dapat bunga lebih tinggi, tap **Tambah bunga buat saldo lebih besar** dan isi mulai dari saldo berapa. **Mulai saldo** baru tampil kalau bunganya lebih dari satu. |
 | **Satu bunga berlaku buat** <span class="pin">4</span> | **Seluruh saldo** atau **Per bagian**. Cuma ada kalau bunganya lebih dari satu. Lihat [Bunga bertingkat](#bunga-bertingkat). |
@@ -57,7 +57,7 @@ Di contoh, bunga **Rekening bank** dinyalakan tanggal 10 Desember dengan isian d
 | Hari | Saldo akhir hari | Hitungannya | Bunga | Masuk tanggal |
 |---|---|---|---|---|
 | 10 Des | Rp 14.500.000 | 14.500.000 × 2,5% ÷ 365 = 993,15, dikurangi pajak 20% = 794,52 | **Rp 795** | 11 Des |
-| 11 Des | Rp 14.500.795 | 14.500.795 × 2,5% ÷ 365 = 993,20, dikurangi pajak 20% = 794,56 | **Rp 795** | 12 Des |
+| 11 Des | Rp 14.500.795 | 14.500.795 × 2,5% ÷ 365 = 993,21, dikurangi pajak 20% = 794,56 | **Rp 795** | 12 Des |
 | 12 Des | Rp 11.501.590 | 11.501.590 × 2,5% ÷ 365 = 787,78, dikurangi pajak 20% = 630,22 | **Rp 630** | 13 Des |
 
 Saldo tanggal 12 turun karena hari itu ada **Bayar kartu** Rp 3.000.000. Bunga yang sudah masuk ikut jadi saldo, jadi hari berikutnya ikut dapat bunga.
@@ -125,7 +125,7 @@ Yang juga perlu kamu tahu:
 | Dimatikan, lalu dinyalakan lagi | Dihitung mulai hari dinyalakan lagi |
 | Saldo nol atau minus | Hari itu tidak dapat bunga |
 | Bunganya nol setelah dibulatkan | Tidak ada transaksi yang ditambahkan |
-| Wallet [Terkunci](/sisaldo-app/panduan/mulai/gratis-dan-pro/#terkunci) di versi gratis | Tidak dapat bunga sampai wallet-nya terbuka lagi |
+| Wallet [Terkunci](/sisaldo-app/panduan/mulai/gratis-dan-pro/#terkunci) di versi gratis | Bunganya tidak masuk selama terkunci. Begitu wallet-nya terbuka lagi, yang terlewat masuk sekaligus, masing-masing di tanggalnya. |
 | Wallet dihapus | Pengaturan bunganya ikut terhapus. Bunga yang sudah masuk tetap ada di **Transaksi**. |
 
 Bunga tidak dihitung di [budget](/sisaldo-app/panduan/anggaran/budget/) mana pun.
@@ -136,9 +136,11 @@ Angkanya perkiraan, dihitung dari saldo di Sisaldo. Belanja yang telat kamu cata
 
 | Yang kamu lakukan | Hasilnya |
 |---|---|
-| Edit nominal transaksi bunganya | Dipakai angka kamu, dan saldo wallet ikut menyesuaikan |
-| Hapus transaksi bunganya | Saldo turun lagi, dan bunga itu tidak ditambahkan lagi |
+| Edit nominal transaksi bunganya | Dipakai angka kamu, dan saldo wallet ikut menyesuaikan. |
+| Hapus transaksi bunganya | Saldo turun lagi, dan bunga itu tidak ditambahkan lagi. |
 | Ketik saldo baru dari aplikasi bank | Angka yang kamu ketik sudah termasuk bunga yang dibayar sebelum itu, jadi tidak dihitung dua kali. Lihat [Update saldo](/sisaldo-app/panduan/uang/wallet/#update-saldo-supaya-cocok-dengan-bank). |
+
+Kalau saldo wallet sudah kamu ketik ulang setelah bunga itu masuk, mengedit atau menghapusnya tidak mengubah saldo lagi: angka yang kamu ketik yang dipakai.
 
 <Aside type="tip" title="Jangan dicatat dua kali">
 Selama bunga wallet ini menyala, kamu tidak perlu mencatat bunganya sendiri sebagai **Pemasukan**.

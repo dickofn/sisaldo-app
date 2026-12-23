@@ -36,7 +36,7 @@ If your bank pays interest, Sisaldo can work it out and record it by itself. You
 | Field | What goes in it |
 |---|---|
 | **The bank pays** <span class="pin">1</span> | **Off**, **Daily** or **Monthly**. **Off** keeps what you filled in. |
-| **Fill in from a bank** <span class="pin">2</span> | Fills in every other field from a list of banks. See [Fill in from a bank](#fill-in-from-a-bank). |
+| **Fill in from a bank** <span class="pin">2</span> | Fills in the other fields from a list of banks. **Rounding** is filled in only when the bank states it. See [Fill in from a bank](#fill-in-from-a-bank). |
 | **Paid on** | Only with **Monthly**: **End of month**, or **A chosen date** (1 to 31). |
 | **From balance** and **Rate per year, %** <span class="pin">3</span> | The bank's yearly rate. If a larger balance earns more, tap **Add a rate for a higher balance** and say which balance it starts from. **From balance** shows only once there is more than one rate. |
 | **One rate covers** <span class="pin">4</span> | **The whole balance** or **Each part**. Shown only with more than one rate. See [Rates by balance](#rates-by-balance). |
@@ -52,12 +52,12 @@ Interest is worked out day by day, on the balance at the end of each day:
 Interest for a day = balance × rate per year ÷ days in the year − tax
 ```
 
-In the example, interest on **Rekening bank** was turned on on 10 December with the settings in the picture: daily, 2,5% a year, 20% tax.
+In the example, interest on **Rekening bank** was turned on from 10 December with the settings in the picture: daily, 2,5% a year, 20% tax.
 
 | Day | Balance at the end of it | The sum | Interest | Dated |
 |---|---|---|---|---|
 | 10 Dec | Rp 14.500.000 | 14.500.000 × 2,5% ÷ 365 = 993,15, less 20% tax = 794,52 | **Rp 795** | 11 Dec |
-| 11 Dec | Rp 14.500.795 | 14.500.795 × 2,5% ÷ 365 = 993,20, less 20% tax = 794,56 | **Rp 795** | 12 Dec |
+| 11 Dec | Rp 14.500.795 | 14.500.795 × 2,5% ÷ 365 = 993,21, less 20% tax = 794,56 | **Rp 795** | 12 Dec |
 | 12 Dec | Rp 11.501.590 | 11.501.590 × 2,5% ÷ 365 = 787,78, less 20% tax = 630,22 | **Rp 630** | 13 Dec |
 
 The balance is lower on the 12th because of a **Card payment** of Rp 3.000.000 that day. Interest already added is part of the balance, so it earns interest from then on too.
@@ -125,7 +125,7 @@ Also good to know:
 | Turned off, then on again | Counts from the day it is turned on again |
 | A balance of zero or below | That day earns nothing |
 | The payment rounds to zero | No transaction is added |
-| A wallet that is [Locked](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/#locked) on the free version | Gets no interest until the wallet is open again |
+| A wallet that is [Locked](/sisaldo-app/en/panduan/mulai/gratis-dan-pro/#locked) on the free version | No interest is added while it is locked. Once the wallet is open again, the payments it missed are added together, each on its own date. |
 | A deleted wallet | Its interest settings go with it. Interest already added stays in **Transactions**. |
 
 Interest counts toward no [budget](/sisaldo-app/en/panduan/anggaran/budget/).
@@ -136,9 +136,11 @@ The figure is an estimate, worked out from the balances in Sisaldo. A spend you 
 
 | What you do | Result |
 |---|---|
-| Edit the amount of an interest transaction | Your figure is used, and the wallet's balance follows |
-| Delete an interest transaction | The balance goes down again, and that payment is not added again |
+| Edit the amount of an interest transaction | Your figure is used, and the wallet's balance follows. |
+| Delete an interest transaction | The balance goes down again, and that payment is not added again. |
 | Type a new balance from your banking app | The figure you type already includes interest paid before it, so nothing is counted twice. See [Updating a balance](/sisaldo-app/en/panduan/uang/wallet/#updating-a-balance-to-match-your-bank). |
+
+If you have typed the wallet's balance again since that interest arrived, editing or deleting it no longer changes the balance: the figure you typed stands.
 
 <Aside type="tip" title="Do not record it twice">
 While interest is on for a wallet, you do not need to record that interest as **Income** yourself.
