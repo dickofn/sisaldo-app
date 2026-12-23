@@ -56,6 +56,8 @@ Transaksi mengubah wallet yang disebutnya, atau tidak mengubah wallet sama sekal
 | **Bayar kartu**, **Bayar dari** X | X turun |
 | **Pengeluaran** atau **Talangin** di akun cash atau debit yang **Ambil dari** X | X turun |
 | **Refund** atau **Cashback / bonus** di akun yang **Ambil dari** X | X naik |
+| **Sudah dibayar**, masuk ke X | X naik |
+| **Koreksi saldo** | tidak ada wallet yang berubah: saldonya sudah kamu ketik sendiri |
 | Apa pun di kartu kredit | tidak ada wallet yang berubah |
 | Apa pun di akun cash dengan **Tidak ada, catat saja** | tidak ada wallet yang berubah |
 
@@ -79,7 +81,9 @@ Sesekali, cocokkan saldo di Sisaldo dengan aplikasi bank atau e-wallet kamu.
 
    <Shot name="money-wallet" alt="Sheet Rekening bank: Saldo Rp 11.500.000 yang sedang terpilih, tombol plus minus, baris Rp 6.500.000 diisi Sel 1 Des 2026, ditambah Rp 5.000.000 sejak itu, catatan bahwa 3 transaksi sejak 1 Des tidak dihitung lagi kalau disimpan, dan tombol angka dengan Simpan" />
 
-3. Baca catatan di bawah kolomnya, lalu tap **Simpan**.
+3. Baca catatan di bawah kolomnya. Kalau mau perubahan ini kelihatan di tab **Transaksi**, centang [**Catat di Transaksi**](#catat-perubahannya).
+
+4. Tap **Simpan**.
 
 </Steps>
 
@@ -93,6 +97,21 @@ Sesekali, cocokkan saldo di Sisaldo dengan aplikasi bank atau e-wallet kamu.
 <Aside type="tip">
 Mengisi ulang saldo cuma memulai ulang wallet itu. Wallet lain tidak berubah, dan transaksinya tetap ada di tab **Transaksi**. **Simpan** tanpa mengubah angka juga berguna: artinya saldo itu sudah kamu cocokkan dengan bank hari ini.
 </Aside>
+
+### Catat perubahannya
+
+Begitu angkanya kamu ubah, muncul centang **Catat di Transaksi** <span class="pin">1</span>. Kalau dicentang, selisih saldo lama dan saldo baru ikut tersimpan sebagai transaksi **Koreksi saldo**.
+
+<Shot name="money-record" alt="Sheet Dompet digital: Saldo diganti jadi Rp 1.232.000, dan Catat di Transaksi tercentang dengan tulisan Koreksi saldo −Rp 18.000. Tidak dihitung di Keluar atau Masuk." />
+
+| Tentang **Koreksi saldo** | |
+|---|---|
+| Nominalnya | Selisihnya, **+** kalau saldo naik dan **−** kalau turun. Di contoh, Rp 1.250.000 jadi Rp 1.232.000, jadi −Rp 18.000. |
+| Di total tab **Transaksi** | Tidak masuk **Keluar** atau **Masuk**. Ditulis sendiri di baris bawah. |
+| Di budget | Tidak dihitung |
+| Kalau dihapus | Saldonya tetap seperti yang kamu isi |
+
+Centangnya awalnya kosong, lalu mengikuti jawaban terakhir kamu di HP ini. Centang ini tidak muncul kalau angkanya tidak berubah, atau kalau saldo wallet itu baru pertama kali diisi.
 
 Pintasan: tekan lama ikon Sisaldo di layar HP untuk langsung membuka sheet ini. Lihat [Widget dan pintasan](/sisaldo-app/panduan/otomatis/widget-dan-pintasan/).
 
@@ -110,9 +129,13 @@ Pintasan: tekan lama ikon Sisaldo di layar HP untuk langsung membuka sheet ini. 
 
 </Steps>
 
+## Bunga dari bank
+
+Rekening atau e-wallet kamu kasih bunga? Tap wallet-nya di **Pengaturan › Wallet**, lalu tap **Bunga**. Sisaldo menghitungnya dari saldo wallet itu dan mencatatnya sendiri, harian atau bulanan. Caranya ada di [Bunga tabungan](/sisaldo-app/panduan/uang/bunga/).
+
 ## Ganti nama, urutan, atau hapus wallet
 
-Di **Pengaturan › Wallet**, tap wallet-nya. Sheet yang terbuka berisi nama, saldo, tombol untuk menggeser urutan, dan **Hapus**. Mengganti nama tanpa mengubah saldo tidak memulai ulang wallet itu.
+Di **Pengaturan › Wallet**, tap wallet-nya. Sheet yang terbuka berisi saldo, nama, **Bunga**, tombol untuk menggeser urutan, dan **Hapus**. Mengganti nama tanpa mengubah saldo tidak memulai ulang wallet itu.
 
 <Aside type="caution" title="Menghapus wallet">
 Saldonya keluar dari Uang sekarang. Transaksinya tetap ada di tab **Transaksi**, tapi tidak mengubah apa-apa lagi.

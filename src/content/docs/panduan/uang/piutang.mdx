@@ -2,7 +2,7 @@
 title: Piutang dan talangin
 description: Catat uang yang kamu talangin untuk orang lain, lihat siapa yang masih utang, dan tandai kalau sudah dibayar balik.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
@@ -61,12 +61,40 @@ Karena itu **Piutang** di blok Sisa uang tertulis + Rp 750.000, bukan Rp 900.0
 
    | Pilihan | Yang terjadi | Sisa uang |
    |---|---|---|
-   | **Sudah dibayar, tambah ke uang** | Piutang hilang, dan nominalnya ditambahkan ke saldo wallet. Kalau wallet kamu lebih dari satu, Sisaldo tanya dulu **Masuk ke wallet mana?** | sama |
+   | **Sudah dibayar, tambah ke uang** | Membuka sheet **Sudah dibayar**. Setelah disimpan, piutang hilang dan nominalnya masuk ke saldo wallet. | sama |
    | **Sudah dibayar** | Piutang hilang. Saldo wallet tidak diubah. | turun, sampai kamu update saldo wallet sendiri |
 
-3. Detail transaksi sekarang menulis **Sudah dibayar** dengan tanggalnya, dan orang itu hilang dari Piutang kalau tidak ada utang lain.
+3. Kalau kamu pilih **Sudah dibayar, tambah ke uang**, isi sheet-nya, lalu tap **Simpan**:
+
+   <Shot name="paid-back" alt="Sheet Sudah dibayar: Rp 750.000, Masuk ke dengan pilihan Rekening bank yang terpilih dan Dompet digital, lalu Catat di Transaksi tercentang dengan tulisan Sudah dibayar + Rp 750.000. Dihitung di Masuk." />
+
+   | Bagian | Artinya |
+   |---|---|
+   | **Masuk ke** <span class="pin">1</span> | Wallet yang menerima uangnya. Cuma ditanya kalau wallet kamu dua atau lebih. |
+   | **Catat di Transaksi** <span class="pin">2</span> | Menyimpan pembayarannya sebagai transaksi **Sudah dibayar**. Awalnya kosong, lalu mengikuti jawaban terakhir kamu di sini. |
+
+4. Detail transaksi sekarang menulis **Sudah dibayar** dengan tanggalnya, dan orang itu hilang dari Piutang kalau tidak ada utang lain.
 
 </Steps>
+
+### Dicentang atau tidak
+
+Saldo wallet naik dengan nominal yang sama di kedua pilihan. Bedanya di catatannya:
+
+| | **Catat di Transaksi** dicentang | Tidak dicentang |
+|---|---|---|
+| Di tab **Transaksi** | Ada transaksi **Sudah dibayar** dengan keterangan yang sama. Siapa yang bayar tertulis di detailnya. | Tidak ada transaksi baru |
+| Total **Masuk** | Naik, karena talanginnya dulu dihitung di **Keluar** | Tidak berubah |
+| Mau membatalkan | Hapus transaksi **Sudah dibayar** itu | Tidak ada yang bisa dihapus. Betulkan saldo wallet-nya sendiri. |
+
+### Kalau transaksi Sudah dibayar dihapus
+
+| Yang kamu lakukan | Yang terjadi |
+|---|---|
+| Hapus transaksi **Sudah dibayar** | Uangnya keluar lagi dari wallet, dan orangnya kembali utang ke kamu |
+| Hapus transaksi itu setelah kamu mengetik saldo baru di wallet yang sama | Orangnya kembali utang ke kamu, tapi saldo wallet tidak berubah: angka yang kamu ketik yang dipakai |
+| Hapus talanginnya | Transaksi **Sudah dibayar**-nya ikut terhapus |
+| Ganti jenis talanginnya | Tidak bisa selama transaksi **Sudah dibayar**-nya masih ada. Hapus itu dulu. |
 
 <Aside type="tip" title="Pilih yang mana?">
 Pakai **Sudah dibayar, tambah ke uang** kalau uangnya masuk ke salah satu wallet dan kamu belum mengupdate saldonya. Pakai **Sudah dibayar** kalau saldo wallet akan kamu update sendiri dari aplikasi bank. Talangin cash yang tidak mengambil dari wallet cuma punya pilihan **Sudah dibayar**, karena uangnya memang tidak pernah keluar dari wallet mana pun.

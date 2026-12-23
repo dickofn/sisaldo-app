@@ -28,14 +28,25 @@ Total di bawah layar menghitung yang benar-benar terjadi, dari transaksi yang se
 | Transaksi | Masuk ke |
 |---|---|
 | **Pengeluaran**, **Talangin** | **Keluar** |
-| **Pemasukan**, **Refund**, **Cashback / bonus** | **Masuk** |
+| **Pemasukan** (termasuk bunga), **Refund**, **Cashback / bonus**, **Sudah dibayar** | **Masuk** |
 | **Bayar kartu** | tidak keduanya, ditulis sendiri di baris bawah |
 | Transaksi **Pending** | tidak keduanya, ditulis sendiri di baris bawah |
+| **Koreksi saldo** | tidak keduanya, ditulis sendiri di baris bawah |
 | **Transfer** | tidak dihitung: uangnya cuma pindah wallet |
 
-Kenapa **Bayar kartu** dipisah? Belanjanya sudah masuk **Keluar** di hari kamu belanja. Kalau pembayaran tagihannya dihitung lagi, rupiah yang sama terhitung dua kali. Pending dipisah karena belum terjadi.
+Kenapa **Bayar kartu** dipisah? Belanjanya sudah masuk **Keluar** di hari kamu belanja. Kalau pembayaran tagihannya dihitung lagi, rupiah yang sama terhitung dua kali. Pending dipisah karena belum terjadi. **Koreksi saldo** dipisah karena tidak ada yang tahu selisihnya uang apa. **Sudah dibayar** dihitung di **Masuk** karena talanginnya dulu dihitung di **Keluar**.
 
 Di contoh: **Keluar** Rp 12.011.000, **Masuk** Rp 9.295.000, lalu di bawahnya **Bayar kartu** Rp 3.000.000 dan **Pending** Rp 1.130.000.
+
+Setelah ada bunga, talangin yang dibayar balik, dan saldo yang dikoreksi, tampilannya jadi begini:
+
+<Shot name="ledger-records" marks={[1, 2, 3, 4]} alt="Tab Transaksi dengan Bunga tabungan + Rp 630, Koreksi saldo −Rp 18.000 di Dompet digital, dan Tiket konser (Rani) berjenis Sudah dibayar + Rp 750.000, lalu Koreksi saldo −Rp 18.000 ditulis sendiri di bawah Keluar dan Masuk" />
+
+| Di gambar | Dihitung di |
+|---|---|
+| **Bunga tabungan** <span class="pin">1</span> | **Masuk**, sebagai **Pemasukan** |
+| **Sudah dibayar** <span class="pin">2</span> | **Masuk** |
+| **Koreksi saldo** <span class="pin">3</span> | Baris bawah <span class="pin">4</span>, dengan tanda **+** atau **−** |
 
 ## Membaca daftar
 
@@ -44,8 +55,8 @@ Di contoh: **Keluar** Rp 12.011.000, **Masuk** Rp 9.295.000, lalu di bawahnya 
 | Teks tebal | Keterangan transaksi. |
 | Titik warna dan nama | Akunnya. Warna titik sama dengan warna akun. |
 | Kata setelahnya | Jenisnya (kalau bukan pengeluaran biasa), lalu kategorinya. |
-| Nominal hitam | Uang keluar, atau pembayaran kartu. |
-| Nominal hijau dengan **+** | Uang masuk: refund, cashback, pemasukan. |
+| Nominal hitam | Uang keluar, pembayaran kartu, atau **Koreksi saldo** (dengan tanda **+** atau **−**). |
+| Nominal hijau dengan **+** | Uang masuk: refund, cashback, pemasukan, talangin yang sudah dibayar. |
 
 Kalau satu hari punya dua transaksi atau lebih, total hari itu tertulis di bawah tanggalnya. Hijau dengan **+** berarti hari itu lebih banyak uang masuk. Cicilan menulis bulan keberapa, misalnya **cicilan 2 dari 6**, dan **Transfer** menulis kedua wallet-nya, misalnya "Rekening bank ke Dompet digital".
 
@@ -84,7 +95,7 @@ Tap sebuah filter untuk memilih. Yang aktif berlatar hijau limau, diberi tanda c
 |---|---|
 | **Akun** | Satu akun, atau **Semua akun**. |
 | **Kategori** | Satu kategori, atau **Semua kategori**. Cuma ada kalau kamu punya kategori. |
-| **Jenis** | Satu jenis transaksi, atau **Semua jenis**. |
+| **Jenis** | Satu jenis transaksi, atau **Semua jenis**. **Koreksi saldo** dan **Sudah dibayar** ada di sini setelah kamu punya transaksinya. |
 | **Status** | **Semua**, **Pending** (tanpa tanggal), atau **Ada tanggal**. |
 | **Tanggal** | **Dari** dan **Sampai**, boleh salah satu saja. |
 

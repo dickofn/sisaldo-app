@@ -77,7 +77,7 @@ Mengganti akun di transaksi cash atau debit ikut mengganti wallet-nya, mengikuti
 
 ## Aksi lain
 
-Di sebelah **Duplikat** dan **Edit lengkap** bisa muncul tombol lain, tergantung keadaan transaksinya. Setiap tombol di tabel ini langsung menyimpan satu perubahan, dan lembarnya tetap terbuka.
+Di sebelah **Duplikat** dan **Edit lengkap** bisa muncul tombol lain, tergantung keadaan transaksinya. Kebanyakan langsung menyimpan satu perubahan, dan lembarnya tetap terbuka.
 
 | Tombol | Muncul di | Yang terjadi |
 |---|---|---|
@@ -85,12 +85,14 @@ Di sebelah **Duplikat** dan **Edit lengkap** bisa muncul tombol lain, tergantung
 | **Tunggu refund** | Pengeluaran yang belum punya refund | Membuat refund pending yang terhubung ke pengeluaran ini, dengan keterangan "Refund: ..." dan nominal yang sama. Lembar lalu menulis **Refund untuk transaksi ini ditunggu, belum masuk.** |
 | **Refund sudah masuk** | Refund pending yang terhubung ke pengeluaran | Mengisi tanggal hari ini. Di kartu, sekarang sisa limitnya ikut naik; tagihan dan **Sisa uang** sudah berubah sejak refund-nya ditunggu. Di akun yang mengambil dari wallet, saldo wallet-nya baru naik sekarang. |
 | **Sudah dibayar** | **Talangin** yang belum diganti | Menandai talangin sudah dibayar balik, jadi hilang dari **Piutang**. |
-| **Sudah dibayar, tambah ke uang** | **Talangin** dari kartu, atau dari akun yang mengambil dari wallet | Seperti **Sudah dibayar**, sekaligus menambah uangnya ke saldo wallet. Dengan beberapa wallet, Sisaldo bertanya **Masuk ke wallet mana?** |
+| **Sudah dibayar, tambah ke uang** | **Talangin** dari kartu, atau dari akun yang mengambil dari wallet | Seperti **Sudah dibayar**, sekaligus menambah uangnya ke saldo wallet. Membuka sheet kecil dulu: wallet yang menerima, dan apakah pembayarannya dicatat sebagai transaksi. |
 | **Ubah jadi cicilan** | Pengeluaran bertanggal di kartu kredit | Membuka lembar cicilan. Lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/). |
 | **Ditagih hari ini** | Bulan cicilan yang belum ditagih | Memberi bulan itu tanggal hari ini, jadi masuk tagihan. |
 | **Batalkan sisa cicilan** | Transaksi yang bagian dari cicilan, selama masih ada bulan yang belum ditagih | Menghapus bulan yang belum ditagih. Bulan yang sudah ditagih tetap ada. |
 
 Di versi gratis, kalau akunnya [Terkunci](/sisaldo-app/panduan/mulai/gratis-dan-pro/#terkunci), **Duplikat**, **Tunggu refund**, dan **Ubah jadi cicilan** bergambar gembok dan membuka lembar Sisaldo Pro, karena ketiganya membuat transaksi baru di akun itu.
+
+Transaksi **Koreksi saldo** dan **Sudah dibayar** tidak punya **Duplikat** dan **Edit lengkap**; semua yang bisa diubah sudah ada di lembar ini. Di **Koreksi saldo** cuma keterangan dan tanggalnya. Di **Sudah dibayar** juga nominal dan wallet-nya.
 
 Tentang talangin dan dua tombol **Sudah dibayar**, baca [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/). Tentang tanggal dan pending, baca [Transaksi pending](/sisaldo-app/panduan/angka/pending/).
 
@@ -113,7 +115,11 @@ Kalau transaksinya terhubung ke transaksi lain, pertanyaannya ikut menjelaskan:
 | Pengeluaran yang punya refund | Refund-nya tetap ada, tapi tidak terhubung ke apa pun. |
 | Refund yang terhubung ke pengeluaran | Pengeluarannya tetap ada, tanpa refund. |
 | Transaksi yang sudah diubah jadi cicilan | Refund konversi dan semua bulan cicilannya ikut terhapus. |
+| Transaksi **Sudah dibayar** | Talanginnya jadi belum dibayar lagi, dan uangnya keluar dari wallet. Kalau saldo wallet itu sudah kamu ketik ulang setelahnya, saldonya tidak berubah. |
+| Talangin yang punya transaksi **Sudah dibayar** | Transaksi **Sudah dibayar**-nya ikut terhapus. |
 | Refund konversi cicilan | Cicilan dibatalkan: bulan-bulannya ikut terhapus, dan transaksi aslinya kembali jadi satu transaksi. |
+
+Menghapus **Koreksi saldo** tidak mengubah saldo wallet. Menghapus **Bunga tabungan** menurunkan saldonya lagi, dan bunga itu tidak ditambahkan ulang.
 
 Untuk menghapus banyak transaksi sekaligus, lihat [Daftar transaksi](/sisaldo-app/panduan/transaksi/daftar-transaksi/#memilih-banyak-transaksi).
 

@@ -2,7 +2,7 @@
 title: Pemasukan dan transfer
 description: Catat uang yang masuk ke wallet, dan pindahkan uang antar wallet tanpa mengubah Sisa uang.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
@@ -44,6 +44,7 @@ Saldo wallet itu naik, dan Uang sekarang serta Sisa uang naik dengan nominal yan
 | Kasus | Yang terjadi |
 |---|---|
 | Belum punya akun atau kartu | Tidak masalah. Pemasukan tidak butuh akun. |
+| Bunga tabungan | Tidak perlu dicatat kalau kamu sudah menyalakan **Bunga** di wallet-nya. Masuk sendiri sebagai **Pemasukan** dengan nama **Bunga tabungan**. Lihat [Bunga tabungan](/sisaldo-app/panduan/uang/bunga/). |
 | Pemasukan **Pending** (gaji yang belum masuk) | Saldo wallet belum berubah sampai kamu isi tanggalnya |
 | Pemasukan yang cocok dengan budget | Menambah nominal budget di periode itu, bukan mengurangi pemakaiannya. Lihat [Budget](/sisaldo-app/panduan/anggaran/budget/). |
 | Pemasukan yang dicatat sebelum ada wallet (sebelum v1.2.0) | Tetap di akun cash tempat dulu dicatat. Kalau di-edit, **Masuk ke** menawarkan **Tidak ada, catat saja** di samping daftar wallet. |
@@ -80,6 +81,7 @@ Di tab **Transaksi**, transfer tampil dengan nama kedua wallet, misalnya `Rekeni
 | Kejadian | Catat sebagai |
 |---|---|
 | Gaji atau uang masuk ke rekening | **Pemasukan** |
+| Bunga dari bank | Atur sekali di wallet-nya, lalu masuk sendiri. Lihat [Bunga tabungan](/sisaldo-app/panduan/uang/bunga/). |
 | Isi saldo e-wallet dari rekening | **Transfer** |
 | Tarik tunai di ATM, dan cash di dompet kamu catat sebagai wallet | **Transfer** |
 | Bayar tagihan kartu kredit dari rekening | **Bayar kartu**. Lihat [Bayar tagihan kartu](/sisaldo-app/panduan/kartu/bayar-kartu/). |

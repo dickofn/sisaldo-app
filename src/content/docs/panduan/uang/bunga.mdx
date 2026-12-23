@@ -1,0 +1,149 @@
+---
+title: Bunga tabungan
+description: Atur bunga tiap wallet, harian atau bulanan, isi dari daftar bank, dan pahami kapan bunganya masuk ke Transaksi.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Kalau bank kamu kasih bunga, Sisaldo bisa menghitungnya dan mencatatnya sendiri. Kamu atur sekali per wallet, lalu setiap bunga masuk ke tab **Transaksi** sebagai **Pemasukan** dan saldo wallet-nya ikut naik. Fitur ini ada di versi gratis, dan mati sampai kamu menyalakannya.
+
+## Menyalakan bunga
+
+<Steps>
+
+1. Buka **Pengaturan › Wallet**, tap wallet-nya, lalu tap **Bunga** <span class="pin">1</span>. Wallet yang baru dibuat harus disimpan dulu, baru baris ini ada.
+
+   <Shot name="wallet-interest" alt="Sheet Rekening bank dari halaman Wallet: Saldo Rp 11.500.000, Nama, lalu baris Bunga yang masih tertulis Mati, tombol geser, dan Hapus" />
+
+2. Di **Bank bayar bunga**, pilih **Harian** atau **Bulanan** <span class="pin">1</span>.
+
+3. Tap **Pilih bank** di **Isi dari bank** <span class="pin">2</span> dan cari produk tabungan kamu. Tidak ada di daftar? Lewati, lalu isi sendiri kolom di bawahnya.
+
+4. Cek semua angkanya dengan aplikasi bank kamu, terutama bunga dan tanggal bayarnya.
+
+5. Tap **Simpan**. Hitungannya mulai hari ini.
+
+</Steps>
+
+<div class="shots">
+<Shot name="interest" alt="Sheet Bunga bagian atas: Bank bayar bunga Harian, Isi dari bank SeaBank Tabungan dengan tanggal dicek 23 Des, dua baris bunga: mulai saldo 0 dapat 2,5 dan mulai saldo 150.000.000 dapat 3,5, lalu Satu bunga berlaku buat Seluruh saldo" />
+<Shot name="interest-2" marks={[5, 6, 7]} alt="Sheet Bunga bagian bawah: Pajak 20 persen, Bebas pajak sampai 7.500.000, Pembulatan Terdekat, dan kalimat Saldo Rp 11.500.000 dapat sekitar Rp 630 per hari setelah pajak" />
+</div>
+
+| Kolom | Isinya |
+|---|---|
+| **Bank bayar bunga** <span class="pin">1</span> | **Mati**, **Harian**, atau **Bulanan**. **Mati** tetap menyimpan isian kamu. |
+| **Isi dari bank** <span class="pin">2</span> | Mengisi semua kolom lain dari daftar bank. Lihat [Isi dari bank](#isi-dari-bank). |
+| **Dibayar tanggal** | Cuma ada di **Bulanan**: **Akhir bulan**, atau **Tanggal tertentu** (1 sampai 31). |
+| **Mulai saldo** dan **Bunga per tahun, %** <span class="pin">3</span> | Bunga setahun dari bank. Kalau saldo besar dapat bunga lebih tinggi, tap **Tambah bunga buat saldo lebih besar** dan isi mulai dari saldo berapa. **Mulai saldo** baru tampil kalau bunganya lebih dari satu. |
+| **Satu bunga berlaku buat** <span class="pin">4</span> | **Seluruh saldo** atau **Per bagian**. Cuma ada kalau bunganya lebih dari satu. Lihat [Bunga bertingkat](#bunga-bertingkat). |
+| **Pajak, %** dan **Bebas pajak sampai** <span class="pin">5</span> | Sudah terisi 20% dan Rp 7.500.000, sesuai aturan pajak bunga tabungan. Hari yang saldonya lebih dari batas itu kena pajak. |
+| **Pembulatan** <span class="pin">6</span> | **Terdekat**, **Ke bawah**, **Ke atas**, atau **Pakai sen**. Dipakai sekali di setiap pembayaran. |
+| Kalimat contoh <span class="pin">7</span> | Hasil hitungan untuk saldo wallet kamu sekarang, atau untuk Rp 10.000.000 kalau wallet-nya kosong. Cocokkan dengan bunga yang tertulis di mutasi bank, sebelum disimpan. |
+
+## Contoh hitungan
+
+Bunga dihitung per hari, dari saldo di akhir hari itu:
+
+```
+Bunga sehari = saldo × bunga per tahun ÷ jumlah hari setahun − pajak
+```
+
+Di contoh, bunga **Rekening bank** dinyalakan tanggal 10 Desember dengan isian di gambar: harian, 2,5% setahun, pajak 20%.
+
+| Hari | Saldo akhir hari | Hitungannya | Bunga | Masuk tanggal |
+|---|---|---|---|---|
+| 10 Des | Rp 14.500.000 | 14.500.000 × 2,5% ÷ 365 = 993,15, dikurangi pajak 20% = 794,52 | **Rp 795** | 11 Des |
+| 11 Des | Rp 14.500.795 | 14.500.795 × 2,5% ÷ 365 = 993,20, dikurangi pajak 20% = 794,56 | **Rp 795** | 12 Des |
+| 12 Des | Rp 11.501.590 | 11.501.590 × 2,5% ÷ 365 = 787,78, dikurangi pajak 20% = 630,22 | **Rp 630** | 13 Des |
+
+Saldo tanggal 12 turun karena hari itu ada **Bayar kartu** Rp 3.000.000. Bunga yang sudah masuk ikut jadi saldo, jadi hari berikutnya ikut dapat bunga.
+
+Bunga bulanan memakai cara yang sama. Semua harinya dijumlahkan dulu, lalu dibulatkan sekali waktu dibayar.
+
+## Bunga bertingkat
+
+Sebagian bank memberi bunga lebih tinggi untuk saldo lebih besar. **Satu bunga berlaku buat** menentukan cara membacanya. Contoh: 2% mulai Rp 0, 3% mulai Rp 10.000.000, saldo Rp 20.000.000 selama 31 hari, pajak 20%.
+
+| Pilihan | Yang dihitung | Bunga 31 hari |
+|---|---|---|
+| **Seluruh saldo** | 3% dari Rp 20.000.000 | Rp 40.767 |
+| **Per bagian** | 2% dari Rp 10.000.000 pertama, 3% dari Rp 10.000.000 berikutnya | Rp 33.973 |
+
+## Isi dari bank
+
+Daftarnya berisi 26 produk dari 12 bank. Isinya dibaca dari halaman resmi tiap bank, dan tanggal bacanya ditulis setelah kamu memilih.
+
+<Shot name="interest-banks" alt="Daftar Isi dari bank: Allo Prime dengan tulisan Tanggal bayar tidak disebut, lalu produk Bank Jago dan BCA dengan waktu bayarnya masing-masing" />
+
+| Bank | Produk di daftar |
+|---|---|
+| Allo Bank | Allo Prime |
+| Bank Jago | Kantong Bisnis, Kantong Nabung, Kantong Terkunci, GoPay Simpanan, GoPay Tabungan |
+| BCA | TabunganKu, Tahapan, Tahapan Xpresi, Tapres |
+| BCA Digital | bluAccount, bluSaving |
+| BRI | BritAma |
+| CIMB Niaga | OCTO Savers, XTRA Savers |
+| hibank | hi Nabung |
+| Jenius | Flexi Saver |
+| Krom | Tabungan |
+| LINE Bank | Tabungan |
+| Mandiri | Tabungan Investor, Tabungan NOW, Tabungan Payroll, Tabungan Rupiah, Tabungan SiMakmur, TabunganKu |
+| SeaBank | Tabungan |
+
+Memilih bank cuma mengisi formnya. Semua angka tetap bisa kamu ubah, dan daftar yang diperbarui nanti tidak mengubah wallet yang sudah kamu simpan.
+
+<Aside type="caution" title="Cek lagi sama bank kamu">
+Bunga bank bisa berubah kapan saja. Lima produk juga tidak menyebut kapan bunganya dibayar: Allo Prime, BRI BritAma, CIMB Niaga OCTO Savers, CIMB Niaga XTRA Savers, dan Mandiri Tabungan Investor. Di daftar tertulis **Tanggal bayar tidak disebut** <span class="pin">1</span>. Kalau kamu pilih, yang terisi **Akhir bulan** dan formnya mengingatkan. Cek tanggal bayarnya di aplikasi bank kamu, lalu ganti di **Dibayar tanggal** kalau beda.
+</Aside>
+
+Peringatan lain bisa muncul di bawah nama bank: bank tidak menyebut apakah satu bunga berlaku buat seluruh saldo, atau lembar infonya sudah lama. Cocokkan juga bagian itu.
+
+## Kapan bunganya masuk
+
+Bunga ditambahkan waktu kamu membuka Sisaldo, satu transaksi untuk setiap pembayaran. Tidak dibuka seminggu? Yang terlewat ikut masuk, masing-masing di tanggalnya.
+
+<Shot name="ledger-records" marks={[1, null, null, null]} alt="Tab Transaksi: di 13 dan 12 Desember ada Bunga tabungan di Rekening bank sebagai Pemasukan, + Rp 630 dan + Rp 795" />
+
+Di daftar, namanya **Bunga tabungan** <span class="pin">1</span>.
+
+| Bank bayar | Yang dihitung | Tanggal transaksinya |
+|---|---|---|
+| **Harian** | Hari sebelumnya | Besoknya |
+| **Bulanan**, **Tanggal tertentu** (misalnya 26) | Dari tanggal 26 bulan lalu sampai tanggal 25 | Tanggal 26. Kalau bulannya tidak punya tanggal itu, dipakai hari terakhir bulan itu. |
+| **Bulanan**, **Akhir bulan** | Satu bulan penuh | Hari terakhir bulan itu, dan muncul mulai besoknya |
+
+Yang juga perlu kamu tahu:
+
+| Keadaan | Yang terjadi |
+|---|---|
+| Baru dinyalakan | Dihitung mulai hari itu. Hari-hari sebelumnya tidak dapat. |
+| Bunga atau aturannya kamu ubah | Berlaku dari hari pertama yang belum dibayar. Yang sudah masuk tidak berubah. |
+| Dimatikan, lalu dinyalakan lagi | Dihitung mulai hari dinyalakan lagi |
+| Saldo nol atau minus | Hari itu tidak dapat bunga |
+| Bunganya nol setelah dibulatkan | Tidak ada transaksi yang ditambahkan |
+| Wallet [Terkunci](/sisaldo-app/panduan/mulai/gratis-dan-pro/#terkunci) di versi gratis | Tidak dapat bunga sampai wallet-nya terbuka lagi |
+| Wallet dihapus | Pengaturan bunganya ikut terhapus. Bunga yang sudah masuk tetap ada di **Transaksi**. |
+
+Bunga tidak dihitung di [budget](/sisaldo-app/panduan/anggaran/budget/) mana pun.
+
+## Kalau beda dengan bank
+
+Angkanya perkiraan, dihitung dari saldo di Sisaldo. Belanja yang telat kamu catat, atau bank yang memakai saldo rata-rata sebulan, bisa bikin selisih sedikit.
+
+| Yang kamu lakukan | Hasilnya |
+|---|---|
+| Edit nominal transaksi bunganya | Dipakai angka kamu, dan saldo wallet ikut menyesuaikan |
+| Hapus transaksi bunganya | Saldo turun lagi, dan bunga itu tidak ditambahkan lagi |
+| Ketik saldo baru dari aplikasi bank | Angka yang kamu ketik sudah termasuk bunga yang dibayar sebelum itu, jadi tidak dihitung dua kali. Lihat [Update saldo](/sisaldo-app/panduan/uang/wallet/#update-saldo-supaya-cocok-dengan-bank). |
+
+<Aside type="tip" title="Jangan dicatat dua kali">
+Selama bunga wallet ini menyala, kamu tidak perlu mencatat bunganya sendiri sebagai **Pemasukan**.
+</Aside>
+
+## Kalau pakai dua HP
+
+Update Sisaldo di semua HP dulu, baru nyalakan bunga. HP dengan versi lama berhenti menerima perubahan dari HP yang sudah memakainya. Kalau [Sync Google Drive](/sisaldo-app/panduan/data/google-drive/#dua-hp-data-yang-sama) terhubung, buka Sisaldo waktu online setelah lama tidak dipakai: HP yang offline menghitung bunga dari saldo yang ia tahu saja.

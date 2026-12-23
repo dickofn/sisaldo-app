@@ -1,6 +1,6 @@
 ---
 title: Jenis transaksi
-description: Kenali tujuh jenis transaksi, kolom yang diminta masing-masing, dan angka mana yang ikut bergerak.
+description: Kenali tujuh jenis transaksi yang bisa kamu pilih, dua yang ditulis Sisaldo sendiri, dan angka mana yang ikut bergerak.
 sidebar:
   order: 2
 ---
@@ -26,7 +26,7 @@ Setiap transaksi punya satu jenis. Jenis menentukan kolom apa yang diminta form 
 
 Jenis yang tidak bisa disimpan tidak ditawarkan. **Bayar kartu** baru muncul setelah kamu punya kartu kredit, dan **Transfer** baru muncul setelah kamu punya dua wallet. Kalau belum ada akun sama sekali, jenis yang butuh akun bertanya **Bayar pakai apa?** dan membuat akunnya di situ juga.
 
-## Tujuh jenis dan kolomnya
+## Tujuh jenis yang kamu pilih
 
 | Jenis | Kalimat di layar | Kolom yang diminta |
 |---|---|---|
@@ -39,6 +39,19 @@ Jenis yang tidak bisa disimpan tidak ditawarkan. **Bayar kartu** baru muncul set
 | **Cashback / bonus** | Kartu atau toko kasih uang balik. | **Akun** |
 
 **Bayar dari** dan **Masuk ke** cuma muncul kalau kamu punya dua wallet atau lebih. Dengan satu wallet, jawabannya cuma satu, jadi form langsung memakainya tanpa bertanya. **Pemasukan** dan **Transfer** tidak memakai kartu, jadi tidak ada **Detail** untuk keduanya, dan **Transfer** selalu dalam rupiah.
+
+## Dua jenis yang ditulis Sisaldo
+
+Dua jenis lagi tidak ada di lembar **Jenis**, karena tidak diketik sendiri. Keduanya tersimpan kalau kamu mencentang **Catat di Transaksi** waktu mengubah uang kamu.
+
+| Jenis | Kalimat di layar | Muncul dari |
+|---|---|---|
+| **Koreksi saldo** | Kamu betulkan saldonya. | [Update saldo wallet](/sisaldo-app/panduan/uang/wallet/#catat-perubahannya) |
+| **Sudah dibayar** | Ada yang bayar balik ke kamu. | [Sudah dibayar, tambah ke uang](/sisaldo-app/panduan/uang/piutang/#menandai-sudah-dibayar) di sebuah talangin |
+
+Di tab **Transaksi**, keduanya bisa dicari dan disaring lewat filter **Jenis** setelah ada isinya. Jenisnya tidak bisa diganti, dan keduanya tidak bisa jadi **Pending**.
+
+Bunga tabungan bukan jenis sendiri: ia masuk sebagai **Pemasukan** biasa. Lihat [Bunga tabungan](/sisaldo-app/panduan/uang/bunga/).
 
 ## Angka yang bergerak
 
@@ -57,6 +70,10 @@ Aturannya satu: **transaksi menggerakkan wallet yang ia sebut, atau tidak sama s
 | **Refund** atau **Cashback / bonus**, ambil dari X | X naik | - | - | naik |
 | **Pemasukan**, masuk ke X | X naik | - | - | naik |
 | **Transfer** dari X ke Y | X turun, Y naik | - | - | tetap |
+| **Sudah dibayar**, masuk ke X | X naik | - | turun | tetap |
+| **Koreksi saldo** | - | - | - | - |
+
+**Koreksi saldo** cuma catatan. Yang mengubah saldo dan **Sisa uang** adalah angka yang kamu ketik di wallet-nya, jadi menghapus catatannya tidak mengubah apa-apa.
 
 Baris **Talangin** perlu sedikit penjelasan. Uang yang kamu talangin dari kartu atau wallet memang keluar, tapi orangnya utang ke kamu, jadi **Piutang** naik sebesar itu dan **Sisa uang** tidak berubah. Talangin yang tidak mengambil dari wallet mana pun tetap muncul di daftar **Piutang**, tapi tidak dihitung di **Sisa uang**, karena uang sekarang yang kamu isi sendiri sudah mencerminkannya. Cara menandai sudah dibayar ada di [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/).
 
@@ -71,6 +88,7 @@ Transaksi **Pending** (tanpa tanggal) belum menggerakkan wallet mana pun sampai 
 | Belanja pakai kartu atau cash | **Pengeluaran** |
 | Bayarin tiket teman, nanti diganti | **Talangin** |
 | Bayar tagihan kartu dari rekening | **Bayar kartu** (lihat [Bayar tagihan kartu](/sisaldo-app/panduan/kartu/bayar-kartu/)) |
+| Teman membayar balik talangin | Tandai talanginnya **Sudah dibayar** (lihat [Piutang dan talangin](/sisaldo-app/panduan/uang/piutang/#menandai-sudah-dibayar)) |
 | Gaji, hasil jualan, uang masuk lain | **Pemasukan** (lihat [Pemasukan dan transfer](/sisaldo-app/panduan/uang/pemasukan-dan-transfer/)) |
 | Top up dompet digital dari rekening | **Transfer** |
 | Barang dikembalikan, uangnya balik ke kartu | **Refund** |
@@ -84,4 +102,4 @@ Buka transaksinya di tab **Transaksi**. Di lembar detail, di bawah **Jenis dan n
 
 <Shot name="tx-detail" alt="Lembar detail transaksi Refund Toko Amara, dengan tombol jenis berisi Refund di bawah Jenis dan nominal" marks={[null, null, null, 1]} />
 
-Kalau jenis baru butuh kolom yang belum diisi (misalnya **Talangin** tanpa nama orang), edit cepat memberi tahu: **Harus ada orangnya. Pakai Edit untuk pilih buat siapa.** Yang dimaksud adalah **Edit lengkap**. Bagian dari cicilan tidak bisa diganti jenisnya; lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/).
+Kalau jenis baru butuh kolom yang belum diisi (misalnya **Talangin** tanpa nama orang), edit cepat memberi tahu: **Harus ada orangnya. Pakai Edit untuk pilih buat siapa.** Yang dimaksud adalah **Edit lengkap**. Bagian dari cicilan tidak bisa diganti jenisnya; lihat [Cicilan](/sisaldo-app/panduan/kartu/cicilan/). Talangin yang punya transaksi **Sudah dibayar** juga tidak bisa, sampai transaksi itu dihapus.
